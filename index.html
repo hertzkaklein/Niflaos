@@ -267,13 +267,38 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .soon { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 6px 12px; justify-self: start; }
 
 /* Wonders */
-.wonders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
-.w { border-top: 3px solid var(--leaf); padding-top: 14px; display: grid; gap: 10px; align-content: start; }
-.w .he-t { font-family: var(--font-he); font-weight: 900; font-size: 1.7rem; color: var(--accent); direction: rtl; text-align: right; }
-.w h3 { font-family: var(--font-he); font-weight: 500; font-size: 1.3rem; line-height: 1.25; }
-.w .pq { font-family: var(--font-he); font-size: 1.1rem; direction: rtl; text-align: right; line-height: 1.55; background: var(--surface); border-radius: 8px; padding: 12px 14px; }
-.w .pq small { display: block; direction: ltr; text-align: left; font-family: var(--font-mono); font-size: .72rem; color: var(--accent); margin-top: 6px; }
-.w p { color: var(--muted); font-size: .96rem; }
+/* Behind the Bracha */
+.bb { display: grid; gap: 28px; }
+.bb-hero { background: var(--shelf); color: var(--shelf-fg); border-radius: 18px; padding: clamp(22px, 5vw, 44px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; position: relative; overflow: hidden; }
+.bb-hero > * { min-width: 0; position: relative; }
+.bb-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.bb-saw { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.bb-hero h3 { font-family: var(--font-he); font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; margin-top: 6px; }
+.bb-hero .sub { color: var(--shelf-muted); margin-top: 10px; max-width: 44ch; }
+.bb-text { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 20px; display: grid; gap: 8px; }
+.bb-text .he { font-family: var(--font-he); font-size: clamp(1.3rem, 3vw, 1.65rem); line-height: 1.5; direction: rtl; text-align: right; }
+.bb-text .he b { color: var(--gold); font-weight: 700; }
+.bb-text .tr { font-size: .92rem; color: var(--shelf-muted); }
+.bb-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bb-fact { border-top: 3px solid var(--accent); padding-top: 12px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.bb-fact .num { font-family: var(--font-mono); font-size: 1.6rem; color: var(--accent); line-height: 1.1; }
+.bb-fact b { font-size: 1.02rem; }
+.bb-fact span { color: var(--muted); font-size: .95rem; }
+.bb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.bb-row > * { min-width: 0; }
+.bb-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 12px; align-content: start; }
+.bb-card h4 { margin: 0; font-family: var(--font-he); font-size: 1.3rem; }
+.bb-card .pq { font-family: var(--font-he); font-size: 1.25rem; direction: rtl; text-align: right; line-height: 1.5; color: var(--accent); }
+.bb-think { background: var(--accent-soft); border: 0; }
+.bb-think p { font-size: 1.05rem; }
+.storm { display: grid; gap: 12px; }
+.storm-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.storm-out { font-family: var(--font-mono); font-size: 1.05rem; min-height: 3em; }
+.storm-out b { color: var(--accent); font-size: 1.4rem; }
+.bb-hal { font-size: .92rem; color: var(--muted); display: grid; gap: 6px; }
+.bb-hal ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+@media (max-width: 880px) { .bb-hero, .bb-row { grid-template-columns: 1fr; } .bb-facts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .bb-facts { grid-template-columns: 1fr; } }
 
 footer { border-top: 1px solid var(--line); }
 footer .wrap { padding-block: 28px 40px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -303,7 +328,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       <a href="#lab">Try it</a>
       <a href="#magazine">Magazine</a>
       <a href="#listen">Listen</a>
-      <a href="#wonders">Wonders</a>
+      <a href="#bracha">Brachos</a>
     </nav>
   </div>
 </header>
@@ -534,42 +559,67 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       </div>
     </section>
 
-    <section class="sec" id="wonders" style="padding-top: 0">
+    <section class="sec" id="bracha" style="padding-top: 0">
       <div class="sec-head">
-        <span class="eyebrow">Five wonders</span>
-        <h2>Each one beside its pasuk</h2>
+        <span class="cr-badge"><i></i>A new bracha every week</span>
+        <h2>Behind the Bracha</h2>
+        <p>One bracha at a time, and the wonder behind it, so that the next time you say it, you know what you're thanking Hashem for.</p>
       </div>
-      <div class="wonders">
-        <article class="w">
-          <div class="he-t" lang="he">הַשָּׁמַיִם</div>
-          <h3>Sunlight is eight minutes old when it reaches you</h3>
-          <div class="pq" lang="he">הַשָּׁמַיִם מְסַפְּרִים כְּבוֹד קֵל<small>Tehillim 19:2</small></div>
-          <p>The sun sits about 150 million km away, at a distance that keeps water liquid on earth. Closer and the oceans would boil; farther and they would freeze.</p>
-        </article>
-        <article class="w">
-          <div class="he-t" lang="he">גּוּף הָאָדָם</div>
-          <h3>Every cell carries about two meters of folded instructions</h3>
-          <div class="pq" lang="he">וּמִבְּשָׂרִי אֶחֱזֶה אֱלוֹקַ<small>Iyov 19:26</small></div>
-          <p>Stretched out, the DNA in one cell nucleus measures about two meters. Your heart beats about 100,000 times a day without a single thought from you.</p>
-        </article>
-        <article class="w">
-          <div class="he-t" lang="he">הַבְּרִיּוֹת</div>
-          <h3>A 100-gram bird flies pole to pole every year</h3>
-          <div class="pq" lang="he">שְׁאַל נָא בְהֵמוֹת וְתֹרֶךָּ<small>Iyov 12:7</small></div>
-          <p>The Arctic tern's yearly round trip averages about 70,900 km. No person taught it the route.</p>
-        </article>
-        <article class="w">
-          <div class="he-t" lang="he">הַצּוֹמֵחַ</div>
-          <h3>A seed waited 2,000 years for water</h3>
-          <div class="pq" lang="he">צַדִּיק כַּתָּמָר יִפְרָח<small>Tehillim 92:13</small></div>
-          <p>A date seed from Masada, from the time of the second Beis HaMikdash, sprouted in 2005. They named it Methuselah.</p>
-        </article>
-        <article class="w">
-          <div class="he-t" lang="he">הַמַּיִם</div>
-          <h3>Ice floats, so the fish live through the winter</h3>
-          <div class="pq" lang="he">הַנֹּתֵן שֶׁלֶג כַּצָּמֶר<small>Tehillim 147:16</small></div>
-          <p>Water expands about 9% when it freezes, so ice forms a lid on the lake while the water below stays near 4°C.</p>
-        </article>
+      <div class="bb">
+        <div class="bb-hero">
+          <canvas id="bolt" aria-hidden="true"></canvas>
+          <div>
+            <span class="bb-saw">When you see lightning</span>
+            <h3>The Flash That Builds the World</h3>
+            <p class="sub">A fraction of a second, a channel about as thick as your thumb, and some of the hottest temperatures on earth.</p>
+          </div>
+          <div class="bb-text">
+            <div class="he" lang="he">בָּרוּךְ אַתָּה ה׳ אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם <b>עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית</b></div>
+            <span class="tr">Blessed are You, Hashem our G-d, King of the universe, Who <b style="color: var(--gold)">makes the work of creation</b>.</span>
+          </div>
+        </div>
+
+        <div class="bb-facts">
+          <div class="bb-fact"><span class="num">~30,000°C</span><b>Hotter than the sun</b><span>For an instant, the air in a lightning channel gets about five times hotter than the surface of the sun.</span></div>
+          <div class="bb-fact"><span class="num">~45 / sec</span><b>All over the world, all the time</b><span>Satellites count about 45 flashes every second somewhere on earth, more than a billion a year.</span></div>
+          <div class="bb-fact"><span class="num">1 thumb</span><b>Thin and enormous</b><span>The bright channel is only a few centimeters wide, yet a single flash can stretch for kilometers.</span></div>
+          <div class="bb-fact"><span class="num">↑</span><b>The bright part goes up</b><span>A faint leader creeps down from the cloud. When it touches, the brilliant flash you see races back up, at up to a third of the speed of light.</span></div>
+          <div class="bb-fact"><span class="num">BOOM</span><b>Thunder is air exploding</b><span>The air is heated so fast that it bursts outward. That shock wave is the thunder you hear.</span></div>
+          <div class="bb-fact"><span class="num">N → 🌱</span><b>Lightning makes plant food</b><span>The heat splits nitrogen in the air so it can join with oxygen. The rain carries it down as nitrates that plants need to grow.</span></div>
+        </div>
+
+        <div class="bb-row">
+          <div class="bb-card">
+            <h4>Lightning for the rain</h4>
+            <div class="pq" lang="he">בְּרָקִים לַמָּטָר עָשָׂה</div>
+            <p>“He makes lightning for the rain” (Tehillim 135:7). Dovid HaMelech links lightning to rain, and that's just what we see: every storm, lightning turns air into fertilizer, and the rain brings it down to the fields.</p>
+          </div>
+          <div class="bb-card bb-think">
+            <h4>When you say it</h4>
+            <p>The bracha doesn't say Hashem <i>made</i> creation, but that He <i>makes</i> it: <b>עוֹשֶׂה</b>, in the present. Next time you see the flash, think: right now, air hotter than the sun, a flash racing up from the ground, and food for the plants falling with the rain. Then say <b>עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית</b>.</p>
+          </div>
+        </div>
+
+        <div class="bb-row">
+          <div class="bb-card storm">
+            <h4>How far away is the storm?</h4>
+            <p style="color: var(--muted)">Light reaches you almost instantly, but sound takes about 3 seconds to travel 1 km. Next storm, tap when you see the flash and again when you hear the thunder.</p>
+            <div class="storm-btns">
+              <button type="button" class="btn" id="st-flash">⚡ I saw the flash</button>
+              <button type="button" class="btn ghost" id="st-boom" disabled>🔊 I heard thunder</button>
+            </div>
+            <div class="storm-out" id="st-out" aria-live="polite">Waiting for a flash…</div>
+          </div>
+          <div class="bb-card bb-hal">
+            <h4 style="color: var(--fg)">The halacha in short</h4>
+            <ul>
+              <li>Say <b>עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית</b> right after seeing the lightning itself.</li>
+              <li>On thunder, the bracha is <b>שֶׁכֹּחוֹ וּגְבוּרָתוֹ מָלֵא עוֹלָם</b>.</li>
+              <li>Each bracha is said once per storm. If the sky clears completely and a new storm comes, you say it again.</li>
+            </ul>
+            <span>Sources: Mishnah Berachos 9:2; Shulchan Aruch Orach Chaim 227. Ask your Rav about your own practice.</span>
+          </div>
+        </div>
       </div>
     </section>
   </div>
@@ -899,6 +949,52 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   document.getElementById('pl-fwd').addEventListener('click', () => { au.currentTime = Math.min(dur, au.currentTime + 15); renderPl(); });
   rateB.addEventListener('click', () => { ri = (ri + 1) % rates.length; au.playbackRate = rates[ri]; rateB.textContent = rates[ri] + '×'; });
   setShow(0);
+
+  /* ---------- Behind the Bracha: lightning ---------- */
+  (function () {
+    const cv = document.getElementById('bolt'), g = cv.getContext('2d');
+    let bolt = null, alpha = 0, t0 = 0;
+    function size() { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; g.setTransform(d, 0, 0, d, 0, 0); return r; }
+    function makeBolt(w, h) {
+      const pts = [[w * (0.55 + Math.random() * 0.35), 0]];
+      let [x, y] = pts[0];
+      while (y < h) { y += 10 + Math.random() * 22; x += (Math.random() - 0.5) * 34; pts.push([x, y]); }
+      const branches = [];
+      for (let k = 0; k < 3; k++) {
+        const i = 2 + Math.floor(Math.random() * (pts.length - 4)); let [bx, by] = pts[i]; const br = [[bx, by]], dir = Math.random() < .5 ? -1 : 1;
+        for (let j = 0; j < 6; j++) { by += 8 + Math.random() * 14; bx += dir * (6 + Math.random() * 14); br.push([bx, by]); }
+        branches.push(br);
+      }
+      return { pts, branches };
+    }
+    function draw() {
+      const r = size(); g.clearRect(0, 0, r.width, r.height);
+      if (!bolt || alpha <= 0) return;
+      g.fillStyle = `rgba(224,180,87,${alpha * 0.12})`; g.fillRect(0, 0, r.width, r.height);
+      const line = (pts, wdt) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.lineWidth = wdt; g.stroke(); };
+      g.strokeStyle = `rgba(255,244,214,${alpha})`; g.shadowColor = 'rgba(255,220,140,.9)'; g.shadowBlur = 18;
+      line(bolt.pts, 2.6); bolt.branches.forEach(b => line(b, 1.2)); g.shadowBlur = 0;
+    }
+    function strike() {
+      const r = cv.getBoundingClientRect(); bolt = makeBolt(r.width, r.height); t0 = performance.now();
+      const step = now => { const e = now - t0; alpha = e < 60 ? 1 : e < 120 ? 0.3 : e < 180 ? 0.9 : Math.max(0, 0.9 - (e - 180) / 500); draw(); if (alpha > 0) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+    if (!reduce) {
+      const loop = () => { if (document.visibilityState === 'visible') strike(); setTimeout(loop, 5000 + Math.random() * 6000); };
+      setTimeout(loop, 1500);
+    }
+    window.addEventListener('resize', draw);
+
+    const fl = document.getElementById('st-flash'), bm = document.getElementById('st-boom'), out = document.getElementById('st-out');
+    let tf = 0;
+    fl.addEventListener('click', () => { tf = performance.now(); bm.disabled = false; out.textContent = 'Counting… tap when you hear the thunder.'; if (!reduce) strike(); });
+    bm.addEventListener('click', () => {
+      const sec = (performance.now() - tf) / 1000; bm.disabled = true;
+      const km = sec / 3, mi = sec / 5;
+      out.innerHTML = `<b>${sec.toFixed(1)} s</b> → the lightning was about <b>${km.toFixed(1)} km</b> (${mi.toFixed(1)} miles) away.`;
+    });
+  })();
 
   /* ---------- Magazine ---------- */
   const ISSUES = [
