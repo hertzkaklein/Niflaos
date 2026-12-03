@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Niflaos HaBorei (נפלאות הבורא, Wonders of the Creator): real wonders of the natural world beside the pesukim, with a magazine for every age, science podcasts, a weekly creature and hands-on experiments.">
+<meta name="theme-color" content="#143B30">
+<link rel="canonical" href="https://hertzkaklein.github.io/niflaos/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Niflaos HaBorei · נפלאות הבורא">
+<meta property="og:description" content="Niflaos HaBorei (נפלאות הבורא, Wonders of the Creator): real wonders of the natural world beside the pesukim, with a magazine for every age, science podcasts, a weekly creature and hands-on experiments.">
+<meta property="og:url" content="https://hertzkaklein.github.io/niflaos/">
+<meta property="og:image" content="https://hertzkaklein.github.io/niflaos/creature/egyptian-vulture-portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23143B30'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23E0B457' font-family='serif'%3E%D7%A0%3C/text%3E%3C/svg%3E">
+<title>Niflaos HaBorei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field-journal of creation. Light journal sections, one deep-green "shelf" band for the magazine, and hands-on experiments throughout. */
+:root {
+  --bg: #EEF1EC;
+  --surface: #E2E8E1;
+  --card: #F7F9F6;
+  --fg: #142A26;
+  --muted: #4D615B;
+  --line: #C4CEC5;
+  --accent: #9A6B12;
+  --accent-soft: #E9D9AE;
+  --seed: #6B4A0E;
+  --leaf: #2F6B4F;
+  --shelf: #143B30;
+  --shelf-2: #1C4A3D;
+  --shelf-fg: #EEF1EC;
+  --shelf-muted: #A9C2B6;
+  --gold: #E0B457;
+  --scrim: rgba(7, 14, 12, 0.96);
+  --font-he: "Frank Ruhl Libre", "David", "Times New Roman", serif;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1916; --surface: #16231F; --card: #132019; --fg: #E4ECE5; --muted: #9DB0A8; --line: #2A3B35;
+    --accent: #E0B457; --accent-soft: #3A3018; --seed: #E9C676; --leaf: #7CC39E;
+    --shelf: #0A211A; --shelf-2: #123128; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1916; --surface: #16231F; --card: #132019; --fg: #E4ECE5; --muted: #9DB0A8; --line: #2A3B35;
+  --accent: #E0B457; --accent-soft: #3A3018; --seed: #E9C676; --leaf: #7CC39E;
+  --shelf: #0A211A; --shelf-2: #123128; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.eyebrow { font-size: .75rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; color: var(--accent); }
+.sec { padding-block: 64px; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 32px; max-width: 62ch; }
+.sec-head h2 { font-family: var(--font-he); font-weight: 700; font-size: clamp(1.9rem, 4.4vw, 2.8rem); line-height: 1.1; }
+.sec-head p { color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: .95rem; text-decoration: none; cursor: pointer; border: 1.5px solid var(--fg); background: var(--fg); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--fg); }
+.btn:hover { transform: translateY(-1px); }
+.chip { border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 14px; font-size: .88rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; gap: 16px; flex-wrap: wrap; }
+.brand { font-family: var(--font-he); font-weight: 700; font-size: 1.35rem; direction: rtl; text-decoration: none; color: var(--fg); }
+.top nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: .92rem; }
+.top nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+.top nav a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-block: 48px 56px; }
+.hero > * { min-width: 0; }
+.hero-he { font-family: var(--font-he); font-weight: 900; font-size: clamp(3rem, 8.4vw, 6rem); line-height: .95; direction: rtl; text-align: right; }
+.hero-en { font-size: .78rem; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); margin-top: 16px; text-align: right; font-weight: 700; }
+.hero-lede { margin-top: 26px; max-width: 46ch; color: var(--muted); font-size: 1.08rem; }
+.hero-lede strong { color: var(--fg); font-weight: 600; }
+.hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+.flower { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 14px; }
+.spiral-box { aspect-ratio: 1; width: 100%; max-width: 100%; }
+#spiral { width: 100%; height: 100%; display: block; }
+.angle-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.angle-val { font-family: var(--font-mono); font-size: 1.6rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.angle-verdict { font-size: .9rem; font-weight: 600; }
+.angle-verdict.good { color: var(--leaf); }
+.angle-verdict.bad { color: var(--accent); }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.flower-note { font-size: .88rem; color: var(--muted); }
+
+/* Rambam */
+.rambam { border-block: 1px solid var(--line); padding-block: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.rambam > * { min-width: 0; }
+.rambam .he { font-family: var(--font-he); font-size: 1.35rem; line-height: 1.7; direction: rtl; text-align: right; }
+.rambam .en { color: var(--muted); }
+.src { font-family: var(--font-mono); font-size: .76rem; color: var(--accent); margin-top: 10px; display: block; }
+
+/* Quiz */
+.quiz { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px, 4vw, 32px); display: grid; gap: 20px; max-width: 760px; }
+.qz-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.qz-dots { display: flex; gap: 6px; }
+.qz-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); }
+.qz-dots i.cur { border-color: var(--accent); background: var(--accent-soft); }
+.qz-dots i.right { background: var(--leaf); border-color: var(--leaf); }
+.qz-dots i.wrong { background: var(--accent); border-color: var(--accent); }
+.qz-score { font-family: var(--font-mono); font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qz-q { font-family: var(--font-he); font-weight: 700; font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.2; }
+.qz-opts { display: grid; gap: 10px; }
+.qz-opt { text-align: left; border: 1.5px solid var(--line); background: var(--bg); border-radius: 12px; padding: 14px 16px; font-size: 1.02rem; font-weight: 500; cursor: pointer; display: flex; gap: 12px; align-items: center; }
+.qz-opt:hover:not(:disabled) { border-color: var(--accent); }
+.qz-opt .k { font-family: var(--font-mono); font-size: .8rem; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; flex-shrink: 0; }
+.qz-opt:disabled { cursor: default; }
+.qz-opt.right { border-color: var(--leaf); background: color-mix(in srgb, var(--leaf) 14%, var(--bg)); }
+.qz-opt.right .k { background: var(--leaf); border-color: var(--leaf); color: var(--bg); }
+.qz-opt.wrong { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+.qz-opt.wrong .k { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.qz-opt.dim { opacity: .5; }
+.qz-fb { border-radius: 12px; padding: 16px 18px; background: var(--surface); display: grid; gap: 8px; }
+.qz-fb .v { font-weight: 700; font-size: 1.05rem; }
+.qz-fb .v.right { color: var(--leaf); }
+.qz-fb .v.wrong { color: var(--accent); }
+.qz-fb .x { color: var(--fg); }
+.qz-nav { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.qz-link { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; text-decoration: underline; cursor: pointer; font-size: .92rem; }
+.qz-end { text-align: center; display: grid; gap: 12px; justify-items: center; padding-block: 12px; }
+.qz-end .big { font-family: var(--font-mono); font-size: 3rem; color: var(--accent); line-height: 1; }
+.qz-end .he { font-family: var(--font-he); font-weight: 700; font-size: 1.6rem; direction: rtl; }
+
+/* Creature of the week */
+.creature { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: start; }
+.creature > * { min-width: 0; }
+.cr-main { margin: 0; display: grid; gap: 8px; }
+.cr-photo { position: relative; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 14px; overflow: hidden; background: var(--surface); }
+.cr-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cr-photo img.tall { object-fit: contain; background: #DDE3E8; }
+.cr-credit { font-size: .76rem; color: var(--muted); }
+.cr-credit a { color: var(--muted); }
+.cr-thumbs { display: flex; gap: 10px; }
+.cr-thumb { flex: 1; min-width: 0; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 2px solid transparent; padding: 0; cursor: pointer; background: var(--surface); }
+.cr-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cr-thumb[aria-pressed="true"] { border-color: var(--accent); }
+.cr-name { display: grid; gap: 4px; }
+.cr-name h3 { font-family: var(--font-he); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.05; }
+.cr-name .sci { font-style: italic; color: var(--muted); }
+.cr-name .he { font-family: var(--font-he); font-size: 1.3rem; color: var(--accent); direction: rtl; text-align: left; }
+.cr-facts { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
+.cr-facts li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.cr-facts .ic { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-family: var(--font-mono); font-size: .9rem; }
+.cr-facts b { display: block; }
+.cr-facts span { color: var(--muted); font-size: .95rem; }
+.cr-torah { margin-top: 20px; background: var(--shelf); color: var(--shelf-fg); border-radius: 12px; padding: 18px 20px; display: grid; gap: 6px; }
+.cr-torah .eyebrow { color: var(--gold); }
+.cr-torah .he { font-family: var(--font-he); font-size: 1.25rem; direction: rtl; text-align: right; line-height: 1.5; }
+.cr-torah p { font-size: .95rem; }
+.cr-torah small { color: var(--shelf-muted); font-size: .82rem; }
+.cr-badge { display: inline-flex; gap: 8px; align-items: center; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.cr-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); }
+@media (max-width: 880px) { .creature { grid-template-columns: 1fr; } }
+
+/* Lab */
+.lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.lab { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.lab-grid > * { min-width: 0; }
+.lab figure { margin: 0; display: grid; gap: 8px; }
+.lab figcaption { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lab svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+.lab-ctl { margin-top: 20px; display: grid; gap: 10px; }
+.lab-say { font-family: var(--font-he); font-size: 1.25rem; font-weight: 500; }
+.lab-say b { color: var(--accent); }
+.lab-foot { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; display: flex; gap: 14px; justify-content: space-between; flex-wrap: wrap; align-items: center; }
+.blind { display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; color: #111; border-radius: 10px; padding: 36px clamp(16px, 5vw, 48px); margin-block: 8px 18px; }
+.blind .bx { font-family: var(--font-body); font-weight: 700; font-size: 2.6rem; line-height: 1; }
+.blind .bd { width: 30px; height: 30px; border-radius: 50%; background: #111; }
+.blind.line .bd { display: none; }
+.blind.line .bline { display: block; }
+.bline { display: none; flex: 1; height: 6px; margin-left: 24px; background: repeating-linear-gradient(90deg, #111 0 70%, transparent 70% 100%); background: linear-gradient(90deg, #111 0 calc(100% - 46px), transparent calc(100% - 46px) calc(100% - 16px), #111 calc(100% - 16px)); }
+.steps { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.reveal { margin-top: 14px; padding: 14px 16px; background: var(--surface); border-radius: 10px; }
+
+/* Shelf */
+.shelf { background: var(--shelf); color: var(--shelf-fg); }
+.shelf .sec-head p { color: var(--shelf-muted); }
+.shelf .eyebrow { color: var(--gold); }
+.shelf .chip { border-color: var(--shelf-2); color: var(--shelf-muted); }
+.shelf .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1A1407; }
+.shelf-bar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 24px; }
+.covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+.cover { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: inherit; display: grid; gap: 12px; min-width: 0; }
+.cover-art { position: relative; aspect-ratio: 816 / 1056; max-width: 100%; border-radius: 4px; overflow: hidden; background: var(--shelf-2); box-shadow: 0 14px 30px rgba(0,0,0,.35); transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+.cover:hover .cover-art, .cover:focus-visible .cover-art { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 24px 40px rgba(0,0,0,.45); }
+@media (prefers-reduced-motion: reduce) { .cover-art { transition: none; } .cover:hover .cover-art { transform: none; } }
+.cover-art .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; font-family: var(--font-he); font-size: 1.2rem; color: var(--shelf-muted); }
+.pagehost { display: block; width: 100%; height: 100%; }
+.badge { position: absolute; top: 10px; left: 10px; z-index: 2; background: var(--gold); color: #1A1407; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.cover-meta { display: grid; gap: 2px; }
+.cover-meta .ed { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.cover-meta .ti { font-family: var(--font-he); font-weight: 700; font-size: 1.2rem; }
+.cover-meta .pp { font-size: .85rem; color: var(--shelf-muted); }
+.ed-note { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid var(--shelf-2); padding-top: 20px; }
+.ed-note > div { min-width: 0; }
+.ed-note b { display: block; font-size: .95rem; }
+.ed-note span { font-size: .88rem; color: var(--shelf-muted); }
+
+/* Reader */
+.reader { position: fixed; inset: 0; z-index: 50; background: var(--scrim); color: #EEF1EC; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.rd-bar { display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid rgba(255,255,255,.12); flex-wrap: wrap; }
+.rd-title { flex: 1 1 220px; min-width: 0; font-family: var(--font-he); font-weight: 700; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-bar select { font: inherit; font-size: .88rem; background: #1B2A25; color: #EEF1EC; border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: 6px 8px; max-width: 220px; }
+.rd-btn { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #EEF1EC; border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: .88rem; cursor: pointer; }
+.rd-btn:hover { background: rgba(255,255,255,.16); }
+.rd-btn:disabled { opacity: .35; cursor: default; }
+.rd-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rd-track::-webkit-scrollbar { display: none; }
+.rd-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; display: grid; place-items: center; padding: 12px 16px; overflow: hidden; }
+.reader.zoomed .rd-slide { overflow: auto; place-items: start center; }
+.rd-page { box-shadow: 0 10px 40px rgba(0,0,0,.5); background: #fff; }
+.rd-foot { display: flex; justify-content: center; align-items: center; gap: 14px; padding: 10px 16px 12px; }
+.rd-count { font-family: var(--font-mono); font-size: .88rem; font-variant-numeric: tabular-nums; min-width: 6ch; text-align: center; }
+
+/* Listen */
+.listen { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: stretch; }
+.listen > * { min-width: 0; }
+.pod { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 14px; align-content: start; }
+.pod h3 { font-family: var(--font-he); font-size: 1.6rem; }
+.wave { display: flex; align-items: center; gap: 2px; height: 48px; cursor: pointer; }
+.wave i { flex: 1; background: var(--line); border-radius: 2px; height: 30%; transition: background .2s; }
+.wave i.on { background: var(--accent); }
+.player { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: 16px; border-radius: 12px; background: var(--surface); }
+.play { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--accent); color: var(--bg); cursor: pointer; display: grid; place-items: center; }
+.play svg { width: 22px; height: 22px; fill: currentColor; }
+.play:hover:not(:disabled) { transform: scale(1.05); }
+.play:disabled { opacity: .4; cursor: default; }
+.pl-main { min-width: 0; display: grid; gap: 8px; }
+.pl-top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.pl-top .n { font-family: var(--font-mono); color: var(--accent); font-size: .85rem; }
+.pl-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.pl-time { font-family: var(--font-mono); font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.pl-ctl { display: flex; gap: 6px; flex-wrap: wrap; }
+.pl-ctl .chip { padding: 4px 10px; font-family: var(--font-mono); font-size: .8rem; }
+.ep-desc { font-size: .95rem; color: var(--fg); max-width: 62ch; }
+.ep-read { justify-self: start; }
+@media (max-width: 480px) { .player { grid-template-columns: 1fr; } }
+.ep-list { display: grid; }
+.ep { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 12px 8px; border: 0; border-top: 1px solid var(--line); background: none; width: 100%; text-align: left; cursor: pointer; border-radius: 0; }
+.ep:hover { background: var(--surface); }
+.ep[aria-current="true"] { background: var(--accent-soft); }
+.ep[aria-current="true"] b { color: var(--accent); }
+.ep .d { font-family: var(--font-mono); font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ep .n { font-family: var(--font-mono); color: var(--accent); font-size: .85rem; }
+.ep b { display: block; }
+.ep span { font-size: .9rem; color: var(--muted); }
+.soon { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 6px 12px; justify-self: start; }
+
+/* Wonders */
+.wonders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.w { border-top: 3px solid var(--leaf); padding-top: 14px; display: grid; gap: 10px; align-content: start; }
+.w .he-t { font-family: var(--font-he); font-weight: 900; font-size: 1.7rem; color: var(--accent); direction: rtl; text-align: right; }
+.w h3 { font-family: var(--font-he); font-weight: 500; font-size: 1.3rem; line-height: 1.25; }
+.w .pq { font-family: var(--font-he); font-size: 1.1rem; direction: rtl; text-align: right; line-height: 1.55; background: var(--surface); border-radius: 8px; padding: 12px 14px; }
+.w .pq small { display: block; direction: ltr; text-align: left; font-family: var(--font-mono); font-size: .72rem; color: var(--accent); margin-top: 6px; }
+.w p { color: var(--muted); font-size: .96rem; }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 28px 40px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); direction: rtl; }
+
+@media (max-width: 880px) {
+  .hero, .rambam, .lab-grid, .listen { grid-template-columns: 1fr; }
+  .hero { padding-block: 32px 40px; gap: 28px; }
+  .flower { max-width: 460px; width: 100%; justify-self: center; }
+  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ed-note { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .sec { padding-block: 48px; }
+}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" lang="he">נפלאות הבורא</a>
+    <nav aria-label="Sections">
+      <a href="#creature">Creature</a>
+      <a href="#guess">Quiz</a>
+      <a href="#lab">Try it</a>
+      <a href="#magazine">Magazine</a>
+      <a href="#listen">Listen</a>
+      <a href="#wonders">Wonders</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1 class="hero-he" lang="he">מָה רַבּוּ<br>מַעֲשֶׂיךָ ה׳</h1>
+        <p class="hero-en">Niflaos HaBorei · Wonders of the Creator</p>
+        <p class="hero-lede"><strong>How great are Your works, Hashem; You made them all with wisdom</strong> (Tehillim 104:24). Real wonders from the natural world, each beside a pasuk, with experiments to try and a magazine for every age.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#magazine">Read the magazine</a>
+          <a class="btn ghost" href="#guess">Take the quiz</a>
+        </div>
+      </div>
+      <div class="flower">
+        <div class="spiral-box"><canvas id="spiral" aria-label="A sunflower head drawn seed by seed at the chosen angle"></canvas></div>
+        <div class="angle-row">
+          <span class="angle-val" id="angle-val">137.5°</span>
+          <span class="angle-verdict good" id="angle-verdict">Perfect packing. No gaps.</span>
+        </div>
+        <label for="angle" class="flower-note">Each new seed turns by this angle. Hashem chose 137.5°. Try another and watch the gaps open.</label>
+        <input type="range" id="angle" min="90" max="180" step="0.1" value="137.5">
+        <div class="presets">
+          <button type="button" class="chip" data-a="137.5" aria-pressed="true">137.5° golden</button>
+          <button type="button" class="chip" data-a="137" aria-pressed="false">137°</button>
+          <button type="button" class="chip" data-a="120" aria-pressed="false">120°</button>
+          <button type="button" class="chip" data-a="144" aria-pressed="false">144°</button>
+          <button type="button" class="chip" id="regrow" aria-pressed="false">Grow again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rambam">
+      <p class="he" lang="he">וְהֵיאַךְ הִיא הַדֶּרֶךְ לְאַהֲבָתוֹ וְיִרְאָתוֹ? בְּשָׁעָה שֶׁיִּתְבּוֹנֵן הָאָדָם בְּמַעֲשָׂיו וּבְרוּאָיו הַנִּפְלָאִים הַגְּדוֹלִים, וְיִרְאֶה מֵהֶן חָכְמָתוֹ שֶׁאֵין לָהּ עֵרֶךְ וְלֹא קֵץ, מִיָּד הוּא אוֹהֵב וּמְשַׁבֵּחַ וּמְפָאֵר.</p>
+      <div>
+        <p class="en">And what is the path to loving and fearing Him? When a person contemplates His great and wondrous works and creations, and sees in them His wisdom that has no measure and no end, he immediately loves, praises and glorifies.</p>
+        <span class="src">Rambam · Hilchos Yesodei HaTorah 2:2</span>
+      </div>
+    </section>
+
+    <section class="sec" id="creature">
+      <div class="sec-head">
+        <span class="cr-badge"><i></i>New twice a week</span>
+        <h2>Creature of the Week</h2>
+      </div>
+      <div class="creature">
+        <figure class="cr-main">
+          <div class="cr-photo"><img id="cr-img" src="creature/egyptian-vulture-portrait.jpg" alt="Close-up of an Egyptian vulture with white feathers and a bright yellow face"></div>
+          <figcaption class="cr-credit" id="cr-credit"></figcaption>
+          <div class="cr-thumbs" id="cr-thumbs"></div>
+        </figure>
+        <div>
+          <div class="cr-name">
+            <h3>The Egyptian Vulture</h3>
+            <span class="sci">Neophron percnopterus · also called “Pharaoh’s chicken”</span>
+            <span class="he" lang="he">רָחָם</span>
+          </div>
+          <ul class="cr-facts">
+            <li><span class="ic">1</span><div><b>It uses tools</b><span>An ostrich egg is too thick for its beak, so it picks up a stone and throws it at the egg until it cracks. It is one of the very few birds known to use tools.</span></div></li>
+            <li><span class="ic">2</span><div><b>A face with no feathers</b><span>The bright yellow face is bare skin. Its color comes from pigments in the food it eats, and a brighter face is a sign of a healthier bird.</span></div></li>
+            <li><span class="ic">3</span><div><b>It flies between continents</b><span>Vultures that nest in Europe and the Middle East, including Israel, spend the winter in Africa south of the Sahara.</span></div></li>
+            <li><span class="ic">4</span><div><b>It is endangered</b><span>Its numbers have dropped sharply, and it is listed as endangered worldwide. In Israel, a small number still nest in places like the cliffs of Gamla, where one of these photos was taken.</span></div></li>
+          </ul>
+          <div class="cr-torah">
+            <span class="eyebrow">In the Torah</span>
+            <div class="he" lang="he">לָמָּה נִקְרָא שְׁמוֹ רָחָם? כֵּיוָן שֶׁבָּא רָחָם, בָּאִים רַחֲמִים לָעוֹלָם</div>
+            <p>The <i>racham</i> is one of the birds the Torah lists as not kosher (Vayikra 11:18), and many identify it with the Egyptian vulture. The Gemara (Chullin 63a) says in the name of Rabbi Yochanan: “Why is it called <i>racham</i>? Because when the racham comes, mercy (<i>rachamim</i>) comes to the world.”</p>
+            <small>Identifications of the Torah’s birds are discussed by the poskim and are not certain.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="guess">
+      <div class="sec-head">
+        <span class="eyebrow">Quiz</span>
+        <h2>How much wonder do you know?</h2>
+        <p>Eight questions from the pages of Niflaos HaBorei. Pick an answer to see if you're right and learn the story behind it.</p>
+      </div>
+      <div class="quiz" id="quiz" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section class="sec" id="lab" style="padding-top: 0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Try it yourself</span>
+        <h2>Two experiments you can do right now</h2>
+        <p>Straight from the magazine's "Try it" boxes, made to work on your screen.</p>
+      </div>
+      <div class="lab-tabs" role="tablist" aria-label="Experiments">
+        <button type="button" class="chip" role="tab" id="tab-bee" aria-controls="lab-bee" aria-selected="true" aria-pressed="true">Decode the bee dance</button>
+        <button type="button" class="chip" role="tab" id="tab-eye" aria-controls="lab-eye" aria-selected="false" aria-pressed="false">Find your blind spot</button>
+      </div>
+
+      <div class="lab" id="lab-bee" role="tabpanel" aria-labelledby="tab-bee">
+        <div class="lab-grid">
+          <figure>
+            <figcaption>1 · Inside the dark hive</figcaption>
+            <svg viewBox="0 0 220 230" role="img" aria-label="The bee's waggle run on the comb">
+              <rect width="220" height="230" fill="#F2C14E" opacity=".35"></rect>
+              <g id="comb" fill="none" stroke="#B86A12" stroke-opacity=".25" stroke-width="1"></g>
+              <line x1="110" y1="200" x2="110" y2="30" stroke="#1C2420" stroke-width="1.5" stroke-dasharray="5 5"></line>
+              <text x="110" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2420" font-family="Instrument Sans, sans-serif">UP = toward the sun</text>
+              <line id="run" x1="110" y1="125" x2="110" y2="55" stroke="#B86A12" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 6"></line>
+              <g id="bee">
+                <ellipse rx="9" ry="6" fill="#1C2420"></ellipse>
+                <ellipse rx="9" ry="6" fill="none" stroke="#F2C14E" stroke-width="2.4" stroke-dasharray="3 3"></ellipse>
+                <ellipse cx="-2" cy="-7" rx="5" ry="3" fill="#FFFFFF" opacity=".8"></ellipse>
+              </g>
+            </svg>
+          </figure>
+          <figure>
+            <figcaption>2 · Out in the field</figcaption>
+            <svg viewBox="0 0 220 230" role="img" aria-label="The flowers relative to the sun and the hive">
+              <rect width="220" height="230" fill="#DCE6E4"></rect>
+              <circle cx="110" cy="26" r="15" fill="#F2C14E" stroke="#B86A12" stroke-width="2.5"></circle>
+              <text x="132" y="30" font-size="11" font-weight="700" fill="#1C2420" font-family="Instrument Sans, sans-serif">Sun</text>
+              <line x1="110" y1="195" x2="110" y2="46" stroke="#1C2420" stroke-width="1.5" stroke-dasharray="5 5"></line>
+              <line id="path" x1="110" y1="195" x2="110" y2="80" stroke="#B86A12" stroke-width="4" stroke-linecap="round"></line>
+              <g id="flowers" fill="#2F6B4F"><circle r="7" cx="0" cy="0"></circle><circle r="6" cx="10" cy="8"></circle><circle r="5" cx="-9" cy="8"></circle><circle r="3" cx="0" cy="3" fill="#F2C14E"></circle></g>
+              <rect x="96" y="195" width="28" height="20" fill="#B86A12"></rect>
+              <text x="60" y="210" font-size="11" font-weight="700" fill="#1C2420" font-family="Instrument Sans, sans-serif">Hive</text>
+            </svg>
+          </figure>
+        </div>
+        <div class="lab-ctl">
+          <label for="dance" class="lab-say" id="dance-say">The bee waggles <b>straight up</b>: fly <b>toward the sun</b>.</label>
+          <input type="range" id="dance" min="-180" max="180" step="5" value="40">
+        </div>
+        <div class="lab-foot">
+          <span>Drag the slider to move the flowers. The angle of the waggle run from "up" matches the angle of the flowers from the sun. Karl von Frisch won a Nobel Prize in 1973 for decoding it.</span>
+          <span class="src" style="margin: 0">Niflaos HaBorei · Issue 1 · p.7</span>
+        </div>
+      </div>
+
+      <div class="lab" id="lab-eye" role="tabpanel" aria-labelledby="tab-eye" hidden>
+        <div class="blind" id="blind"><span class="bx">X</span><span class="bline"></span><span class="bd"></span></div>
+        <ol class="steps">
+          <li>Cover your <b>left</b> eye.</li>
+          <li>With your right eye, stare at the <b>X</b>. Don't look at the dot.</li>
+          <li>Start about an arm's length from the screen and slowly move closer.</li>
+          <li>At one spot, the dot vanishes.</li>
+        </ol>
+        <div class="lab-foot">
+          <div class="presets">
+            <button type="button" class="chip" id="saw-it" aria-pressed="false">The dot disappeared!</button>
+            <button type="button" class="chip" id="line-mode" aria-pressed="false">Try the broken line</button>
+          </div>
+          <span class="src" style="margin: 0">Niflaos HaBorei · Issue 1 · p.11</span>
+        </div>
+        <div class="reveal" id="eye-reveal" hidden>That's your blind spot, where the optic nerve leaves the eye and there are no rods or cones at all. Your brain fills in the gap so smoothly that you never notice. With the broken line, the gap seems to close up: your brain fills in what "should" be there. <i>He Who forms the eye, does He not see?</i> (Tehillim 94:9)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shelf sec" id="magazine">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The magazine</span>
+        <h2>Niflaos HaBorei, for every age</h2>
+        <p>Every issue comes in three editions on the same wonders. Tap a cover to read it page by page.</p>
+      </div>
+      <div class="shelf-bar">
+        <div class="presets" role="group" aria-label="Filter by edition">
+          <button type="button" class="chip" data-ed="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-ed="main" aria-pressed="false">Main</button>
+          <button type="button" class="chip" data-ed="adult" aria-pressed="false">Adult</button>
+          <button type="button" class="chip" data-ed="kids" aria-pressed="false">Kids</button>
+        </div>
+        <span class="pp" style="color: var(--shelf-muted); font-size: .9rem">Kislev 5787 · 2 issues · 70 pages</span>
+      </div>
+      <div class="covers" id="covers"></div>
+      <div class="ed-note">
+        <div><b>Main edition</b><span>For curious minds: the science, the pesukim and hands-on experiments.</span></div>
+        <div><b>Adult Edition</b><span>A journal in the light of Torah and Chazal, with every mekor cited.</span></div>
+        <div><b>Kids</b><span>Big pictures, short facts, puzzles and things to color.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="sec" id="listen">
+      <div class="sec-head">
+        <span class="eyebrow">Listen</span>
+        <h2>Two science podcasts, one tap away</h2>
+        <p>Short, wonder-filled episodes that play right here. Pick a show.</p>
+      </div>
+      <div class="listen">
+        <div class="pod">
+          <div class="lab-tabs" role="tablist" aria-label="Podcasts" id="show-tabs" style="margin-bottom: 4px">
+            <button type="button" class="chip" role="tab" data-show="0" aria-selected="true" aria-pressed="true">🌿 Deep Canopy</button>
+            <button type="button" class="chip" role="tab" data-show="1" aria-selected="false" aria-pressed="false">🪐 Journey to Space</button>
+          </div>
+          <span class="eyebrow" id="show-kind">A weekly science podcast</span>
+          <h3 id="show-name">Deep Canopy</h3>
+          <p class="ep-desc" id="show-tag" style="color: var(--muted)"></p>
+          <div class="player" id="player">
+            <button type="button" class="play" id="pl-play" aria-label="Play episode 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></button>
+            <div class="pl-main">
+              <div class="pl-top"><span class="n" id="pl-n">EP 1</span><b id="pl-title">The River in the Sky</b></div>
+              <span class="pl-time" id="pl-meta">October 8, 2026 · Alex &amp; Jordan</span>
+              <div class="wave" id="wave" aria-hidden="true"></div>
+              <input type="range" id="pl-seek" min="0" max="500" step="1" value="0" aria-label="Position in episode">
+              <div class="pl-row">
+                <span class="pl-time" id="pl-time">0:00 / 8:20</span>
+                <div class="pl-ctl">
+                  <button type="button" class="chip" id="pl-back" aria-label="Back 15 seconds">−15s</button>
+                  <button type="button" class="chip" id="pl-fwd" aria-label="Forward 15 seconds">+15s</button>
+                  <button type="button" class="chip" id="pl-rate" aria-label="Playback speed">1×</button>
+                </div>
+              </div>
+            </div>
+            <audio id="pl-audio" src="audio/ep1-river-in-the-sky.mp3" preload="metadata"></audio>
+          </div>
+          <p class="ep-desc" id="pl-desc">Trees that breathe out a second Amazon River. Read along as Amazon Lesson 1 in Issue 2.</p>
+          <button type="button" class="qz-link ep-read" id="pl-read" hidden>Read along: Amazon Lesson 1 in Issue 2</button>
+          <div class="ep-list" id="ep-list" aria-label="Episodes"></div>
+        </div>
+        <div class="pod" style="background: var(--surface)">
+          <span class="eyebrow">This Friday night</span>
+          <h3 lang="he" dir="rtl" style="text-align: right">וְתֵן טַל וּמָטָר לִבְרָכָה</h3>
+          <p>Outside Eretz Yisrael we begin asking for rain on <b>December 4</b>, sixty days after the autumn season begins (Taanis 10a). One big Amazon tree can breathe out 500 to 1,000 liters of water in a day. Now you know where some of that rain comes from.</p>
+          <a class="btn ghost" href="#magazine" data-open="main2" data-page="6" style="justify-self: start">Read Amazon Lesson 1</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="wonders" style="padding-top: 0">
+      <div class="sec-head">
+        <span class="eyebrow">Five wonders</span>
+        <h2>Each one beside its pasuk</h2>
+      </div>
+      <div class="wonders">
+        <article class="w">
+          <div class="he-t" lang="he">הַשָּׁמַיִם</div>
+          <h3>Sunlight is eight minutes old when it reaches you</h3>
+          <div class="pq" lang="he">הַשָּׁמַיִם מְסַפְּרִים כְּבוֹד אֵל<small>Tehillim 19:2</small></div>
+          <p>The sun sits about 150 million km away, at a distance that keeps water liquid on earth. Closer and the oceans would boil; farther and they would freeze.</p>
+        </article>
+        <article class="w">
+          <div class="he-t" lang="he">גּוּף הָאָדָם</div>
+          <h3>Every cell carries about two meters of folded instructions</h3>
+          <div class="pq" lang="he">וּמִבְּשָׂרִי אֶחֱזֶה אֱלוֹהַּ<small>Iyov 19:26</small></div>
+          <p>Stretched out, the DNA in one cell nucleus measures about two meters. Your heart beats about 100,000 times a day without a single thought from you.</p>
+        </article>
+        <article class="w">
+          <div class="he-t" lang="he">הַבְּרִיּוֹת</div>
+          <h3>A 100-gram bird flies pole to pole every year</h3>
+          <div class="pq" lang="he">שְׁאַל נָא בְהֵמוֹת וְתֹרֶךָּ<small>Iyov 12:7</small></div>
+          <p>The Arctic tern's yearly round trip averages about 70,900 km. No person taught it the route.</p>
+        </article>
+        <article class="w">
+          <div class="he-t" lang="he">הַצּוֹמֵחַ</div>
+          <h3>A seed waited 2,000 years for water</h3>
+          <div class="pq" lang="he">צַדִּיק כַּתָּמָר יִפְרָח<small>Tehillim 92:13</small></div>
+          <p>A date seed from Masada, from the time of the second Beis HaMikdash, sprouted in 2005. They named it Methuselah.</p>
+        </article>
+        <article class="w">
+          <div class="he-t" lang="he">הַמַּיִם</div>
+          <h3>Ice floats, so the fish live through the winter</h3>
+          <div class="pq" lang="he">הַנֹּתֵן שֶׁלֶג כַּצָּמֶר<small>Tehillim 147:16</small></div>
+          <p>Water expands about 9% when it freezes, so ice forms a lid on the lake while the water below stays near 4°C.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="he" lang="he">כֻּלָּם בְּחָכְמָה עָשִׂיתָ</span>
+    <span>Niflaos HaBorei · Figures are rounded, commonly cited estimates.</span>
+  </div>
+</footer>
+
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-labelledby="rd-title">
+  <div class="rd-bar">
+    <span class="rd-title" id="rd-title">Magazine</span>
+    <label for="rd-jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jump to page</label>
+    <select id="rd-jump"></select>
+    <button type="button" class="rd-btn" id="rd-zoom" aria-pressed="false">Zoom</button>
+    <button type="button" class="rd-btn" id="rd-close">Close</button>
+  </div>
+  <div class="rd-track" id="rd-track" tabindex="0" aria-label="Magazine pages"></div>
+  <div class="rd-foot">
+    <button type="button" class="rd-btn" id="rd-prev">‹ Previous</button>
+    <span class="rd-count" id="rd-count">1 / 1</span>
+    <button type="button" class="rd-btn" id="rd-next">Next ›</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  /* ---------- Sunflower with adjustable angle ---------- */
+  const canvas = document.getElementById('spiral');
+  const ctx = canvas.getContext('2d');
+  const angleInput = document.getElementById('angle');
+  const angleVal = document.getElementById('angle-val');
+  const verdict = document.getElementById('angle-verdict');
+  const presetBtns = document.querySelectorAll('.flower .chip[data-a]');
+  const N = 520;
+  let angleDeg = 137.5, shown = N, raf = null;
+
+  function drawSpiral(count) {
+    const r0 = canvas.getBoundingClientRect();
+    const w = Math.max(1, r0.width), dpr = window.devicePixelRatio || 1;
+    canvas.width = w * dpr; canvas.height = w * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const c = w / 2, scale = (w / 2 - 8) / Math.sqrt(N), a = angleDeg * Math.PI / 180;
+    ctx.clearRect(0, 0, w, w);
+    ctx.fillStyle = css('--accent-soft'); ctx.beginPath(); ctx.arc(c, c, w / 2 - 2, 0, Math.PI * 2); ctx.fill();
+    const seed = css('--seed'), accent = css('--leaf');
+    for (let i = 0; i < count; i++) {
+      const r = scale * Math.sqrt(i + 0.5), t = i * a;
+      const dot = Math.max(1.4, scale * 0.42 * (0.55 + 0.45 * (i / N)));
+      ctx.fillStyle = (i % 21 === 0) ? accent : seed;
+      ctx.beginPath(); ctx.arc(c + r * Math.cos(t), c + r * Math.sin(t), dot, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function grow() {
+    cancelAnimationFrame(raf);
+    if (reduce) { shown = N; drawSpiral(N); return; }
+    shown = 1;
+    const step = () => { shown = Math.min(N, shown + 5); drawSpiral(shown); if (shown < N) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  }
+  function setAngle(v) {
+    angleDeg = +v; angleInput.value = v;
+    angleVal.textContent = angleDeg.toFixed(1) + '°';
+    const golden = Math.abs(angleDeg - 137.5) < 0.15;
+    verdict.textContent = golden ? 'Perfect packing. No gaps.' : 'Gaps and spokes appear. Seeds are wasted.';
+    verdict.className = 'angle-verdict ' + (golden ? 'good' : 'bad');
+    presetBtns.forEach(b => b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.a - angleDeg) < 0.05)));
+    cancelAnimationFrame(raf); shown = N; drawSpiral(N);
+  }
+  angleInput.addEventListener('input', e => setAngle(e.target.value));
+  presetBtns.forEach(b => b.addEventListener('click', () => setAngle(b.dataset.a)));
+  document.getElementById('regrow').addEventListener('click', grow);
+  const redrawAll = () => drawSpiral(shown);
+  window.addEventListener('resize', redrawAll);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', redrawAll);
+  new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  drawSpiral(N);
+  setTimeout(grow, 350);
+
+  /* ---------- Creature of the week ---------- */
+  const CR = [
+    { src: 'creature/egyptian-vulture-portrait.jpg', alt: 'Close-up of an Egyptian vulture with white feathers and a bright yellow face', by: 'Carlos Delgado', lic: 'CC BY-SA 3.0', licUrl: 'https://creativecommons.org/licenses/by-sa/3.0', page: 'https://commons.wikimedia.org/wiki/File:Neophron_percnopterus_-_01.jpg' },
+    { src: 'creature/egyptian-vulture-gamla.jpg', alt: 'An Egyptian vulture flying past the rocky cliffs of Gamla nature reserve in Israel', by: 'Artemy Voikhansky', lic: 'CC BY-SA 4.0', licUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Neophron_percnopterus_at_Gamla.jpg' },
+    { src: 'creature/egyptian-vulture-flight.jpg', alt: 'An Egyptian vulture seen from below in flight, with black and white wings spread wide', by: 'MinoZig', lic: 'CC BY-SA 4.0', licUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Neophron_percnopterus_in_flight_il.jpg', tall: true },
+  ];
+  const crImg = document.getElementById('cr-img'), crCredit = document.getElementById('cr-credit'), crThumbs = document.getElementById('cr-thumbs');
+  function showCr(i) {
+    const c = CR[i];
+    crImg.src = c.src; crImg.alt = c.alt; crImg.classList.toggle('tall', !!c.tall);
+    crCredit.innerHTML = `Photo: <a href="${c.page}" target="_blank" rel="noopener"></a>, <a href="${c.licUrl}" target="_blank" rel="noopener">${c.lic}</a>, via Wikimedia Commons`;
+    crCredit.querySelector('a').textContent = c.by;
+    crThumbs.querySelectorAll('.cr-thumb').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  }
+  CR.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cr-thumb'; b.setAttribute('aria-label', 'Show photo ' + (i + 1) + ': ' + c.alt);
+    b.innerHTML = `<img src="${c.src}" alt="" loading="lazy">`;
+    b.addEventListener('click', () => showCr(i));
+    crThumbs.appendChild(b);
+  });
+  showCr(0);
+
+  /* ---------- Quiz ---------- */
+  const QUIZ = [
+    { q: 'How many hearts does an octopus have?', o: ['1', '2', '3'], a: 2, x: 'Two hearts pump blood through the gills, and the third sends it around the body. Its blood is blue, too, because it uses copper instead of iron.', ref: ['main1', 3, 'Issue 1 · The octopus'] },
+    { q: 'An Arctic tern weighs about 100 grams. How far does it fly in one year?', o: ['About 7,000 km', 'About 25,000 km', 'About 70,900 km'], a: 2, x: 'It flies from Greenland to Antarctica and back, along an S-shaped path that rides the winds. Over a lifetime that adds up to more than 2 million km.', ref: ['main1', 4, 'Issue 1 · The Arctic tern'] },
+    { q: 'How much honey does one worker bee make in her whole life?', o: ['About a cup', 'About a tablespoon', 'About 1/12 of a teaspoon'], a: 2, x: 'A summer worker bee lives only five or six weeks. Every jar of honey is the life’s work of hundreds of bees.', ref: ['main1', 5, 'Issue 1 · Honeybees'] },
+    { q: 'A date seed from Masada sprouted in 2005. About how old was it?', o: ['About 200 years', 'About 900 years', 'About 2,000 years'], a: 2, x: 'It came from around the time of the second Beis HaMikdash. It grew into a tall palm named Methuselah.', ref: ['main1', 9, 'Issue 1 · The seed from Masada'] },
+    { q: 'How many light-sensing rods are in the back of your eye?', o: ['About 120 thousand', 'About 12 million', 'About 120 million'], a: 2, x: 'Rods see in dim light. You also have about 6 million cones, which see color and fine detail.', ref: ['main1', 10, 'Issue 1 · The eye'] },
+    { q: 'How much water can one big Amazon tree breathe out in a single day?', o: ['About 10 liters', 'About 100 liters', 'Up to 1,000 liters'], a: 2, x: 'Together, the Amazon’s trees send up about as much water as the Amazon River itself: a “river in the sky.”', ref: ['main2', 6, 'Issue 2 · Amazon Lesson 1'] },
+    { q: 'Where does the yellow and gold in autumn leaves come from?', o: ['It was hiding under the green all summer', 'The cold paints it on', 'Rain washes it in'], a: 0, x: 'Yellow and orange pigments called carotenoids are there all summer, covered by green chlorophyll. When the green fades in the fall, the gold shows through.', ref: ['main2', 3, 'Issue 2 · Why leaves change color'] },
+    { q: 'A flowering dogwood has four big white “petals” in spring. What are they?', o: ['Its real flowers', 'Special leaves called bracts', 'Its seeds'], a: 1, x: 'The real flowers are the tiny yellow cluster in the middle. The buds for them are already formed in the fall and wait all winter.', ref: ['main2', 4, 'Issue 2 · The tree in the photo'] },
+  ];
+  const quiz = document.getElementById('quiz');
+  let qi = 0, results = [], order = [0, 1, 2];
+  function qzHeader() {
+    const dots = QUIZ.map((_, i) => `<i class="${results[i] === true ? 'right' : results[i] === false ? 'wrong' : i === qi ? 'cur' : ''}"></i>`).join('');
+    const right = results.filter(Boolean).length;
+    return `<div class="qz-top"><div class="qz-dots" aria-hidden="true">${dots}</div><span class="qz-score">Question ${Math.min(qi + 1, QUIZ.length)} of ${QUIZ.length} · ${right} right</span></div>`;
+  }
+  function showQ() {
+    const Q = QUIZ[qi];
+    quiz.innerHTML = qzHeader() + `<h3 class="qz-q"></h3><div class="qz-opts"></div>`;
+    quiz.querySelector('.qz-q').textContent = Q.q;
+    const opts = quiz.querySelector('.qz-opts');
+    order = Q.o.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    order.forEach((oi, i) => { const t = Q.o[oi];
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'qz-opt';
+      b.innerHTML = `<span class="k">${'ABC'[i]}</span><span></span>`;
+      b.lastChild.textContent = t;
+      b.addEventListener('click', () => answer(i));
+      opts.appendChild(b);
+    });
+  }
+  function answer(i) {
+    const Q = QUIZ[qi], ok = order[i] === Q.a, ci = order.indexOf(Q.a);
+    results[qi] = ok;
+    quiz.querySelectorAll('.qz-opt').forEach((b, j) => {
+      b.disabled = true;
+      if (j === ci) b.classList.add('right');
+      else if (j === i) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    quiz.querySelector('.qz-top').outerHTML = qzHeader();
+    const fb = document.createElement('div');
+    fb.className = 'qz-fb';
+    fb.innerHTML = `<span class="v ${ok ? 'right' : 'wrong'}">${ok ? 'Correct!' : 'Not quite. The answer is ' + 'ABC'[ci] + '.'}</span><p class="x"></p>`;
+    fb.querySelector('.x').textContent = Q.x;
+    const nav = document.createElement('div');
+    nav.className = 'qz-nav';
+    const last = qi === QUIZ.length - 1;
+    nav.innerHTML = `<button type="button" class="qz-link"></button><button type="button" class="btn">${last ? 'See my score' : 'Next question →'}</button>`;
+    nav.querySelector('.qz-link').textContent = 'Read it in the magazine: ' + Q.ref[2];
+    nav.querySelector('.qz-link').addEventListener('click', () => openReader(Q.ref[0], Q.ref[1]));
+    nav.querySelector('.btn').addEventListener('click', () => { qi++; qi < QUIZ.length ? showQ() : showEnd(); quiz.querySelector('button')?.focus(); });
+    quiz.append(fb, nav);
+  }
+  function showEnd() {
+    const right = results.filter(Boolean).length;
+    const msg = right === QUIZ.length ? 'A perfect score!' : right >= 5 ? 'Great job! Now you know even more.' : 'Every wrong answer is a new wonder learned.';
+    quiz.innerHTML = qzHeader() + `<div class="qz-end"><span class="big">${right} / ${QUIZ.length}</span><span class="he" lang="he">מָה רַבּוּ מַעֲשֶׂיךָ ה׳!</span><p>${msg} Find all of these, and many more, in the magazine.</p><div class="presets" style="justify-content:center"><button type="button" class="btn" id="qz-again">Play again</button><a class="btn ghost" href="#magazine">Go to the magazine</a></div></div>`;
+    quiz.querySelector('.qz-score').textContent = `Finished · ${right} right`;
+    document.getElementById('qz-again').addEventListener('click', () => { qi = 0; results = []; showQ(); });
+  }
+  showQ();
+
+  /* ---------- Lab tabs ---------- */
+  const tabs = [['tab-bee', 'lab-bee'], ['tab-eye', 'lab-eye']];
+  tabs.forEach(([t, p]) => document.getElementById(t).addEventListener('click', () => {
+    tabs.forEach(([t2, p2]) => {
+      const on = t2 === t;
+      document.getElementById(t2).setAttribute('aria-selected', String(on));
+      document.getElementById(t2).setAttribute('aria-pressed', String(on));
+      document.getElementById(p2).hidden = !on;
+    });
+  }));
+
+  /* ---------- Bee dance ---------- */
+  const comb = document.getElementById('comb');
+  for (let row = 0; row < 9; row++) for (let col = 0; col < 8; col++) {
+    const x = col * 30 + (row % 2 ? 15 : 0), y = row * 26 + 10, r = 15;
+    const pts = [...Array(6)].map((_, k) => { const t = Math.PI / 3 * k + Math.PI / 6; return (x + r * Math.cos(t)).toFixed(1) + ',' + (y + r * Math.sin(t)).toFixed(1); }).join(' ');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'polygon'); p.setAttribute('points', pts); comb.appendChild(p);
+  }
+  const run = document.getElementById('run'), bee = document.getElementById('bee');
+  const path = document.getElementById('path'), flowersG = document.getElementById('flowers');
+  const dance = document.getElementById('dance'), say = document.getElementById('dance-say');
+  let theta = 40, beeT = 0, beeRaf = null;
+  const RUN = 70, CX = 110, CY = 125;
+  function describe(d) {
+    const a = Math.abs(d);
+    if (a === 0) return 'The bee waggles <b>straight up</b>: fly <b>toward the sun</b>.';
+    if (a === 180) return 'The bee waggles <b>straight down</b>: fly <b>directly away from the sun</b>.';
+    const side = d > 0 ? 'right' : 'left';
+    return `The bee waggles <b>${a}° ${side} of up</b>: fly <b>${a}° to the ${side} of the sun</b>.`;
+  }
+  function setDance(d) {
+    theta = +d; const t = theta * Math.PI / 180;
+    const ex = CX + RUN * Math.sin(t), ey = CY - RUN * Math.cos(t);
+    run.setAttribute('x2', ex.toFixed(1)); run.setAttribute('y2', ey.toFixed(1));
+    const R = 110, hx = 110, hy = 195;
+    const fx = hx + R * Math.sin(t), fy = hy - R * Math.cos(t);
+    const cfx = Math.max(16, Math.min(204, fx)), cfy = Math.max(52, Math.min(214, fy));
+    path.setAttribute('x2', cfx.toFixed(1)); path.setAttribute('y2', cfy.toFixed(1));
+    flowersG.setAttribute('transform', `translate(${cfx.toFixed(1)} ${cfy.toFixed(1)})`);
+    say.innerHTML = describe(theta);
+    if (reduce) placeBee(0.6);
+  }
+  function placeBee(p) {
+    const t = theta * Math.PI / 180;
+    const ux = Math.sin(t), uy = -Math.cos(t);
+    const wig = Math.sin(p * Math.PI * 14) * 5;
+    const x = CX + ux * RUN * p + (-uy) * wig, y = CY + uy * RUN * p + ux * wig;
+    bee.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${theta - 90})`);
+  }
+  function animateBee() {
+    beeT = (beeT + 0.008) % 1.25;
+    placeBee(Math.min(1, beeT));
+    beeRaf = requestAnimationFrame(animateBee);
+  }
+  dance.addEventListener('input', e => setDance(e.target.value));
+  setDance(40);
+  if (reduce) placeBee(0.6); else animateBee();
+
+  /* ---------- Blind spot ---------- */
+  document.getElementById('saw-it').addEventListener('click', e => {
+    e.currentTarget.setAttribute('aria-pressed', 'true');
+    document.getElementById('eye-reveal').hidden = false;
+  });
+  document.getElementById('line-mode').addEventListener('click', e => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    document.getElementById('blind').classList.toggle('line', on);
+    e.currentTarget.textContent = on ? 'Back to the dot' : 'Try the broken line';
+  });
+
+  /* ---------- Podcast wave ---------- */
+  const wave = document.getElementById('wave'), bars = [];
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('i');
+    s.style.height = (20 + 75 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.17))) + '%';
+    wave.appendChild(s); bars.push(s);
+  }
+  const au = document.getElementById('pl-audio'), playB = document.getElementById('pl-play');
+  const seek = document.getElementById('pl-seek'), ptime = document.getElementById('pl-time');
+  const rateB = document.getElementById('pl-rate'), rates = [1, 1.25, 1.5, 0.75];
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>';
+  const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg>';
+  const SHOWS = [
+    { name: 'Deep Canopy', kind: 'A weekly science podcast', hosts: 'Alex & Jordan', tag: 'Past the postcards and into the science of the Amazon rainforest: its climate, hidden history, living networks, and the forces reshaping it.', eps: [
+    { n: 1, t: 'The River in the Sky', date: 'October 8, 2026', src: 'audio/ep1-river-in-the-sky.mp3', d: 500.06, read: ['main2', 6], x: 'The Amazon moves as much water into the atmosphere as its river carries to the ocean. Follow that invisible current from a single leaf to farms, reservoirs, and cities across South America, and hear what breaks when the forest’s water pump weakens.' },
+    { n: 2, t: 'The Black Earth', date: 'October 15, 2026', src: 'audio/ep2-black-earth.mp3', d: 399.77, x: 'The Amazon’s natural soil is washed-out and barely farmable, yet scattered across the basin are patches of pitch-black earth, terra preta, that stay fertile thousands of years after people made them. How Indigenous Amazonians engineered the soil, and why modern biochar is trying to reinvent their recipe.' },
+    { n: 3, t: 'The Carbon Vault', date: 'October 22, 2026', src: 'audio/ep3-carbon-vault.mp3', d: 529.44, x: 'Under the flooded forests of northern Peru lies the largest peatland complex in the Americas, a waterlogged vault holding billions of tonnes of carbon that science overlooked until 2014. Into the Pastaza-Marañón peatlands, the most carbon-dense landscape in the Amazon.' },
+    ] },
+    { name: 'Journey to Space', kind: 'New series · planet by planet', hosts: 'Muse & Orion', tag: 'A short, wonder-filled tour of the solar system. Each stop explores one world in depth, its rivers, volcanoes, storms, moons and mysteries, told through the real evidence rovers, orbiters and telescopes have sent home.', eps: [
+      { n: 1, t: 'Mars: The Planet That Lost Its Sky', date: '', src: null, d: 627, x: 'First stop: a Mars that once had rivers, lakes, and a sky thick enough to hold them, and the story of where it all went.' },
+    ] },
+  ];
+  let show = 0, EPS = SHOWS[0].eps;
+  let dur = 500.06, ri = 0, cur = 0;
+  const epList = document.getElementById('ep-list'), plDesc = document.getElementById('pl-desc');
+  document.getElementById('pl-read').addEventListener('click', () => { const r = EPS[cur].read; if (r) openReader(r[0], r[1]); });
+  function loadEp(i, autoplay) {
+    const E = EPS[i]; cur = i; dur = E.d;
+    if (!E.src) { au.pause(); au.removeAttribute('src'); au.load(); }
+    else if (au.getAttribute('src') !== E.src) au.src = E.src;
+    au.playbackRate = rates[ri];
+    document.getElementById('pl-n').textContent = 'EP ' + E.n;
+    document.getElementById('pl-title').textContent = E.t;
+    plDesc.textContent = E.x; plDesc.hidden = !E.x;
+    document.getElementById('pl-meta').textContent = (E.date ? E.date + ' · ' : '') + SHOWS[show].hosts;
+    playB.disabled = !E.src; seek.disabled = !E.src;
+    document.getElementById('pl-read').hidden = !E.read;
+    seek.max = Math.floor(dur);
+    playB.setAttribute('aria-label', 'Play episode ' + E.n);
+    epList.querySelectorAll('.ep').forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
+    renderPl();
+    if (autoplay) au.play().catch(() => { ptime.textContent = 'Tap play to start.'; });
+  }
+  function buildList() {
+  epList.innerHTML = '';
+  EPS.forEach((E, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ep';
+    b.innerHTML = `<span class="n">EP ${E.n}</span><b></b><span class="d">${E.src ? Math.floor(Math.round(E.d) / 60) + ':' + String(Math.round(E.d) % 60).padStart(2, '0') : 'Coming soon'}</span>`;
+    b.querySelector('b').textContent = E.t;
+    b.setAttribute('aria-label', `Play episode ${E.n}, ${E.t}`);
+    b.addEventListener('click', () => { if (!E.src) { loadEp(i, false); return; } if (i === cur) { if (au.paused) au.play(); else au.pause(); } else loadEp(i, true); });
+    epList.appendChild(b);
+  });
+  }
+  const showTabs = document.querySelectorAll('#show-tabs .chip');
+  function setShow(k) {
+    show = k; EPS = SHOWS[k].eps; cur = -1;
+    showTabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === k)); t.setAttribute('aria-pressed', String(j === k)); });
+    document.getElementById('show-kind').textContent = SHOWS[k].kind;
+    document.getElementById('show-name').textContent = SHOWS[k].name;
+    document.getElementById('show-tag').textContent = SHOWS[k].tag;
+    buildList(); loadEp(0, false);
+  }
+  showTabs.forEach(t => t.addEventListener('click', () => setShow(+t.dataset.show)));
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function renderPl() {
+    if (cur >= 0 && !EPS[cur].src) { ptime.textContent = 'Audio coming soon'; seek.value = 0; bars.forEach(b => b.classList.remove('on')); return; }
+    const t = au.currentTime || 0;
+    ptime.textContent = fmt(t) + ' / ' + fmt(Math.round(dur));
+    seek.value = Math.floor(t);
+    const k = Math.round(t / dur * bars.length);
+    bars.forEach((b, i) => b.classList.toggle('on', i < k));
+  }
+  au.addEventListener('loadedmetadata', () => { if (isFinite(au.duration)) { dur = au.duration; seek.max = Math.floor(dur); } renderPl(); });
+  au.addEventListener('timeupdate', renderPl);
+  au.addEventListener('play', () => { playB.innerHTML = ICON_PAUSE; playB.setAttribute('aria-label', 'Pause episode ' + EPS[cur].n); });
+  au.addEventListener('pause', () => { playB.innerHTML = ICON_PLAY; playB.setAttribute('aria-label', 'Play episode ' + EPS[cur].n); });
+  au.addEventListener('error', () => { if (!EPS[cur] || !EPS[cur].src) return; ptime.textContent = 'The episode could not load. Check your connection and try again.'; });
+  playB.addEventListener('click', () => { if (au.paused) au.play().catch(() => { ptime.textContent = 'Tap play again to start.'; }); else au.pause(); });
+  seek.addEventListener('input', () => { au.currentTime = +seek.value; renderPl(); });
+  wave.addEventListener('click', e => { const r = wave.getBoundingClientRect(); au.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur; renderPl(); });
+  document.getElementById('pl-back').addEventListener('click', () => { au.currentTime = Math.max(0, au.currentTime - 15); renderPl(); });
+  document.getElementById('pl-fwd').addEventListener('click', () => { au.currentTime = Math.min(dur, au.currentTime + 15); renderPl(); });
+  rateB.addEventListener('click', () => { ri = (ri + 1) % rates.length; au.playbackRate = rates[ri]; rateB.textContent = rates[ri] + '×'; });
+  setShow(0);
+
+  /* ---------- Magazine ---------- */
+  const ISSUES = [
+    { id: 'main2', edition: 'main', editionName: 'Main edition', label: 'Issue 2', sub: 'Leaves, Allaire and the river in the sky', count: 10, latest: true },
+    { id: 'adult2', edition: 'adult', editionName: 'Adult Edition', label: 'Issue 2', sub: 'Two forests, one question', count: 14, latest: true },
+    { id: 'kids2', edition: 'kids', editionName: 'Kids', label: 'Issue 2', sub: 'Why do leaves turn red?', count: 8, latest: true },
+    { id: 'main1', edition: 'main', editionName: 'Main edition', label: 'Issue 1', sub: 'Three hearts, blue blood', count: 12 },
+    { id: 'adult1', edition: 'adult', editionName: 'Adult Edition', label: 'Issue 1', sub: 'The obligation to look', count: 16 },
+    { id: 'kids1', edition: 'kids', editionName: 'Kids', label: 'Issue 1', sub: 'Meet the octopus!', count: 10 },
+  ];
+  const cache = {}, fontsAdded = new Set();
+  function loadIssue(id) {
+    if (!cache[id]) cache[id] = fetch('mag/' + id + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+      d.fonts.forEach(h => { if (fontsAdded.has(h)) return; fontsAdded.add(h); const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); });
+      return d;
+    });
+    return cache[id];
+  }
+  function mountPage(host, html) {
+    const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>:host{display:block;overflow:hidden;contain:content}.pg{width:816px;height:1056px;transform:scale(var(--s,1));transform-origin:0 0}</style><div class="pg">${html}</div>`;
+  }
+  const ro = new ResizeObserver(entries => entries.forEach(e => e.target.style.setProperty('--s', e.contentRect.width / 816)));
+
+  const covers = document.getElementById('covers');
+  ISSUES.forEach(is => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'cover'; b.dataset.ed = is.edition;
+    b.setAttribute('aria-label', `Read ${is.editionName}, ${is.label}`);
+    b.innerHTML = `<span class="cover-art">${is.latest ? '<span class="badge">New</span>' : ''}<span class="ph"></span><span class="pagehost"></span></span><span class="cover-meta"><span class="ed"></span><span class="ti"></span><span class="pp"></span></span>`;
+    b.querySelector('.ph').textContent = `${is.editionName} · ${is.label}`;
+    b.querySelector('.ed').textContent = is.editionName;
+    b.querySelector('.ti').textContent = `${is.label}: ${is.sub}`;
+    b.querySelector('.pp').textContent = `${is.count} pages · Kislev 5787`;
+    b.addEventListener('click', () => openReader(is.id, 0));
+    covers.appendChild(b);
+    const host = b.querySelector('.pagehost');
+    ro.observe(host);
+    loadIssue(is.id).then(d => { mountPage(host, d.pages[0].html); b.querySelector('.ph').hidden = true; })
+      .catch(() => { b.querySelector('.ph').textContent = 'Cover could not load. Tap to try again.'; delete cache[is.id]; });
+  });
+  document.querySelectorAll('#magazine .chip[data-ed]').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('#magazine .chip[data-ed]').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    covers.querySelectorAll('.cover').forEach(cv => cv.hidden = !(c.dataset.ed === 'all' || cv.dataset.ed === c.dataset.ed));
+  }));
+
+  /* ---------- Reader ---------- */
+  const reader = document.getElementById('reader'), track = document.getElementById('rd-track');
+  const rdTitle = document.getElementById('rd-title'), rdCount = document.getElementById('rd-count');
+  const jump = document.getElementById('rd-jump'), prev = document.getElementById('rd-prev'), next = document.getElementById('rd-next');
+  const zoomBtn = document.getElementById('rd-zoom');
+  let pages = [], idx = 0, lastFocus = null, zoomed = false;
+
+  function fitPages() {
+    const availW = track.clientWidth - 32, availH = track.clientHeight - 24;
+    let w = Math.min(availW, availH * 816 / 1056);
+    if (zoomed) w = Math.min(816, Math.max(w * 2, availW));
+    track.querySelectorAll('.rd-page').forEach(h => { h.style.width = w + 'px'; h.style.height = (w * 1056 / 816) + 'px'; h.style.setProperty('--s', w / 816); });
+  }
+  function updateUI() {
+    rdCount.textContent = `${idx + 1} / ${pages.length}`;
+    prev.disabled = idx === 0; next.disabled = idx === pages.length - 1;
+    jump.value = String(idx);
+  }
+  function go(i, smooth) {
+    idx = Math.max(0, Math.min(pages.length - 1, i));
+    track.scrollTo({ left: idx * track.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    updateUI();
+  }
+  async function openReader(id, start) {
+    lastFocus = document.activeElement;
+    reader.hidden = false; document.body.style.overflow = 'hidden';
+    track.innerHTML = '<div class="rd-slide">Loading…</div>';
+    rdTitle.textContent = 'Loading…';
+    try {
+      const d = await loadIssue(id);
+      pages = d.pages;
+      rdTitle.textContent = d.title;
+      track.innerHTML = ''; jump.innerHTML = '';
+      pages.forEach((p, i) => {
+        const s = document.createElement('div'); s.className = 'rd-slide';
+        s.setAttribute('role', 'group'); s.setAttribute('aria-label', `Page ${i + 1}: ${p.title}`);
+        const h = document.createElement('div'); h.className = 'rd-page';
+        s.appendChild(h); track.appendChild(s); mountPage(h, p.html);
+        const o = document.createElement('option'); o.value = String(i); o.textContent = `${i + 1} · ${p.title}`; jump.appendChild(o);
+      });
+      fitPages();
+      requestAnimationFrame(() => go(start || 0, false));
+    } catch (e) {
+      rdTitle.textContent = 'This issue could not load';
+      track.innerHTML = '<div class="rd-slide">Check your connection, close this window and tap the cover again.</div>';
+      delete cache[id];
+    }
+    document.getElementById('rd-close').focus();
+  }
+  function closeReader() {
+    reader.hidden = true; document.body.style.overflow = '';
+    zoomed = false; reader.classList.remove('zoomed'); zoomBtn.setAttribute('aria-pressed', 'false');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById('rd-close').addEventListener('click', closeReader);
+  prev.addEventListener('click', () => go(idx - 1, true));
+  next.addEventListener('click', () => go(idx + 1, true));
+  jump.addEventListener('change', () => go(+jump.value, true));
+  zoomBtn.addEventListener('click', () => {
+    zoomed = !zoomed; reader.classList.toggle('zoomed', zoomed);
+    zoomBtn.setAttribute('aria-pressed', String(zoomed)); zoomBtn.textContent = zoomed ? 'Fit page' : 'Zoom';
+    fitPages(); go(idx, false);
+  });
+  let st = null;
+  track.addEventListener('scroll', () => {
+    clearTimeout(st);
+    st = setTimeout(() => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== idx) { idx = i; updateUI(); } }, 80);
+  });
+  window.addEventListener('resize', () => { if (!reader.hidden) { fitPages(); go(idx, false); } });
+  document.addEventListener('keydown', e => {
+    if (reader.hidden) return;
+    if (e.key === 'Escape') closeReader();
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1, true); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1, true); }
+    else if (e.key === 'Tab') {
+      const f = [...reader.querySelectorAll('button:not([disabled]), select, [tabindex="0"]')];
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); openReader(a.dataset.open, +(a.dataset.page || 0));
+  }));
+})();
+</script>
+
+</body>
+</html>
