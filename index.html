@@ -171,6 +171,48 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .cr-badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); }
 @media (max-width: 880px) { .creature { grid-template-columns: 1fr; } }
 
+/* This week */
+.wk-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); margin-bottom: 28px; }
+.wk-label { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; justify-content: center; }
+#wk-name { font-family: var(--font-he); font-weight: 700; font-size: 1.4rem; }
+#wk-date { color: var(--muted); }
+.badge-s { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--leaf); color: var(--bg); padding: 3px 9px; border-radius: 999px; }
+.wk-btn { border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 7px 14px; font-weight: 600; cursor: pointer; font-size: .9rem; }
+.wk-btn:hover:not(:disabled) { border-color: var(--accent); }
+.wk-btn:disabled { opacity: .35; cursor: default; }
+.wk-step { display: flex; gap: 14px; align-items: flex-start; margin: 44px 0 16px; }
+.wk-step.first { margin-top: 0; }
+.wk-n { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-family: var(--font-mono); flex-shrink: 0; }
+.wk-step h3 { font-family: var(--font-he); font-size: 1.5rem; line-height: 1.2; }
+.wk-step p { color: var(--muted); }
+.wk-eds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.wk-ed { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; text-align: left; cursor: pointer; min-width: 0; }
+.wk-ed > * { min-width: 0; }
+.wk-ed:hover { border-color: var(--accent); }
+.wk-ed .cv { position: relative; aspect-ratio: 816 / 1056; width: 84px; max-width: 100%; border-radius: 3px; overflow: hidden; background: var(--surface); box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+.wk-ed b { display: block; font-family: var(--font-he); font-size: 1.15rem; }
+.wk-ed .who { display: block; font-size: .85rem; color: var(--muted); }
+.wk-ed .st { font-size: .8rem; font-weight: 700; color: var(--accent); margin-top: 6px; display: block; }
+.wk-ed .st.done { color: var(--leaf); }
+.qz-gate { display: grid; gap: 12px; justify-items: start; }
+.qz-gate h4 { margin: 0; font-family: var(--font-he); font-size: 1.4rem; }
+.qz-gate p { color: var(--muted); }
+.pig { display: grid; gap: 12px; align-content: center; }
+.pig > div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; font-size: .9rem; }
+.pig i { height: 10px; border-radius: 99px; background: var(--surface); overflow: hidden; display: block; }
+.pig i b { display: block; height: 100%; width: 0; transition: width .2s; }
+.leaf-stage { font-family: var(--font-he); font-size: 1.15rem; min-height: 3.2em; }
+#leaf-svg { max-width: 260px; margin: 0 auto; background: transparent; }
+#leaf-g { transition: transform .9s ease-in, opacity .9s; transform-origin: 100px 250px; }
+#leaf-g.fall { transform: translate(30px, 60px) rotate(35deg); opacity: .25; }
+.tree-q { font-family: var(--font-he); font-size: 1.35rem; margin: 0 0 14px; }
+.tree-opts { display: grid; gap: 10px; max-width: 560px; }
+.tree-res { display: grid; gap: 10px; max-width: 620px; }
+.tree-res .nm { font-family: var(--font-he); font-weight: 700; font-size: 1.7rem; color: var(--accent); }
+.tree-res i { color: var(--muted); }
+.tree-path { font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+@media (max-width: 880px) { .wk-eds { grid-template-columns: 1fr; } }
+
 /* Lab */
 .lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .lab { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
@@ -324,8 +366,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     <a class="brand" href="#top" lang="he">נפלאות הבורא</a>
     <nav aria-label="Sections">
       <a href="#creature">Creature</a>
-      <a href="#guess">Quiz</a>
-      <a href="#lab">Try it</a>
+      <a href="#week">This week</a>
       <a href="#magazine">Magazine</a>
       <a href="#listen">Listen</a>
       <a href="#bracha">Brachos</a>
@@ -342,7 +383,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         <p class="hero-lede"><strong>How great are Your works, Hashem; You made them all with wisdom</strong> (Tehillim 104:24). Real wonders from the natural world, each beside a pasuk, with experiments to try and a magazine for every age.</p>
         <div class="hero-cta">
           <a class="btn" href="#magazine">Read the magazine</a>
-          <a class="btn ghost" href="#guess">Take the quiz</a>
+          <a class="btn ghost" href="#week">Take this week’s quiz</a>
         </div>
       </div>
       <div class="flower">
@@ -404,29 +445,32 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       </div>
     </section>
 
-    <section class="sec" id="guess">
+    <section class="sec" id="week">
       <div class="sec-head">
-        <span class="eyebrow">Quiz</span>
-        <h2>How much wonder do you know?</h2>
-        <p>Eight questions from the pages of Niflaos HaBorei. Pick an answer to see if you're right and learn the story behind it.</p>
+        <span class="eyebrow">This week</span>
+        <h2>Read it, then test yourself</h2>
+        <p>Every week has a new issue in three editions, a quiz on each one, and experiments to try. Start by reading.</p>
+      </div>
+      <div class="wk-bar">
+        <button type="button" class="wk-btn" id="wk-prev">‹ Earlier week</button>
+        <div class="wk-label" aria-live="polite"><span id="wk-name">Issue 2</span><span id="wk-date">Kislev 5787</span><span class="badge-s" id="wk-latest">This week</span></div>
+        <button type="button" class="wk-btn" id="wk-next">Later week ›</button>
+      </div>
+
+      <div class="wk-step first"><span class="wk-n">1</span><div><h3>Read this week’s issue</h3><p>Pick your edition. Each quiz is based on its edition, so read it first.</p></div></div>
+      <div class="wk-eds" id="wk-eds"></div>
+
+      <div class="wk-step"><span class="wk-n">2</span><div><h3>Take the quiz</h3><p>One quiz for each edition. Every answer is in the pages you just read.</p></div></div>
+      <div class="lab-tabs" role="tablist" aria-label="Quiz edition" id="qz-tabs">
+        <button type="button" class="chip" data-ed="kids" aria-pressed="false">Kids</button>
+        <button type="button" class="chip" data-ed="main" aria-pressed="true">Main</button>
+        <button type="button" class="chip" data-ed="adult" aria-pressed="false">Adult</button>
       </div>
       <div class="quiz" id="quiz" aria-live="polite"></div>
-    </section>
-  </div>
 
-  <section class="sec" id="lab" style="padding-top: 0">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow">Try it yourself</span>
-        <h2>Two experiments you can do right now</h2>
-        <p>Straight from the magazine's "Try it" boxes, made to work on your screen.</p>
-      </div>
-      <div class="lab-tabs" role="tablist" aria-label="Experiments">
-        <button type="button" class="chip" role="tab" id="tab-bee" aria-controls="lab-bee" aria-selected="true" aria-pressed="true">Decode the bee dance</button>
-        <button type="button" class="chip" role="tab" id="tab-eye" aria-controls="lab-eye" aria-selected="false" aria-pressed="false">Find your blind spot</button>
-      </div>
-
-      <div class="lab" id="lab-bee" role="tabpanel" aria-labelledby="tab-bee">
+      <div class="wk-step" id="lab"><span class="wk-n">3</span><div><h3>Try it yourself</h3><p>This week’s experiments, straight from the magazine’s “Try it” boxes.</p></div></div>
+      <div class="lab-tabs" role="tablist" aria-label="Experiments" id="lab-tabs"></div>
+      <div class="lab" id="lab-bee" hidden>
         <div class="lab-grid">
           <figure>
             <figcaption>1 · Inside the dark hive</figcaption>
@@ -467,7 +511,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         </div>
       </div>
 
-      <div class="lab" id="lab-eye" role="tabpanel" aria-labelledby="tab-eye" hidden>
+      <div class="lab" id="lab-eye" hidden>
         <div class="blind" id="blind"><span class="bx">X</span><span class="bline"></span><span class="bd"></span></div>
         <ol class="steps">
           <li>Cover your <b>left</b> eye.</li>
@@ -484,8 +528,52 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         </div>
         <div class="reveal" id="eye-reveal" hidden>That's your blind spot, where the optic nerve leaves the eye and there are no rods or cones at all. Your brain fills in the gap so smoothly that you never notice. With the broken line, the gap seems to close up: your brain fills in what "should" be there. <i>He Who forms the eye, does He not see?</i> (Tehillim 94:9)</div>
       </div>
-    </div>
-  </section>
+
+      <div class="lab" id="lab-leaf" hidden>
+        <div class="lab-grid">
+          <figure>
+            <figcaption>Watch one leaf through the fall</figcaption>
+            <svg id="leaf-svg" viewBox="0 0 200 270" role="img" aria-label="A leaf whose color changes with the slider">
+              <g id="leaf-g">
+                <path id="leaf-shape" d="M100 8 C 160 40, 185 120, 150 190 C 130 225, 110 240, 100 250 C 90 240, 70 225, 50 190 C 15 120, 40 40, 100 8 Z" fill="#3E7B3A"></path>
+                <path d="M100 20 L 100 262" stroke="rgba(0,0,0,.28)" stroke-width="3" fill="none"></path>
+                <g fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2.5"><path d="M100 70 C 125 80, 145 100, 150 130"></path><path d="M100 70 C 75 80, 55 100, 50 130"></path><path d="M100 110 C 125 120, 142 145, 140 175"></path><path d="M100 110 C 75 120, 58 145, 60 175"></path><path d="M100 150 C 118 160, 128 180, 122 205"></path><path d="M100 150 C 82 160, 72 180, 78 205"></path></g>
+              </g>
+            </svg>
+          </figure>
+          <div class="pig">
+            <div><span>Chlorophyll</span><i><b id="pg-chl" style="background:#3E7B3A"></b></i></div>
+            <div><span>Carotenoids</span><i><b id="pg-car" style="background:#E3A82B"></b></i></div>
+            <div><span>Anthocyanins</span><i><b id="pg-ant" style="background:#8C2236"></b></i></div>
+            <div><span>Tannins</span><i><b id="pg-tan" style="background:#74512F"></b></i></div>
+            <p class="leaf-stage" id="leaf-stage"></p>
+          </div>
+        </div>
+        <div class="lab-ctl">
+          <div class="presets" role="group" aria-label="Kind of tree">
+            <button type="button" class="chip" data-tree="red" aria-pressed="true">Dogwood (makes red)</button>
+            <button type="button" class="chip" data-tree="gold" aria-pressed="false">A gold-only tree</button>
+            <button type="button" class="chip" data-tree="oak" aria-pressed="false">Oak (turns brown)</button>
+          </div>
+          <label for="leaf-t" class="flower-note">Drag from summer to late fall</label>
+          <input type="range" id="leaf-t" min="0" max="100" step="1" value="0">
+        </div>
+        <div class="lab-foot">
+          <span>The gold was there all summer, hidden under the green. Red is made fresh in the fall. Brown comes from tannins.</span>
+          <button type="button" class="qz-link" data-mag="2" data-p="3">Niflaos HaBorei · Issue 2 · p.4</button>
+        </div>
+      </div>
+
+      <div class="lab" id="lab-tree" hidden>
+        <div class="tree-path" id="tree-path"></div>
+        <div id="tree-box"></div>
+        <div class="lab-foot">
+          <span>Take it to Allaire or any woods near you. Answer what you see, and it tells you which tree it is.</span>
+          <button type="button" class="qz-link" data-mag="2" data-p="5">Niflaos HaBorei · Issue 2 · p.6</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <section class="shelf sec" id="magazine">
     <div class="wrap">
@@ -727,23 +815,108 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   });
   showCr(0);
 
-  /* ---------- Quiz ---------- */
-  const QUIZ = [
-    { q: 'How many hearts does an octopus have?', o: ['1', '2', '3'], a: 2, x: 'Two hearts pump blood through the gills, and the third sends it around the body. Its blood is blue, too, because it uses copper instead of iron.', ref: ['main1', 3, 'Issue 1 · The octopus'] },
-    { q: 'An Arctic tern weighs about 100 grams. How far does it fly in one year?', o: ['About 7,000 km', 'About 25,000 km', 'About 70,900 km'], a: 2, x: 'It flies from Greenland to Antarctica and back, along an S-shaped path that rides the winds. Over a lifetime that adds up to more than 2 million km.', ref: ['main1', 4, 'Issue 1 · The Arctic tern'] },
-    { q: 'How much honey does one worker bee make in her whole life?', o: ['About a cup', 'About a tablespoon', 'About 1/12 of a teaspoon'], a: 2, x: 'A summer worker bee lives only five or six weeks. Every jar of honey is the life’s work of hundreds of bees.', ref: ['main1', 5, 'Issue 1 · Honeybees'] },
-    { q: 'A date seed from Masada sprouted in 2005. About how old was it?', o: ['About 200 years', 'About 900 years', 'About 2,000 years'], a: 2, x: 'It came from around the time of the second Beis HaMikdash. It grew into a tall palm named Methuselah.', ref: ['main1', 9, 'Issue 1 · The seed from Masada'] },
-    { q: 'How many light-sensing rods are in the back of your eye?', o: ['About 120 thousand', 'About 12 million', 'About 120 million'], a: 2, x: 'Rods see in dim light. You also have about 6 million cones, which see color and fine detail.', ref: ['main1', 10, 'Issue 1 · The eye'] },
-    { q: 'How much water can one big Amazon tree breathe out in a single day?', o: ['About 10 liters', 'About 100 liters', 'Up to 1,000 liters'], a: 2, x: 'Together, the Amazon’s trees send up about as much water as the Amazon River itself: a “river in the sky.”', ref: ['main2', 6, 'Issue 2 · Amazon Lesson 1'] },
-    { q: 'Where does the yellow and gold in autumn leaves come from?', o: ['It was hiding under the green all summer', 'The cold paints it on', 'Rain washes it in'], a: 0, x: 'Yellow and orange pigments called carotenoids are there all summer, covered by green chlorophyll. When the green fades in the fall, the gold shows through.', ref: ['main2', 3, 'Issue 2 · Why leaves change color'] },
-    { q: 'A flowering dogwood has four big white “petals” in spring. What are they?', o: ['Its real flowers', 'Special leaves called bracts', 'Its seeds'], a: 1, x: 'The real flowers are the tiny yellow cluster in the middle. The buds for them are already formed in the fall and wait all winter.', ref: ['main2', 4, 'Issue 2 · The tree in the photo'] },
+  /* ---------- This week: issues, quizzes, experiments ---------- */
+  const ED_NAMES = { kids: 'Kids', main: 'Main', adult: 'Adult' };
+  const ED_WHO = { kids: 'For young readers', main: 'For curious minds', adult: 'With Torah and Chazal' };
+  const WEEKS = [
+    { n: 1, label: 'Issue 1', date: 'Kislev 5787', mags: { kids: 'kids1', main: 'main1', adult: 'adult1' }, labs: [['bee', 'Decode the bee dance'], ['eye', 'Find your blind spot']],
+      quiz: {
+        kids: [
+          { q: 'How many hearts does an octopus have?', o: ['1', '2', '3'], a: 2, x: 'Two hearts pump blood to its gills, and one pumps blood to the rest of its body.', p: 2 },
+          { q: 'Why is an octopus’s blood blue?', o: ['It uses copper instead of iron', 'It drinks sea water', 'Because it lives in the cold'], a: 0, x: 'Our blood is red because it uses iron. Octopus blood uses copper, which makes it blue.', p: 2 },
+          { q: 'How does a bee show other bees where the flowers are?', o: ['It sings', 'It dances', 'It leaves a map'], a: 1, x: 'A bee that finds flowers does a wiggle dance to show the other bees which way to fly.', p: 4 },
+          { q: 'Who tells the ants what to do?', o: ['The queen', 'Nobody', 'The biggest ant'], a: 1, x: 'No ant is the boss. Each one does its job, and together they get it all done.', p: 5 },
+          { q: 'In winter, where does the ice form on a lake?', o: ['On top, like a blanket', 'At the bottom', 'In the middle'], a: 0, x: 'Water gets bigger when it freezes, so ice floats. The fish stay safe in the water underneath.', p: 6 },
+          { q: 'How long did the date seed from Masada sleep before it grew?', o: ['20 years', '200 years', '2,000 years'], a: 2, x: 'It was from the time of the second Beis HaMikdash. In 2005 it sprouted, and they named the tree Methuselah.', p: 7 },
+        ],
+        main: [
+          { q: 'Which metal makes octopus blood blue?', o: ['Iron', 'Copper', 'Gold'], a: 1, x: 'Octopus blood carries oxygen with hemocyanin, a copper-based molecule. Ours uses iron, which makes it red.', p: 3 },
+          { q: 'About how far does an Arctic tern fly in one year?', o: ['About 7,000 km', 'About 25,000 km', 'About 70,900 km'], a: 2, x: 'Trackers in 2010 showed an average round trip of about 70,900 km, along an S-shaped path down the Atlantic.', p: 4 },
+          { q: 'Why is honey kosher, even though bees are not?', o: ['Bees don’t make honey from their own bodies', 'Bees are kosher after all', 'Honey comes from flowers, so it has no din'], a: 0, x: 'The Gemara (Bechoros 7b) explains that bees take in nectar and store it, but the honey isn’t made from the bee itself.', p: 5 },
+          { q: 'A bee waggles straight down the comb. Where are the flowers?', o: ['Toward the sun', 'Directly away from the sun', 'Right next to the hive'], a: 1, x: 'Straight up means toward the sun, so straight down means directly away from it.', p: 6 },
+          { q: 'Which Mishnah rules on grain found in ant holes?', o: ['Peah 4:11', 'Berachos 9:2', 'Shabbos 7:2'], a: 0, x: 'Harvester ants in Eretz Yisrael store seeds underground, and the Mishnah in Peah 4:11 rules on who owns that grain.', p: 7 },
+          { q: 'At what temperature is water densest?', o: ['0°C', 'About 4°C', 'About 10°C'], a: 1, x: 'That’s why the bottom of a frozen lake stays near 4°C all winter, while the colder water floats up and freezes on top.', p: 8 },
+        ],
+        adult: [
+          { q: 'Which gate of Chovos HaLevavos is devoted to contemplating the wisdom in creation?', o: ['Shaar HaBechina', 'Shaar HaBitachon', 'Shaar HaTeshuva'], a: 0, x: 'Rabbeinu Bachya devotes Shaar HaBechina to it, and treats it as an obligation of the heart.', p: 2 },
+          { q: 'If scales alone identify a kosher fish, why does the Torah mention fins?', o: ['Yagdil Torah v’yadir (Chullin 66b)', 'Some fish have scales but no fins', 'Fins are the main sign'], a: 0, x: 'The Mishnah (Niddah 6:9) notes every fish with scales has fins. The Gemara answers: to magnify and glorify the Torah.', p: 4 },
+          { q: 'According to Chullin 63a, why is the stork called chasidah?', o: ['It does kindness with its companions by sharing its food', 'It returns at the same time every year', 'It nests near shuls'], a: 0, x: 'The Gemara explains that it does chasidus with its companions, sharing its food.', p: 6 },
+          { q: 'According to Rashi, the devash of “eretz zeis shemen u’dvash” is…', o: ['Bee honey', 'Date honey', 'Fig honey'], a: 1, x: 'Rashi explains it is date honey. The seventh of the shivas haminim is the date, not the bee.', p: 8 },
+          { q: 'What is special about Hannah, one of the ancient Judean date palms?', o: ['She is female, and bore dates after receiving Methuselah’s pollen', 'She is the oldest living tree in Israel', 'She sprouted on Masada itself'], a: 0, x: 'Grown from a seed found near Yericho, Hannah produced her first dates in 2020, pollinated by Methuselah.', p: 11 },
+          { q: 'Why must we look straight at a word in order to read it?', o: ['The cones crowd into the fovea, at the center of vision', 'Rods only work in dim light', 'The lens flips the image'], a: 0, x: 'The fovea, a tiny pit at the center of the retina, is packed with the cones that see fine detail.', p: 13 },
+        ],
+      } },
+    { n: 2, label: 'Issue 2', date: 'Kislev 5787', mags: { kids: 'kids2', main: 'main2', adult: 'adult2' }, labs: [['leaf', 'Watch a leaf change color'], ['tree', 'Name that tree']],
+      quiz: {
+        kids: [
+          { q: 'Where were the yellow and orange colors hiding all summer?', o: ['Under the green in the leaf', 'In the roots', 'In the rain'], a: 0, x: 'In the fall the green goes away, and the yellow and orange that were hiding underneath can finally show!', p: 3 },
+          { q: 'How many needles are in a pitch pine bundle?', o: ['2', '3', '5'], a: 1, x: 'Pitch pine needles come in bundles of 3. It loves the dry, sandy hills of Allaire.', p: 2 },
+          { q: 'The red oak is the state tree of which state?', o: ['New York', 'New Jersey', 'Florida'], a: 1, x: 'The red oak is New Jersey’s state tree. Its leaves have bumps called lobes, and it grows acorns.', p: 2 },
+          { q: 'A dogwood’s four big white “petals” are really…', o: ['Its real flowers', 'Special leaves', 'Its seeds'], a: 1, x: 'They are special leaves. The real flowers are the tiny yellow dots in the middle!', p: 4 },
+          { q: 'What do Amazon trees breathe out through tiny holes in their leaves?', o: ['Water', 'Smoke', 'Sand'], a: 0, x: 'All the trees together send up as much water as the giant Amazon River: a river in the sky!', p: 5 },
+          { q: 'When do we start asking for rain with “v’sein tal umatar”?', o: ['On Rosh Hashana', 'Friday night, December 4', 'On Pesach'], a: 1, x: 'Outside Eretz Yisrael, we start asking for rain in Shemoneh Esrei on Friday night, December 4.', p: 5 },
+        ],
+        main: [
+          { q: 'Which pigment do trees make fresh, right before their leaves fall?', o: ['Chlorophyll', 'Carotenoids', 'Anthocyanins'], a: 2, x: 'Reds and purples come from anthocyanins, made new in the fall. Scientists still debate why.', p: 3 },
+          { q: 'Which dogwood has round, button-like buds?', o: ['Flowering dogwood', 'Kousa dogwood', 'Both'], a: 0, x: 'Flowering dogwood’s buds look like tiny onions. Kousa’s are pointed. The buds helped solve the mystery tree.', p: 4 },
+          { q: 'A pine bundle has five soft needles. Which pine is it?', o: ['Pitch pine', 'Eastern white pine', 'Neither'], a: 1, x: 'Five means white pine (“W-H-I-T-E” has five letters). Three means pitch pine.', p: 5 },
+          { q: 'How did fallen leaves help bring iron to Allaire?', o: ['Their acids help dissolve iron from the sand', 'The leaves themselves contain iron', 'They were burned to make iron'], a: 0, x: 'Rotting pine needles and oak leaves release acids that dissolve iron, which collects in swampy ground as bog iron.', p: 2 },
+          { q: 'Which passuk does Rabbi Eliezer bring for rain rising from below?', o: ['V’eid ya’aleh min ha’aretz', 'Limtar hashamayim tishteh mayim', 'Hanosen sheleg katzamer'], a: 0, x: '“A mist rose up from the earth and watered the ground” (Bereishis 2:6), in Taanis 9b.', p: 7 },
+          { q: 'Which holly trees grow red berries?', o: ['All of them', 'Only the female trees', 'Only the oldest trees'], a: 1, x: 'Male and female flowers grow on separate holly trees, so only females bear berries.', p: 5 },
+        ],
+        adult: [
+          { q: 'Why does the diaspora begin v’sein tal umatar later than Eretz Yisrael?', o: ['It follows Bavel, sixty days after the autumn tekufah (Taanis 10a)', 'The rainy season starts later in America', 'It was set to begin at Chanukah'], a: 0, x: 'The Gemara sets the diaspora date by when Bavel needed its rain, and the diaspora follows the custom of Bavel.', p: 2 },
+          { q: 'What is the abscission layer?', o: ['Cells that seal off the leafstalk before the leaf falls', 'The waxy coat on a leaf', 'The bark layer that stores water'], a: 0, x: 'It gradually cuts the flow of water and sugar between leaf and twig. Then wind or rain finishes the work.', p: 5 },
+          { q: 'Which clue first pointed toward Kousa, not flowering dogwood?', o: ['Smooth bark with flaking patches', 'Round, button-shaped buds', 'Deep burgundy fall color'], a: 0, x: 'Mature flowering dogwoods crack into “alligator” blocks. The buds and color then pointed back to flowering dogwood.', p: 7 },
+          { q: 'How much of the rain that falls on them do Amazon trees return to the air?', o: ['About a tenth', 'About three-quarters', 'All of it'], a: 1, x: 'A parcel of moisture can fall and rise half a dozen times crossing the basin. Over 40% of Amazon rain is made by the forest.', p: 10 },
+          { q: 'In Taanis 9b, how does Rabbi Eliezer answer that ocean water is salty?', o: ['It is sweetened in the clouds', 'Rain comes only from the upper waters', 'Rivers wash the salt away'], a: 0, x: 'The Gemara (10a) grounds it in Tehillim 18:12. We would say the salt stays behind in the sea when water evaporates.', p: 12 },
+          { q: 'In Iyov 14:9, what does a cut-down tree do “at the scent of water”?', o: ['It buds again', 'It drops its leaves', 'It bears fruit at once'], a: 0, x: 'מֵרֵיחַ מַיִם יַפְרִחַ. There is hope for a tree: a picture of dormancy, like the dogwood’s waiting buds.', p: 9 },
+        ],
+      } },
   ];
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  let wi = WEEKS.length - 1, ed = 'main';
   const quiz = document.getElementById('quiz');
-  let qi = 0, results = [], order = [0, 1, 2];
+  let QUIZ = [], qi = 0, results = [], order = [0, 1, 2], started = false;
+  const isRead = id => store.get('read:' + id) === '1';
+  function renderWeek() {
+    const W = WEEKS[wi];
+    document.getElementById('wk-name').textContent = W.label;
+    document.getElementById('wk-date').textContent = W.date;
+    document.getElementById('wk-latest').hidden = wi !== WEEKS.length - 1;
+    document.getElementById('wk-prev').disabled = wi === 0;
+    document.getElementById('wk-next').disabled = wi === WEEKS.length - 1;
+    const eds = document.getElementById('wk-eds'); eds.innerHTML = '';
+    ['kids', 'main', 'adult'].forEach(e => {
+      const id = W.mags[e], b = document.createElement('button');
+      b.type = 'button'; b.className = 'wk-ed';
+      b.innerHTML = `<span class="cv"><span class="pagehost"></span></span><span><b>${ED_NAMES[e]} edition</b><span class="who">${ED_WHO[e]}</span><span class="st${isRead(id) ? ' done' : ''}">${isRead(id) ? '✓ Opened · read again' : 'Read it →'}</span></span>`;
+      b.setAttribute('aria-label', `Read the ${ED_NAMES[e]} edition of ${W.label}`);
+      b.addEventListener('click', () => openReader(id, 0));
+      eds.appendChild(b);
+      const host = b.querySelector('.pagehost'); ro.observe(host);
+      loadIssue(id).then(d => mountPage(host, d.pages[0].html)).catch(() => {});
+    });
+    started = false; showGate();
+    renderLabs();
+  }
+  function refreshReadMarks() { if (!document.getElementById('wk-eds')) return; const W = WEEKS[wi]; document.querySelectorAll('#wk-eds .wk-ed').forEach((b, i) => { const id = W.mags[['kids', 'main', 'adult'][i]], st = b.querySelector('.st'); st.className = 'st' + (isRead(id) ? ' done' : ''); st.textContent = isRead(id) ? '✓ Opened · read again' : 'Read it →'; }); if (!started) showGate(); }
+  document.getElementById('wk-prev').addEventListener('click', () => { if (wi > 0) { wi--; renderWeek(); } });
+  document.getElementById('wk-next').addEventListener('click', () => { if (wi < WEEKS.length - 1) { wi++; renderWeek(); } });
+  document.querySelectorAll('#qz-tabs .chip').forEach(t => t.addEventListener('click', () => {
+    ed = t.dataset.ed; document.querySelectorAll('#qz-tabs .chip').forEach(x => x.setAttribute('aria-pressed', String(x === t)));
+    started = false; showGate();
+  }));
+  function showGate() {
+    const W = WEEKS[wi], id = W.mags[ed], read = isRead(id);
+    quiz.innerHTML = `<div class="qz-gate"><span class="eyebrow">${W.label} · ${ED_NAMES[ed]} edition · ${W.quiz[ed].length} questions</span><h4>${read ? 'Ready? You’ve opened this edition.' : 'Read the ' + ED_NAMES[ed] + ' edition first'}</h4><p>${read ? 'Every question comes from its pages. Good luck!' : 'This quiz is about the ' + ED_NAMES[ed] + ' edition of ' + W.label + '. Every answer is in its pages.'}</p><div class="presets">${read ? '' : '<button type="button" class="btn" id="qz-read">Read the ' + ED_NAMES[ed] + ' edition</button>'}<button type="button" class="btn${read ? '' : ' ghost'}" id="qz-start">${read ? 'Start the quiz' : 'I’ve read it, start the quiz'}</button></div></div>`;
+    const r = document.getElementById('qz-read'); if (r) r.addEventListener('click', () => openReader(id, 0));
+    document.getElementById('qz-start').addEventListener('click', () => { QUIZ = W.quiz[ed]; qi = 0; results = []; started = true; showQ(); });
+  }
   function qzHeader() {
     const dots = QUIZ.map((_, i) => `<i class="${results[i] === true ? 'right' : results[i] === false ? 'wrong' : i === qi ? 'cur' : ''}"></i>`).join('');
     const right = results.filter(Boolean).length;
-    return `<div class="qz-top"><div class="qz-dots" aria-hidden="true">${dots}</div><span class="qz-score">Question ${Math.min(qi + 1, QUIZ.length)} of ${QUIZ.length} · ${right} right</span></div>`;
+    return `<div class="qz-top"><div class="qz-dots" aria-hidden="true">${dots}</div><span class="qz-score">${WEEKS[wi].label} · ${ED_NAMES[ed]} · Question ${Math.min(qi + 1, QUIZ.length)} of ${QUIZ.length} · ${right} right</span></div>`;
   }
   function showQ() {
     const Q = QUIZ[qi];
@@ -752,11 +925,11 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     const opts = quiz.querySelector('.qz-opts');
     order = Q.o.map((_, i) => i);
     for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-    order.forEach((oi, i) => { const t = Q.o[oi];
+    order.forEach((oi, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'qz-opt';
       b.innerHTML = `<span class="k">${'ABC'[i]}</span><span></span>`;
-      b.lastChild.textContent = t;
+      b.lastChild.textContent = Q.o[oi];
       b.addEventListener('click', () => answer(i));
       opts.appendChild(b);
     });
@@ -764,45 +937,121 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   function answer(i) {
     const Q = QUIZ[qi], ok = order[i] === Q.a, ci = order.indexOf(Q.a);
     results[qi] = ok;
-    quiz.querySelectorAll('.qz-opt').forEach((b, j) => {
-      b.disabled = true;
-      if (j === ci) b.classList.add('right');
-      else if (j === i) b.classList.add('wrong');
-      else b.classList.add('dim');
-    });
+    quiz.querySelectorAll('.qz-opt').forEach((b, j) => { b.disabled = true; if (j === ci) b.classList.add('right'); else if (j === i) b.classList.add('wrong'); else b.classList.add('dim'); });
     quiz.querySelector('.qz-top').outerHTML = qzHeader();
-    const fb = document.createElement('div');
-    fb.className = 'qz-fb';
+    const fb = document.createElement('div'); fb.className = 'qz-fb';
     fb.innerHTML = `<span class="v ${ok ? 'right' : 'wrong'}">${ok ? 'Correct!' : 'Not quite. The answer is ' + 'ABC'[ci] + '.'}</span><p class="x"></p>`;
     fb.querySelector('.x').textContent = Q.x;
-    const nav = document.createElement('div');
-    nav.className = 'qz-nav';
-    const last = qi === QUIZ.length - 1;
-    nav.innerHTML = `<button type="button" class="qz-link"></button><button type="button" class="btn">${last ? 'See my score' : 'Next question →'}</button>`;
-    nav.querySelector('.qz-link').textContent = 'Read it in the magazine: ' + Q.ref[2];
-    nav.querySelector('.qz-link').addEventListener('click', () => openReader(Q.ref[0], Q.ref[1]));
+    const nav = document.createElement('div'); nav.className = 'qz-nav';
+    const last = qi === QUIZ.length - 1, mag = WEEKS[wi].mags[ed];
+    nav.innerHTML = `<button type="button" class="qz-link">See it on page ${Q.p + 1}</button><button type="button" class="btn">${last ? 'See my score' : 'Next question →'}</button>`;
+    nav.querySelector('.qz-link').addEventListener('click', () => openReader(mag, Q.p));
     nav.querySelector('.btn').addEventListener('click', () => { qi++; qi < QUIZ.length ? showQ() : showEnd(); quiz.querySelector('button')?.focus(); });
     quiz.append(fb, nav);
   }
   function showEnd() {
     const right = results.filter(Boolean).length;
-    const msg = right === QUIZ.length ? 'A perfect score!' : right >= 5 ? 'Great job! Now you know even more.' : 'Every wrong answer is a new wonder learned.';
-    quiz.innerHTML = qzHeader() + `<div class="qz-end"><span class="big">${right} / ${QUIZ.length}</span><span class="he" lang="he">מָה רַבּוּ מַעֲשֶׂיךָ ה׳!</span><p>${msg} Find all of these, and many more, in the magazine.</p><div class="presets" style="justify-content:center"><button type="button" class="btn" id="qz-again">Play again</button><a class="btn ghost" href="#magazine">Go to the magazine</a></div></div>`;
-    quiz.querySelector('.qz-score').textContent = `Finished · ${right} right`;
+    const msg = right === QUIZ.length ? 'A perfect score!' : right >= QUIZ.length - 2 ? 'Great job! You read carefully.' : 'Every wrong answer is a new wonder learned. Look back at the pages and try again.';
+    quiz.innerHTML = qzHeader() + `<div class="qz-end"><span class="big">${right} / ${QUIZ.length}</span><span class="he" lang="he">מָה רַבּוּ מַעֲשֶׂיךָ ה׳!</span><p>${msg}</p><div class="presets" style="justify-content:center"><button type="button" class="btn" id="qz-again">Try again</button><button type="button" class="btn ghost" id="qz-other">Try another edition’s quiz</button></div></div>`;
+    quiz.querySelector('.qz-score').textContent = `${WEEKS[wi].label} · ${ED_NAMES[ed]} · Finished · ${right} right`;
     document.getElementById('qz-again').addEventListener('click', () => { qi = 0; results = []; showQ(); });
+    document.getElementById('qz-other').addEventListener('click', () => { document.getElementById('qz-tabs').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); started = false; showGate(); });
   }
-  showQ();
-
-  /* ---------- Lab tabs ---------- */
-  const tabs = [['tab-bee', 'lab-bee'], ['tab-eye', 'lab-eye']];
-  tabs.forEach(([t, p]) => document.getElementById(t).addEventListener('click', () => {
-    tabs.forEach(([t2, p2]) => {
-      const on = t2 === t;
-      document.getElementById(t2).setAttribute('aria-selected', String(on));
-      document.getElementById(t2).setAttribute('aria-pressed', String(on));
-      document.getElementById(p2).hidden = !on;
+  function renderLabs() {
+    const W = WEEKS[wi], tabs = document.getElementById('lab-tabs'); tabs.innerHTML = '';
+    ['bee', 'eye', 'leaf', 'tree'].forEach(k => { document.getElementById('lab-' + k).hidden = true; });
+    W.labs.forEach(([k, name], i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'tab');
+      b.textContent = name; b.dataset.lab = k;
+      b.addEventListener('click', () => showLab(k));
+      tabs.appendChild(b);
     });
-  }));
+    showLab(W.labs[0][0]);
+  }
+  function showLab(k) {
+    document.querySelectorAll('#lab-tabs .chip').forEach(b => { const on = b.dataset.lab === k; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-selected', String(on)); });
+    ['bee', 'eye', 'leaf', 'tree'].forEach(x => { document.getElementById('lab-' + x).hidden = x !== k; });
+  }
+  document.querySelectorAll('[data-mag]').forEach(b => b.addEventListener('click', () => openReader(WEEKS.find(w => w.n === +b.dataset.mag).mags.main, +b.dataset.p)));
+
+  /* ---------- Leaf color experiment ---------- */
+  (function () {
+    const shape = document.getElementById('leaf-shape'), t = document.getElementById('leaf-t'), stage = document.getElementById('leaf-stage'), g = document.getElementById('leaf-g');
+    const P = { chl: [62, 123, 58], car: [227, 168, 43], ant: [140, 34, 54], tan: [116, 81, 47] };
+    let tree = 'red';
+    function draw() {
+      const x = +t.value / 100;
+      const chl = Math.max(0, 1 - x * 1.5);
+      const car = x < 0.75 ? 0.9 : Math.max(0.15, 0.9 - (x - 0.75) * 3);
+      const ant = tree === 'red' ? Math.min(1, Math.max(0, (x - 0.2) * 2.4)) : tree === 'oak' ? Math.min(0.35, Math.max(0, (x - 0.4))) : 0;
+      const tan = tree === 'oak' ? Math.min(1, Math.max(0, (x - 0.35) * 1.6)) : Math.max(0, (x - 0.85) * 3);
+      const w = { chl: chl * 3, car: car * (1 - chl * 0.85) * (1 - ant * 0.75), ant: ant * 2.6, tan: tan * 1.2 };
+      const sum = w.chl + w.car + w.ant + w.tan || 1;
+      const rgb = [0, 1, 2].map(c => Math.round((P.chl[c] * w.chl + P.car[c] * w.car + P.ant[c] * w.ant + P.tan[c] * w.tan) / sum));
+      shape.setAttribute('fill', `rgb(${rgb.join(',')})`);
+      document.getElementById('pg-chl').style.width = (chl * 100) + '%';
+      document.getElementById('pg-car').style.width = (car * 100) + '%';
+      document.getElementById('pg-ant').style.width = (ant * 100) + '%';
+      document.getElementById('pg-tan').style.width = (tan * 100) + '%';
+      let msg;
+      if (x < 0.15) msg = 'Summer: the leaf is packed with green chlorophyll, catching sunlight to make food.';
+      else if (x < 0.45) msg = 'Early fall: the tree takes the chlorophyll apart and stores what it can. The hidden gold starts to show.';
+      else if (x < 0.8) msg = tree === 'red' ? 'Mid-fall: the dogwood makes brand-new red anthocyanins, right before the leaf drops.' : tree === 'oak' ? 'Mid-fall: tannins turn the oak leaf brown and copper.' : 'Mid-fall: with the green gone, the carotenoids that were there all summer turn the leaf gold.';
+      else if (x < 1) msg = 'Late fall: a layer of cells seals off the leafstalk. The leaf is ready to let go.';
+      else msg = 'The leaf falls. Next spring’s buds are already waiting on the twig.';
+      stage.textContent = msg;
+      g.classList.toggle('fall', x >= 1 && !reduce);
+    }
+    t.addEventListener('input', draw);
+    document.querySelectorAll('#lab-leaf [data-tree]').forEach(b => b.addEventListener('click', () => {
+      tree = b.dataset.tree; document.querySelectorAll('#lab-leaf [data-tree]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw();
+    }));
+    draw();
+  })();
+
+  /* ---------- Name that tree ---------- */
+  (function () {
+    const box = document.getElementById('tree-box'), pathEl = document.getElementById('tree-path');
+    const KEY = {
+      start: { q: 'Does it have needles or leaves?', o: [['Needles', 'needles'], ['Leaves', 'leaves']] },
+      needles: { q: 'Count the needles in one bundle. How many?', o: [['3, stiff needles', 'pitch'], ['5, soft needles', 'white']] },
+      leaves: { q: 'Is it green in winter, with stiff, spiny leaves?', o: [['Yes, spiny and evergreen', 'holly'], ['No', 'pairs']] },
+      pairs: { q: 'Do the leaves grow in pairs, opposite each other, with veins that curve toward the tip?', o: [['Yes', 'dogwood'], ['No', 'lobes']] },
+      lobes: { q: 'Does the leaf have deep bumps (lobes) along its edge?', o: [['Yes, it’s lobed', 'tips'], ['No, just wavy rounded teeth', 'chestnut']] },
+      tips: { q: 'Look at the tips of the lobes. Pointed with tiny bristles, or rounded?', o: [['Pointed, with bristles', 'red'], ['Rounded, no bristles', 'whiteoak']] },
+    };
+    const RES = {
+      pitch: ['Pitch pine', 'Pinus rigida', 'Very common on Allaire’s sandy hills. It is built for fire: it can sprout again from buds along its trunk after a burn.'],
+      white: ['Eastern white pine', 'Pinus strobus', 'Remember it this way: “W-H-I-T-E” has five letters, like its five needles.'],
+      holly: ['American holly', 'Ilex opaca', 'Male and female flowers grow on separate trees, so only female hollies have red berries.'],
+      dogwood: ['Flowering dogwood', 'Cornus florida', 'Look for round, button-like buds at the twig tips: next spring’s flowers, already packed and waiting.'],
+      chestnut: ['Chestnut oak', 'Quercus montana', 'An oak with no lobes at all, and thick, deeply ridged bark. It grows in dry, poor soil.'],
+      red: ['Red oak group', 'Quercus rubra and relatives', 'The northern red oak is New Jersey’s state tree. Black and scarlet oaks also have bristle tips; scarlet oak’s gaps cut almost to the middle.'],
+      whiteoak: ['White oak', 'Quercus alba', 'Its acorns ripen in one season, while the red oaks take two.'],
+    };
+    let trail = [];
+    function ask(node) {
+      if (RES[node]) return result(node);
+      const K = KEY[node];
+      pathEl.textContent = trail.length ? 'Your answers: ' + trail.join(' → ') : 'Answer a few questions about a tree you see.';
+      box.innerHTML = `<h4 class="tree-q"></h4><div class="tree-opts"></div>`;
+      box.querySelector('.tree-q').textContent = K.q;
+      K.o.forEach(([label, next], i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'qz-opt';
+        b.innerHTML = `<span class="k">${'AB'[i]}</span><span></span>`; b.lastChild.textContent = label;
+        b.addEventListener('click', () => { trail.push(label); ask(next); });
+        box.querySelector('.tree-opts').appendChild(b);
+      });
+    }
+    function result(k) {
+      const [nm, sci, fact] = RES[k];
+      pathEl.textContent = 'Your answers: ' + trail.join(' → ');
+      box.innerHTML = `<div class="tree-res"><span class="eyebrow">It’s probably a…</span><span class="nm"></span><i></i><p></p><div class="presets"><button type="button" class="btn" id="tree-again">Name another tree</button></div></div>`;
+      box.querySelector('.nm').textContent = nm; box.querySelector('i').textContent = sci; box.querySelector('p').textContent = fact;
+      document.getElementById('tree-again').addEventListener('click', () => { trail = []; ask('start'); });
+    }
+    ask('start');
+  })();
 
   /* ---------- Bee dance ---------- */
   const comb = document.getElementById('comb');
@@ -1065,6 +1314,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     updateUI();
   }
   async function openReader(id, start) {
+    store.set('read:' + id, '1'); setTimeout(refreshReadMarks, 0);
     lastFocus = document.activeElement;
     reader.hidden = false; document.body.style.overflow = 'hidden';
     track.innerHTML = '<div class="rd-slide">Loading…</div>';
@@ -1125,6 +1375,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   document.querySelectorAll('[data-open]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault(); openReader(a.dataset.open, +(a.dataset.page || 0));
   }));
+  renderWeek();
 })();
 </script>
 
