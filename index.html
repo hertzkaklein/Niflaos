@@ -213,6 +213,27 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .tree-path { font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
 @media (max-width: 880px) { .wk-eds { grid-template-columns: 1fr; } }
 
+/* Mars 3D + theme toggle */
+.pod.mars { background: #070B12; color: #EEF1EC; border: 0; display: grid; gap: 12px; align-content: start; position: relative; }
+.mars .eyebrow { color: var(--gold); }
+.mars h3 { color: #EEF1EC; }
+.mars-stage { position: relative; aspect-ratio: 1; max-width: 100%; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 50% 50%, #101826 0%, #05070C 70%); }
+.mars-stage canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.mars-stage canvas:active { cursor: grabbing; }
+.mars-era { position: absolute; left: 12px; top: 12px; font-family: var(--font-mono); font-size: .78rem; background: rgba(0,0,0,.55); border: 1px solid rgba(224,180,87,.35); padding: 4px 10px; border-radius: 999px; }
+.mars-hint { position: absolute; right: 12px; bottom: 10px; font-size: .75rem; color: #A9B4C6; }
+.mars-load { position: absolute; inset: 0; display: grid; place-items: center; color: #A9B4C6; font-size: .9rem; }
+.mars label { color: #C9D2DF; font-size: .88rem; }
+.mars-scale { display: flex; justify-content: space-between; font-size: .78rem; color: #A9B4C6; font-family: var(--font-mono); }
+.mars-say { font-family: var(--font-he); font-size: 1.1rem; min-height: 3em; }
+.mars-facts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: .9rem; color: #C9D2DF; }
+.mars-facts b { color: #F0B27A; }
+.mars .btn.ghost { color: #EEF1EC; border-color: rgba(255,255,255,.4); }
+.pod.mars.full { position: fixed; inset: 0; z-index: 60; border-radius: 0; overflow-y: auto; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.mars.full .mars-stage { max-width: min(100%, 78vh); margin: 0 auto; width: 100%; }
+.theme-btn { border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; font-size: .82rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+.theme-btn:hover { border-color: var(--accent); color: var(--fg); }
+
 /* Lab */
 .lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .lab { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
@@ -370,6 +391,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       <a href="#magazine">Magazine</a>
       <a href="#listen">Listen</a>
       <a href="#bracha">Brachos</a>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch between light and dark">Dark</button>
     </nav>
   </div>
 </header>
@@ -638,11 +660,31 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
           <button type="button" class="qz-link ep-read" id="pl-read" hidden>Read along: Amazon Lesson 1 in Issue 2</button>
           <div class="ep-list" id="ep-list" aria-label="Episodes"></div>
         </div>
-        <div class="pod" style="background: var(--surface)">
-          <span class="eyebrow">This Friday night</span>
-          <h3 lang="he" dir="rtl" style="text-align: right">וְתֵן טַל וּמָטָר לִבְרָכָה</h3>
-          <p>Outside Eretz Yisrael we begin asking for rain on <b>December 4</b>, sixty days after the autumn season begins (Taanis 10a). One big Amazon tree can breathe out 500 to 1,000 liters of water in a day. Now you know where some of that rain comes from.</p>
+        <div class="pod" id="side-canopy" style="background: var(--surface)">
+          <span class="eyebrow">Read along</span>
+          <h3>Episode 1 in the magazine</h3>
+          <p>“The River in the Sky” is also <b>Amazon Lesson 1</b> in Issue 2: one big Amazon tree can breathe out 500 to 1,000 liters of water a day, and together the trees send up as much water as the Amazon River itself.</p>
           <a class="btn ghost" href="#magazine" data-open="main2" data-page="6" style="justify-self: start">Read Amazon Lesson 1</a>
+        </div>
+        <div class="pod mars" id="side-space" hidden>
+          <span class="eyebrow">Explore in 3D</span>
+          <h3>The Planet That Lost Its Sky</h3>
+          <div class="mars-stage" id="mars-stage">
+            <canvas id="mars-cv" aria-label="A 3D Mars you can turn. Use the slider to go from ancient Mars to Mars today."></canvas>
+            <span class="mars-era" id="mars-era">Mars today</span>
+            <span class="mars-hint">Drag to turn</span>
+            <div class="mars-load" id="mars-load">Loading 3D Mars…</div>
+          </div>
+          <label for="mars-t">Go back in time</label>
+          <input type="range" id="mars-t" min="0" max="100" step="1" value="100">
+          <div class="mars-scale"><span>~4 billion years ago</span><span>Today</span></div>
+          <p class="mars-say" id="mars-say"></p>
+          <ul class="mars-facts">
+            <li><b>Rivers and lakes:</b> NASA’s Perseverance rover is exploring an ancient river delta in Jezero Crater, where a river once flowed into a lake.</li>
+            <li><b>A thin sky:</b> the air on Mars today is less than 1% as thick as Earth’s. Liquid water can’t last on the surface.</li>
+            <li><b>Where it went:</b> once Mars lost its global magnetic field, the solar wind stripped away much of its air, as the MAVEN spacecraft has measured.</li>
+          </ul>
+          <button type="button" class="btn ghost" id="mars-full" style="justify-self: start">Full screen</button>
         </div>
       </div>
     </section>
@@ -1175,6 +1217,9 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     document.getElementById('show-name').textContent = SHOWS[k].name;
     document.getElementById('show-tag').textContent = SHOWS[k].tag;
     buildList(); loadEp(0, false);
+    document.getElementById('side-canopy').hidden = k !== 0;
+    document.getElementById('side-space').hidden = k !== 1;
+    if (k === 1) initMars();
   }
   showTabs.forEach(t => t.addEventListener('click', () => setShow(+t.dataset.show)));
   const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -1244,6 +1289,120 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       out.innerHTML = `<b>${sec.toFixed(1)} s</b> → the lightning was about <b>${km.toFixed(1)} km</b> (${mi.toFixed(1)} miles) away.`;
     });
   })();
+
+  /* ---------- Light / dark switch ---------- */
+  (function () {
+    const btn = document.getElementById('theme-btn'), root = document.documentElement;
+    const sys = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const cur = () => root.getAttribute('data-theme') || sys();
+    const label = () => { btn.textContent = cur() === 'dark' ? 'Light' : 'Dark'; };
+    try { const saved = localStorage.getItem('theme'); if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved); } catch (e) {}
+    btn.addEventListener('click', () => { const next = cur() === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', next); try { localStorage.setItem('theme', next); } catch (e) {} label(); });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+    label();
+  })();
+
+  /* ---------- 3D Mars ---------- */
+  let marsStarted = false;
+  function initMars() {
+    if (marsStarted) return; marsStarted = true;
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    sc.onload = buildMars;
+    sc.onerror = () => { document.getElementById('mars-load').textContent = '3D Mars could not load. Check your connection.'; marsStarted = false; };
+    document.head.appendChild(sc);
+  }
+  function buildMars() {
+    const cv = document.getElementById('mars-cv'), stage = document.getElementById('mars-stage');
+    document.getElementById('mars-load').hidden = true;
+    const W = 512, H = 256;
+    function hash(x, y) { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
+    function vnoise(x, y) { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+    const elev = new Float32Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const lon = x / W * Math.PI * 2, lat = (y / H - 0.5) * Math.PI;
+      const px = Math.cos(lat) * Math.cos(lon) * 2, py = Math.cos(lat) * Math.sin(lon) * 2, pz = Math.sin(lat) * 2;
+      let e = 0, amp = 1, f = 1;
+      for (let o = 0; o < 5; o++) { e += amp * vnoise(px * f + pz * 1.7 * f + 10, py * f - pz * 0.9 * f + 3); amp *= 0.5; f *= 2.1; }
+      e = e / 1.9 - (Math.sin(lat) > 0.25 ? 0.12 : 0);
+      elev[y * W + x] = e;
+    }
+    const tex = document.createElement('canvas'); tex.width = W; tex.height = H;
+    const tctx = tex.getContext('2d'), img = tctx.createImageData(W, H);
+    const texture = new THREE.CanvasTexture(tex);
+    function paint(t) {
+      const sea = 0.40 + (1 - t) * 0.0, wet = 1 - t;
+      for (let y = 0; y < H; y++) {
+        const lat = Math.abs(y / H - 0.5) * 2;
+        for (let x = 0; x < W; x++) {
+          const i = y * W + x, e = elev[i];
+          let r = 150 + e * 110, g = 70 + e * 60, b = 40 + e * 35;
+          if (wet > 0.02 && e < sea) { const k = Math.min(1, wet * 1.4) * Math.min(1, (sea - e) * 9 + 0.35); r = r * (1 - k) + 30 * k; g = g * (1 - k) + 85 * k; b = b * (1 - k) + 150 * k; }
+          else if (wet > 0.3 && e < sea + 0.05) { const k = (wet - 0.3) * 0.6; r = r * (1 - k) + 95 * k; g = g * (1 - k) + 105 * k; b = b * (1 - k) + 70 * k; }
+          const cap = t > 0.5 ? 0.86 : 0.8;
+          if (lat > cap) { const k = Math.min(1, (lat - cap) * 12); r = r * (1 - k) + 235 * k; g = g * (1 - k) + 232 * k; b = b * (1 - k) + 228 * k; }
+          const o = i * 4; img.data[o] = r; img.data[o + 1] = g; img.data[o + 2] = b; img.data[o + 3] = 255;
+        }
+      }
+      tctx.putImageData(img, 0, 0); texture.needsUpdate = true;
+    }
+    const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
+    camera.position.set(0, 0, 6.2);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+    const sun = new THREE.DirectionalLight(0xfff2dd, 1.25); sun.position.set(5, 2, 4); scene.add(sun);
+    const planet = new THREE.Mesh(new THREE.SphereGeometry(1.5, 64, 48), new THREE.MeshStandardMaterial({ map: texture, roughness: 0.95, metalness: 0 }));
+    planet.rotation.z = 0.44; scene.add(planet);
+    const atmoMat = new THREE.MeshBasicMaterial({ color: 0x7fb6ff, transparent: true, opacity: 0.0, side: THREE.BackSide, depthWrite: false });
+    const atmo = new THREE.Mesh(new THREE.SphereGeometry(1.68, 48, 32), atmoMat); scene.add(atmo);
+    const haloMat = new THREE.MeshBasicMaterial({ color: 0xbfe0ff, transparent: true, opacity: 0.0, depthWrite: false });
+    const halo = new THREE.Mesh(new THREE.SphereGeometry(1.56, 48, 32), haloMat); scene.add(halo);
+    const moonMat = new THREE.MeshStandardMaterial({ color: 0x8a7f74, roughness: 1 });
+    const phobos = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 12), moonMat); phobos.scale.set(1.3, 1, 0.9); scene.add(phobos);
+    const deimos = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 12), moonMat); scene.add(deimos);
+    const stars = new THREE.BufferGeometry(), sp = new Float32Array(600 * 3);
+    for (let i = 0; i < 600; i++) { const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), R = 30; sp[i * 3] = R * Math.sin(ph) * Math.cos(th); sp[i * 3 + 1] = R * Math.sin(ph) * Math.sin(th); sp[i * 3 + 2] = R * Math.cos(ph); }
+    stars.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+    scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: 0xdfe6f5, size: 0.08 })));
+
+    const slider = document.getElementById('mars-t'), era = document.getElementById('mars-era'), say = document.getElementById('mars-say');
+    let pending = false;
+    function setT() {
+      const t = +slider.value / 100;
+      paint(t);
+      atmoMat.opacity = (1 - t) * 0.32; haloMat.opacity = (1 - t) * 0.10;
+      era.textContent = t > 0.95 ? 'Mars today' : t < 0.05 ? '~4 billion years ago' : 'Mars, losing its sky';
+      say.textContent = t > 0.95 ? 'Today Mars is cold and dry, with a sky so thin that water on the surface either freezes or escapes into the air.'
+        : t < 0.05 ? 'Long ago, scientists believe, Mars had rivers, lakes and a thicker sky that held them in, as the evidence its rovers found suggests.'
+        : 'As Mars lost its magnetic shield, the solar wind carried its air away, and the water dried up or froze.';
+      pending = false;
+    }
+    slider.addEventListener('input', () => { if (!pending) { pending = true; requestAnimationFrame(setT); } });
+    setT();
+
+    let drag = false, lx = 0, ly = 0, vy = 0.0025;
+    cv.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!drag) return; planet.rotation.y += (e.clientX - lx) * 0.01; planet.rotation.x = Math.max(-0.8, Math.min(0.8, planet.rotation.x + (e.clientY - ly) * 0.006)); lx = e.clientX; ly = e.clientY; });
+    cv.addEventListener('pointerup', () => { drag = false; });
+    function size() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / Math.max(1, r.height); camera.updateProjectionMatrix(); }
+    new ResizeObserver(size).observe(stage); size();
+    let tt = 0;
+    function frame() {
+      if (!document.getElementById('side-space').hidden) {
+        if (!drag && !reduce) planet.rotation.y += vy;
+        tt += reduce ? 0 : 0.016;
+        phobos.position.set(Math.cos(tt * 1.6) * 2.0, Math.sin(tt * 1.6) * 0.25, Math.sin(tt * 1.6) * 2.0);
+        deimos.position.set(Math.cos(tt * 0.5 + 2) * 2.6, Math.sin(tt * 0.5 + 2) * 0.15, Math.sin(tt * 0.5 + 2) * 2.6);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+    const box = document.getElementById('side-space'), fb = document.getElementById('mars-full');
+    fb.addEventListener('click', () => { const on = !box.classList.contains('full'); box.classList.toggle('full', on); fb.textContent = on ? 'Close full screen' : 'Full screen'; document.body.style.overflow = on ? 'hidden' : ''; requestAnimationFrame(size); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('full')) fb.click(); });
+  }
 
   /* ---------- Magazine ---------- */
   const ISSUES = [
