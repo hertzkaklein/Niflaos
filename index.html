@@ -218,7 +218,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .mars .eyebrow { color: var(--gold); }
 .mars h3 { color: #EEF1EC; }
 .mars-stage { position: relative; aspect-ratio: 1; max-width: 100%; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 50% 50%, #101826 0%, #05070C 70%); }
-.mars-stage canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.mars-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .mars-stage canvas:active { cursor: grabbing; }
 .mars-era { position: absolute; left: 12px; top: 12px; font-family: var(--font-mono); font-size: .78rem; background: rgba(0,0,0,.55); border: 1px solid rgba(224,180,87,.35); padding: 4px 10px; border-radius: 999px; }
 .mars-hint { position: absolute; right: 12px; bottom: 10px; font-size: .75rem; color: #A9B4C6; }
@@ -229,9 +229,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .mars-facts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: .9rem; color: #C9D2DF; }
 .mars-facts b { color: #F0B27A; }
 .mars .btn.ghost { color: #EEF1EC; border-color: rgba(255,255,255,.4); }
-.pod.mars.full { position: fixed; inset: 0; z-index: 60; border-radius: 0; overflow-y: auto; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.mars.full .mars-stage { max-width: min(100%, 78vh); margin: 0 auto; width: 100%; }
+.pod.mars.full { position: fixed; inset: 0; z-index: 60; grid-auto-rows: max-content; border-radius: 0; overflow-y: auto; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.pod.mars.full .mars-stage { width: min(100%, 62vh); height: auto; margin: 0 auto; }
+.pod.mars.full > * { max-width: 720px; width: 100%; justify-self: center; }
 .theme-btn { border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; font-size: .82rem; font-weight: 600; cursor: pointer; color: var(--muted); }
+.btn.mars-cta { background: #0B1320; border-color: #0B1320; color: #F0B27A; }
 .theme-btn:hover { border-color: var(--accent); color: var(--fg); }
 
 /* Lab */
@@ -391,6 +393,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       <a href="#magazine">Magazine</a>
       <a href="#listen">Listen</a>
       <a href="#bracha">Brachos</a>
+      <a href="#listen" data-mars3d>3D Mars</a>
       <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch between light and dark">Dark</button>
     </nav>
   </div>
@@ -406,6 +409,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         <div class="hero-cta">
           <a class="btn" href="#magazine">Read the magazine</a>
           <a class="btn ghost" href="#week">Take this week’s quiz</a>
+          <a class="btn mars-cta" href="#listen" data-mars3d>🪐 Explore Mars in 3D</a>
         </div>
       </div>
       <div class="flower">
@@ -1400,9 +1404,19 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     }
     frame();
     const box = document.getElementById('side-space'), fb = document.getElementById('mars-full');
+    marsReady = true;
     fb.addEventListener('click', () => { const on = !box.classList.contains('full'); box.classList.toggle('full', on); fb.textContent = on ? 'Close full screen' : 'Full screen'; document.body.style.overflow = on ? 'hidden' : ''; requestAnimationFrame(size); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('full')) fb.click(); });
+    if (marsWantFull) { marsWantFull = false; fb.click(); }
   }
+  let marsReady = false, marsWantFull = false;
+  function openMars3D() {
+    setShow(1);
+    const box = document.getElementById('side-space');
+    if (box.classList.contains('full')) return;
+    if (marsReady) document.getElementById('mars-full').click(); else marsWantFull = true;
+  }
+  document.querySelectorAll('[data-mars3d]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openMars3D(); }));
 
   /* ---------- Magazine ---------- */
   const ISSUES = [
