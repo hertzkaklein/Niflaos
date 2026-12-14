@@ -452,11 +452,11 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         <div>
           <div class="cr-name">
             <h3>The Rock Hyrax</h3>
-            <span class="sci">Procavia capensis · the elephant’s small cousin</span>
+            <span class="sci">Procavia capensis · the rock rabbit</span>
             <span class="he" lang="he">שָׁפָן</span>
           </div>
           <ul class="cr-facts">
-            <li><span class="ic">1</span><div><b>Its relatives are elephants</b><span>It looks like an oversized guinea pig, but its closest living relatives are elephants and manatees. It even has two small tusks: front teeth that keep growing.</span></div></li>
+            <li><span class="ic">1</span><div><b>Tiny tusks</b><span>It looks like an oversized guinea pig, but it has two small tusks, like a miniature elephant: front teeth that keep growing all its life.</span></div></li>
             <li><span class="ic">2</span><div><b>Feet like suction cups</b><span>The soles of its feet are soft, rubbery pads kept moist by glands. Muscles can pull up the middle of each pad, so it grips steep, smooth rock and runs straight up it.</span></div></li>
             <li><span class="ic">3</span><div><b>It needs the sun to warm up</b><span>A hyrax can’t keep its body temperature steady the way most mammals do. Colonies start the morning sunbathing together on the rocks and huddle close when it gets cold.</span></div></li>
             <li><span class="ic">4</span><div><b>A lookout on duty</b><span>While the group feeds, one hyrax keeps watch and gives a sharp alarm call at the sight of an eagle or a leopard, and everyone vanishes into the cracks. You can see them in Israel at Ein Gedi.</span></div></li>
@@ -674,14 +674,14 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
           <span class="eyebrow">Explore in 3D</span>
           <h3>The Planet That Lost Its Sky</h3>
           <div class="mars-stage" id="mars-stage">
-            <canvas id="mars-cv" aria-label="A 3D Mars you can turn. Use the slider to go from ancient Mars to Mars today."></canvas>
+            <canvas id="mars-cv" aria-label="A 3D Mars you can turn. Use the slider to go from Mars long ago to Mars today."></canvas>
             <span class="mars-era" id="mars-era">Mars today</span>
             <span class="mars-hint">Drag to turn</span>
             <div class="mars-load" id="mars-load">Loading 3D Mars…</div>
           </div>
           <label for="mars-t">Go back in time</label>
           <input type="range" id="mars-t" min="0" max="100" step="1" value="100">
-          <div class="mars-scale"><span>~4 billion years ago</span><span>Today</span></div>
+          <div class="mars-scale"><span>Long ago</span><span>Today</span></div>
           <p class="mars-say" id="mars-say"></p>
           <ul class="mars-facts">
             <li><b>Rivers and lakes:</b> NASA’s Perseverance rover is exploring an ancient river delta in Jezero Crater, where a river once flowed into a lake.</li>
@@ -1376,7 +1376,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       const t = +slider.value / 100;
       paint(t);
       atmoMat.opacity = (1 - t) * 0.32; haloMat.opacity = (1 - t) * 0.10;
-      era.textContent = t > 0.95 ? 'Mars today' : t < 0.05 ? '~4 billion years ago' : 'Mars, losing its sky';
+      era.textContent = t > 0.95 ? 'Mars today' : t < 0.05 ? 'Mars long ago' : 'Mars, losing its sky';
       say.textContent = t > 0.95 ? 'Today Mars is cold and dry, with a sky so thin that water on the surface either freezes or escapes into the air.'
         : t < 0.05 ? 'Long ago, scientists believe, Mars had rivers, lakes and a thicker sky that held them in, as the evidence its rovers found suggests.'
         : 'As Mars lost its magnetic shield, the solar wind carried its air away, and the water dried up or froze.';
