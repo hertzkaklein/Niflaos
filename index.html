@@ -483,7 +483,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         <button type="button" class="wk-btn" id="wk-next">Later week ›</button>
       </div>
 
-      <div class="wk-step first"><span class="wk-n">1</span><div><h3>Read this week’s issue</h3><p>Pick your edition. Each quiz is based on its edition, so read it first.</p></div></div>
+      <div class="wk-step first"><span class="wk-n">1</span><div><h3>Read this week’s issue</h3><p>Pick your edition. Each quiz is based on its edition, so read it first. Prefer paper? Open any edition and tap <b>⬇ PDF</b> to print it for the Shabbos table or the classroom.</p></div></div>
       <div class="wk-eds" id="wk-eds"></div>
 
       <div class="wk-step"><span class="wk-n">2</span><div><h3>Take the quiz</h3><p>One quiz for each edition. Every answer is in the pages you just read.</p></div></div>
@@ -771,6 +771,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     <span class="rd-title" id="rd-title">Magazine</span>
     <label for="rd-jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jump to page</label>
     <select id="rd-jump"></select>
+    <a class="rd-btn" id="rd-pdf" href="#" target="_blank" rel="noopener" download style="text-decoration:none">⬇ PDF</a>
     <button type="button" class="rd-btn" id="rd-zoom" aria-pressed="false">Zoom</button>
     <button type="button" class="rd-btn" id="rd-close">Close</button>
   </div>
@@ -1496,6 +1497,8 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       const d = await loadIssue(id);
       pages = d.pages;
       rdTitle.textContent = d.title;
+      const pdfName = { main1: 'niflaos-haborei-issue-1', adult1: 'niflaos-haborei-adult-issue-1', kids1: 'niflaos-haborei-kids-issue-1', main2: 'niflaos-haborei-issue-2', adult2: 'niflaos-haborei-adult-issue-2', kids2: 'niflaos-haborei-kids-issue-2' }[id];
+      const pdfA = document.getElementById('rd-pdf'); pdfA.hidden = !pdfName; if (pdfName) { pdfA.href = 'pdf/' + pdfName + '.pdf'; pdfA.setAttribute('aria-label', 'Download ' + d.title + ' as a PDF to print'); }
       track.innerHTML = ''; jump.innerHTML = '';
       pages.forEach((p, i) => {
         const s = document.createElement('div'); s.className = 'rd-slide';
