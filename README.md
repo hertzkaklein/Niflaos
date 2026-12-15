@@ -2,7 +2,7 @@
 
 Wonders of the Creator: real wonders of the natural world beside the pesukim.
 
-Live site: https://hertzkaklein.github.io/niflaos/
+Live site: https://niflaos.com/
 
 ## What's here
 
