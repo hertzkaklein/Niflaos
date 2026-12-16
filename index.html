@@ -421,6 +421,22 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .signup h3 { color: var(--shelf-fg); font-size: 1.6rem; }
 .signup p { color: var(--shelf-muted); }
 .signup .soon { color: var(--gold); border-color: rgba(224,180,87,.5); }
+/* Asher Yatzar: the body, one part a week */
+.by-hero { background: #3B1414; }
+.by-heart { width: min(100%, 220px); justify-self: center; color: #E8746A; }
+.by-heart svg { width: 100%; height: auto; display: block; transform-origin: 50% 55%; animation: by-beat 0.86s ease-in-out infinite; }
+.by-heart.tap svg { animation: none; }
+.by-heart.tap.go svg { animation: by-one .3s ease-out; }
+@keyframes by-beat { 0%, 30%, 100% { transform: scale(1); } 12% { transform: scale(1.08); } 20% { transform: scale(1.02); } }
+@keyframes by-one { 0% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.by-hero .bb-text .he b { color: #F2A59E; }
+.by-pulse { display: grid; gap: 12px; }
+.by-tap { font-size: 1.1rem; padding: 18px 26px; min-height: 64px; }
+.by-out { font-family: var(--font-mono); font-size: 1rem; min-height: 4.5em; display: grid; gap: 4px; }
+.by-out b { color: var(--accent); font-size: 1.35rem; }
+.by-next { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: .92rem; }
+.by-next span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+@media (prefers-reduced-motion: reduce) { .by-heart svg, .by-heart.tap.go svg { animation: none; } }
 @media (max-width: 880px) { .about { grid-template-columns: 1fr; } }
 
 footer { border-top: 1px solid var(--line); }
@@ -451,6 +467,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       <a href="#magazine">Magazine</a>
       <a href="#listen">Listen</a>
       <a href="#bracha">Brachos</a>
+      <a href="#body">Asher Yatzar</a>
       <a href="#about">About</a>
       <a href="#listen" data-mars3d>3D Explorer</a>
       <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch between light and dark">Dark</button>
@@ -848,6 +865,73 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   </div>
 
   <div class="wrap">
+    <section class="sec" id="body" style="padding-top: 0">
+      <div class="sec-head">
+        <span class="cr-badge"><i></i>A new part of the body every week</span>
+        <h2>Asher Yatzar</h2>
+        <p>We say it many times a day. Each week, one part of the body, what it really does, and the words in the bracha that describe it.</p>
+      </div>
+      <div class="bb">
+        <div class="bb-hero by-hero">
+          <div class="by-heart" id="by-heart" aria-hidden="true">
+            <svg viewBox="0 0 100 92"><path fill="currentColor" d="M50 88 C20 66 4 50 4 30 C4 15 15 4 29 4 C38 4 45 9 50 16 C55 9 62 4 71 4 C85 4 96 15 96 30 C96 50 80 66 50 88 Z"/><path d="M30 40 h14 l5 -12 l7 24 l5 -12 h10" fill="none" stroke="#3B1414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <span class="bb-saw">This week: the heart</span>
+            <h3>Four Hollows, Four Doors</h3>
+            <p class="sub">A pump about the size of your fist that has not stopped since before you were born.</p>
+          </div>
+          <div class="bb-text" style="grid-column: 1 / -1">
+            <div class="he" lang="he">…אֲשֶׁר יָצַר אֶת הָאָדָם בְּחׇכְמָה, וּבָרָא בוֹ נְקָבִים נְקָבִים <b>חֲלוּלִים חֲלוּלִים</b>. גָּלוּי וְיָדוּעַ לִפְנֵי כִסֵּא כְבוֹדֶךָ, שֶׁאִם <b>יִפָּתֵחַ</b> אֶחָד מֵהֶם, אוֹ <b>יִסָּתֵם</b> אֶחָד מֵהֶם…</div>
+            <span class="tr">…Who formed man with wisdom, and created in him many openings and many <b style="color: #F2A59E">hollows</b>. It is revealed and known before Your throne of glory that if one of them were to <b style="color: #F2A59E">open</b>, or one of them were to be <b style="color: #F2A59E">blocked</b>…</span>
+          </div>
+        </div>
+
+        <div class="bb-facts">
+          <div class="bb-fact"><span class="num">~100,000</span><b>Beats every day</b><span>At around 70 beats a minute, your heart beats about 100,000 times a day, awake or asleep.</span></div>
+          <div class="bb-fact"><span class="num">~7,000 L</span><b>Pumped every day</b><span>About 5 liters a minute at rest, which comes to more than 7,000 liters of blood a day.</span></div>
+          <div class="bb-fact"><span class="num">4</span><b>Hollows</b><span>Two small chambers on top collect the blood. Two strong ones below push it out, one side to the lungs and one side to the whole body.</span></div>
+          <div class="bb-fact"><span class="num">lub-dub</span><b>The sound is doors closing</b><span>Four valves open and shut with every beat so blood only flows one way. The "lub-dub" you hear is the valves snapping shut.</span></div>
+          <div class="bb-fact"><span class="num">⚡</span><b>Its own spark</b><span>A tiny cluster of cells in the heart sends out an electric signal for every beat. The heart doesn't wait for the brain to tell it to beat.</span></div>
+          <div class="bb-fact"><span class="num">~100,000 km</span><b>Of blood vessels</b><span>Laid end to end, your blood vessels would wrap around the earth about two and a half times. Most are thinner than a hair.</span></div>
+        </div>
+
+        <div class="bb-row">
+          <div class="bb-card">
+            <h4>Open and closed, at just the right time</h4>
+            <div class="pq" lang="he">שֶׁאִם יִפָּתֵחַ אֶחָד מֵהֶם, אוֹ יִסָּתֵם אֶחָד מֵהֶם</div>
+            <p>The heart is exactly what the bracha describes: hollows, with doors between them. Each valve has to open fully, then close tightly, again and again, about 100,000 times a day. If a valve doesn't close all the way, or a blood vessel gets blocked, the body feels it. Every beat that works is one more thing to thank Hashem for.</p>
+          </div>
+          <div class="bb-card bb-think">
+            <h4>When you say it</h4>
+            <p>The bracha ends <b>רוֹפֵא כׇל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</b>, "Who heals all flesh and acts wondrously." <b>מַפְלִיא</b> is the same word as <b>נִפְלְאוֹת</b>, the name of this site. Next time you say Asher Yatzar, think of the four doors in your chest opening and closing as you speak.</p>
+          </div>
+        </div>
+
+        <div class="bb-row">
+          <div class="bb-card by-pulse">
+            <h4>Count your own heartbeats</h4>
+            <p style="color: var(--muted)">Put two fingers on the inside of your wrist, below your thumb, or on the side of your neck. When you feel your pulse, tap the button with every beat. Ten taps is enough.</p>
+            <div class="storm-btns">
+              <button type="button" class="btn by-tap" id="by-tap">❤️ Tap with each beat</button>
+              <button type="button" class="btn ghost" id="by-reset">Start over</button>
+            </div>
+            <div class="by-out" id="by-out" aria-live="polite">Waiting for your first beat…</div>
+          </div>
+          <div class="bb-card bb-hal">
+            <h4 style="color: var(--fg)">The halacha in short</h4>
+            <ul>
+              <li><b>אֲשֶׁר יָצַר</b> is said after using the restroom and washing hands, each time.</li>
+              <li>It is also part of the morning brachos.</li>
+              <li>Say it slowly, with its meaning in mind.</li>
+            </ul>
+            <span>Sources: Berachos 60b; Shulchan Aruch Orach Chaim 6:1 and 7:1. Ask your Rav about your own practice.</span>
+          </div>
+        </div>
+        <div class="by-next"><b style="color: var(--fg)">Coming up:</b> <span>The eye</span> <span>The lungs</span> <span>The kidneys</span> <span>Bones</span> <span>The ear</span></div>
+      </div>
+    </section>
+
     <section class="sec" id="about">
       <div class="sec-head">
         <span class="eyebrow">About</span>
@@ -1761,6 +1845,27 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   }
   window.addEventListener('hashchange', route);
   if (location.hash) setTimeout(route, 50);
+
+  // Asher Yatzar: tap-along pulse counter
+  (function () {
+    const tap = document.getElementById('by-tap'), reset = document.getElementById('by-reset'), out = document.getElementById('by-out'), heart = document.getElementById('by-heart');
+    if (!tap) return;
+    let times = [];
+    const fmt = n => Math.round(n).toLocaleString('en-US');
+    tap.addEventListener('click', () => {
+      const now = performance.now();
+      if (times.length && now - times[times.length - 1] > 2500) times = [];
+      times.push(now); if (times.length > 16) times.shift();
+      heart.classList.add('tap'); heart.classList.remove('go'); void heart.offsetWidth; heart.classList.add('go');
+      if (times.length < 5) { out.innerHTML = `<span>${times.length} beat${times.length > 1 ? 's' : ''}… keep tapping</span>`; return; }
+      const gaps = []; for (let i = 1; i < times.length; i++) gaps.push(times[i] - times[i - 1]);
+      gaps.sort((a, b) => a - b);
+      const mid = gaps[Math.floor(gaps.length / 2)], bpm = Math.round(60000 / mid);
+      if (bpm < 35 || bpm > 200) { out.innerHTML = '<span>That doesn\'t look steady yet. Try tapping exactly with each beat.</span>'; return; }
+      out.innerHTML = `<span>About <b>${fmt(bpm)}</b> beats a minute</span><span>That's about <b>${fmt(bpm * 1440)}</b> beats in a day,</span><span>and about ${fmt(bpm * 1440 * 365)} in a year.</span>`;
+    });
+    reset.addEventListener('click', () => { times = []; heart.classList.remove('tap', 'go'); out.textContent = 'Waiting for your first beat…'; });
+  })();
 })();
 </script>
 
