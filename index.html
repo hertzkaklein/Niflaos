@@ -186,14 +186,16 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .wk-step h3 { font-family: var(--font-he); font-size: 1.5rem; line-height: 1.2; }
 .wk-step p { color: var(--muted); }
 .wk-eds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.wk-ed { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; text-align: left; cursor: pointer; min-width: 0; }
+.wk-ed { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 14px; align-items: center; text-align: left; cursor: pointer; min-width: 0; }
 .wk-ed > * { min-width: 0; }
 .wk-ed:hover { border-color: var(--accent); }
-.wk-ed .cv { position: relative; aspect-ratio: 816 / 1056; width: 84px; max-width: 100%; border-radius: 3px; overflow: hidden; background: var(--surface); box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+.wk-ed .cv { position: relative; aspect-ratio: 816 / 1056; width: min(100%, 240px); max-width: 100%; border-radius: 3px; overflow: hidden; background: var(--surface); box-shadow: 0 4px 10px rgba(0,0,0,.15); }
 .wk-ed b { display: block; font-family: var(--font-he); font-size: 1.15rem; }
 .wk-ed .who { display: block; font-size: .85rem; color: var(--muted); }
 .wk-ed .st { font-size: .8rem; font-weight: 700; color: var(--accent); margin-top: 6px; display: block; }
 .wk-ed .st.done { color: var(--leaf); }
+.wk-sheet { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--accent-soft); }
+.wk-sheet a { font-weight: 700; }
 .qz-gate { display: grid; gap: 12px; justify-items: start; }
 .qz-gate h4 { margin: 0; font-family: var(--font-he); font-size: 1.4rem; }
 .qz-gate p { color: var(--muted); }
@@ -235,6 +237,49 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .theme-btn { border: 1.5px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; font-size: .82rem; font-weight: 600; cursor: pointer; color: var(--muted); }
 .btn.mars-cta { background: #0B1320; border-color: #0B1320; color: #F0B27A; }
 .theme-btn:hover { border-color: var(--accent); color: var(--fg); }
+
+/* Mystery creature */
+.mys { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 3.5vw, 28px); }
+.mys > * { min-width: 0; }
+.mys-zoom { position: relative; aspect-ratio: 1; max-width: 100%; border-radius: 12px; overflow: hidden; background-size: 340%; background-repeat: no-repeat; transition: background-size .9s ease, background-position .9s ease; }
+.mys-zoom span { position: absolute; left: 10px; bottom: 10px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: rgba(0,0,0,.6); color: #fff; padding: 4px 10px; border-radius: 999px; }
+.mys h3 { font-family: var(--font-he); font-size: clamp(1.6rem, 3.6vw, 2.2rem); line-height: 1.1; }
+.mys-clues { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; counter-reset: c; }
+.mys-clues li { counter-increment: c; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; animation: clueIn .4s ease; }
+.mys-clues li::before { content: counter(c); width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-weight: 700; font-family: var(--font-mono); font-size: .85rem; }
+@keyframes clueIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mys-clues li { animation: none; } .mys-zoom { transition: none; } }
+.mys-guess { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.mys-guess input { flex: 1 1 180px; min-width: 0; font: inherit; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg); color: var(--fg); }
+.mys-msg { min-height: 1.6em; margin-top: 8px; font-weight: 600; }
+.mys-msg.no { color: var(--accent); }
+.mys-msg.yes { color: var(--leaf); }
+.mys-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+@media (max-width: 880px) { .mys { grid-template-columns: 1fr; } .mys-zoom { max-width: 420px; } }
+
+/* Wonders carousel */
+.wow { position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 18px; overflow: hidden; background: #0B1410; color: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+.wow-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.wow-track::-webkit-scrollbar { display: none; }
+.wow-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; position: relative; display: flex; align-items: flex-end; background-repeat: no-repeat; }
+.wow-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,10,8,.92) 0%, rgba(4,10,8,.55) 38%, rgba(4,10,8,0) 65%); }
+.wow-mys { background-image: url(creature/rock-hyrax-sunning.jpg); background-size: 520%; background-position: 27% 31%; }
+.wow-light { background: radial-gradient(circle at 70% 20%, #4B4F8C 0%, #1B2147 45%, #070A1C 100%); }
+.wow-bolt { position: absolute; top: 4%; left: 34%; width: 38%; height: auto; filter: drop-shadow(0 0 18px #FFE08A) drop-shadow(0 0 40px #B9A2FF); animation: boltflash 5s infinite; }
+@keyframes boltflash { 0%, 62%, 100% { opacity: 1; } 64% { opacity: .25; } 66% { opacity: 1; } 68% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .wow-bolt { animation: none; } }
+.wow-mars { background: #05070C url(img/hero-mars.jpg) center 22% / 92% no-repeat; }
+.wow-text { position: relative; padding: 0 24px 72px; display: grid; gap: 8px; }
+.wow-eye { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E0B457; }
+.wow-text h2 { margin: 0; font-family: var(--font-he); font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.05; color: #fff; }
+.wow-text p { color: #D7E0DA; font-size: 1rem; max-width: 34ch; }
+.wow-btn { justify-self: start; background: #E0B457; border-color: #E0B457; color: #1A1407; margin-top: 4px; }
+.wow-ctl { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; align-items: center; gap: 14px; }
+.wow-arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.35); color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.wow-dots { display: flex; gap: 8px; }
+.wow-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.4); cursor: pointer; }
+.wow-dots button[aria-current="true"] { background: #E0B457; width: 22px; border-radius: 999px; }
+@media (max-width: 880px) { .wow { max-width: 480px; width: 100%; justify-self: center; } }
 
 /* Lab */
 .lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
@@ -365,6 +410,19 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 @media (max-width: 880px) { .bb-hero, .bb-row { grid-template-columns: 1fr; } .bb-facts { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .bb-facts { grid-template-columns: 1fr; } }
 
+/* About + sign-up */
+.about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+.about > * { min-width: 0; }
+.about h3 { font-family: var(--font-he); font-size: 1.3rem; margin-bottom: 6px; }
+.about p { color: var(--muted); }
+.about-list { display: grid; gap: 16px; }
+.signup { background: var(--shelf); color: var(--shelf-fg); border-radius: 16px; padding: 24px; display: grid; gap: 10px; }
+.signup .eyebrow { color: var(--gold); }
+.signup h3 { color: var(--shelf-fg); font-size: 1.6rem; }
+.signup p { color: var(--shelf-muted); }
+.signup .soon { color: var(--gold); border-color: rgba(224,180,87,.5); }
+@media (max-width: 880px) { .about { grid-template-columns: 1fr; } }
+
 footer { border-top: 1px solid var(--line); }
 footer .wrap { padding-block: 28px 40px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); direction: rtl; }
@@ -389,10 +447,11 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     <a class="brand" href="#top" lang="he">נפלאות הבורא</a>
     <nav aria-label="Sections">
       <a href="#creature">Creature</a>
-      <a href="#week">This week</a>
+      <a href="#week">Latest issue</a>
       <a href="#magazine">Magazine</a>
       <a href="#listen">Listen</a>
       <a href="#bracha">Brachos</a>
+      <a href="#about">About</a>
       <a href="#listen" data-mars3d>3D Explorer</a>
       <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch between light and dark">Dark</button>
     </nav>
@@ -408,25 +467,24 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         <p class="hero-lede"><strong>How great are Your works, Hashem; You made them all with wisdom</strong> (Tehillim 104:24). Real wonders from the natural world, each beside a pasuk, with experiments to try and a magazine for every age.</p>
         <div class="hero-cta">
           <a class="btn" href="#magazine">Read the magazine</a>
-          <a class="btn ghost" href="#week">Take this week’s quiz</a>
+          <a class="btn ghost" href="#week">Take the quiz</a>
           <a class="btn mars-cta" href="#listen" data-mars3d>Explore in 3D</a>
         </div>
       </div>
-      <div class="flower">
-        <div class="spiral-box"><canvas id="spiral" aria-label="A sunflower head drawn seed by seed at the chosen angle"></canvas></div>
-        <div class="angle-row">
-          <span class="angle-val" id="angle-val">137.5°</span>
-          <span class="angle-verdict good" id="angle-verdict">Perfect packing. No gaps.</span>
+      <div class="wow" aria-roledescription="carousel" aria-label="Wonders of creation">
+        <div class="wow-track" id="wow-track">
+          <article class="wow-slide wow-mys" aria-label="1 of 3">
+            <div class="wow-text"><span class="wow-eye">Mystery creature</span><h2>Who am I?</h2><p>I live in Eretz Yisrael. My feet grip smooth rock like suction cups. And Shlomo HaMelech calls me wise.</p><a class="btn wow-btn" href="#creature">Solve the mystery</a></div>
+          </article>
+          <article class="wow-slide wow-light" aria-label="2 of 3">
+            <svg class="wow-bolt" viewBox="0 0 200 400" aria-hidden="true"><path d="M120 0 L 92 120 L 118 126 L 70 250 L 98 256 L 40 400 L 150 210 L 120 204 L 168 96 L 138 90 L 176 0 Z" fill="#FFF4D6"/></svg>
+            <div class="wow-text"><span class="wow-eye">Behind the Bracha</span><h2>Hotter than the surface of the sun.</h2><p>Gone in a fraction of a second, and it helps feed the plants below.</p><a class="btn wow-btn" href="#bracha">The wonder behind the bracha</a></div>
+          </article>
+          <article class="wow-slide wow-mars" aria-label="3 of 3">
+            <div class="wow-text"><span class="wow-eye">3D Explorer</span><h2>The planet that lost its sky.</h2><p>Long ago, scientists believe, Mars had rivers and lakes. Today it is dry and red.</p><a class="btn wow-btn" href="#listen" data-mars3d>Explore it in 3D</a></div>
+          </article>
         </div>
-        <label for="angle" class="flower-note">Each new seed turns by this angle. Hashem chose 137.5°. Try another and watch the gaps open.</label>
-        <input type="range" id="angle" min="90" max="180" step="0.1" value="137.5">
-        <div class="presets">
-          <button type="button" class="chip" data-a="137.5" aria-pressed="true">137.5° golden</button>
-          <button type="button" class="chip" data-a="137" aria-pressed="false">137°</button>
-          <button type="button" class="chip" data-a="120" aria-pressed="false">120°</button>
-          <button type="button" class="chip" data-a="144" aria-pressed="false">144°</button>
-          <button type="button" class="chip" id="regrow" aria-pressed="false">Grow again</button>
-        </div>
+        <div class="wow-ctl"><button type="button" class="wow-arrow" id="wow-prev" aria-label="Previous wonder">‹</button><div class="wow-dots" id="wow-dots"></div><button type="button" class="wow-arrow" id="wow-next" aria-label="Next wonder">›</button></div>
       </div>
     </section>
 
@@ -443,7 +501,18 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         <span class="cr-badge"><i></i>New every week</span>
         <h2>Creature of the Week</h2>
       </div>
-      <div class="creature">
+      <div class="mys" id="mystery">
+        <div class="mys-zoom" id="mys-zoom" role="img" aria-label="An extreme close-up of this week’s mystery creature"><span>Extreme close-up</span></div>
+        <div>
+          <span class="eyebrow">Mystery creature</span>
+          <h3>Who am I?</h3>
+          <ol class="mys-clues" id="mys-clues"></ol>
+          <div class="mys-btns"><button type="button" class="btn ghost" id="mys-next">Next clue</button><button type="button" class="btn ghost" id="mys-give">Show me the answer</button></div>
+          <form class="mys-guess" id="mys-form"><label for="mys-in" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your guess</label><input id="mys-in" autocomplete="off" placeholder="Your guess…"><button type="submit" class="btn">Guess</button></form>
+          <p class="mys-msg" id="mys-msg" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="creature" id="creature-reveal" hidden>
         <figure class="cr-main">
           <div class="cr-photo"><img id="cr-img" src="creature/rock-hyrax-sunning.jpg" alt="A rock hyrax stretched out on a warm boulder against a blue sky"></div>
           <figcaption class="cr-credit" id="cr-credit"></figcaption>
@@ -473,28 +542,29 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
 
     <section class="sec" id="week">
       <div class="sec-head">
-        <span class="eyebrow">This week</span>
+        <span class="eyebrow">Latest issue</span>
         <h2>Read it, then test yourself</h2>
-        <p>Every week has a new issue in three editions, a quiz on each one, and experiments to try. Start by reading.</p>
+        <p>Each issue comes in three editions, with a quiz on each one and experiments to try. Start by reading.</p>
       </div>
       <div class="wk-bar">
-        <button type="button" class="wk-btn" id="wk-prev">‹ Earlier week</button>
-        <div class="wk-label" aria-live="polite"><span id="wk-name">Issue 2</span><span id="wk-date">Kislev 5787</span><span class="badge-s" id="wk-latest">This week</span></div>
-        <button type="button" class="wk-btn" id="wk-next">Later week ›</button>
+        <button type="button" class="wk-btn" id="wk-prev">‹ Earlier issue</button>
+        <div class="wk-label" aria-live="polite"><span id="wk-name">Issue 2</span><span id="wk-date">Kislev 5787</span><span class="badge-s" id="wk-latest">Latest</span></div>
+        <button type="button" class="wk-btn" id="wk-next">Later issue ›</button>
       </div>
 
-      <div class="wk-step first"><span class="wk-n">1</span><div><h3>Read this week’s issue</h3><p>Pick your edition. Each quiz is based on its edition, so read it first. Prefer paper? Open any edition and tap <b>⬇ PDF</b> to print it for the Shabbos table or the classroom.</p></div></div>
+      <div class="wk-step first"><span class="wk-n">1</span><div><h3>Read the issue</h3><p>Pick your edition. Each quiz is based on its edition, so read it first. Prefer paper? Open any edition and tap <b>⬇ PDF</b> to print it for the Shabbos table or the classroom.</p></div></div>
       <div class="wk-eds" id="wk-eds"></div>
+      <p class="wk-sheet" id="wk-sheet" hidden></p>
 
       <div class="wk-step"><span class="wk-n">2</span><div><h3>Take the quiz</h3><p>One quiz for each edition. Every answer is in the pages you just read.</p></div></div>
       <div class="lab-tabs" role="tablist" aria-label="Quiz edition" id="qz-tabs">
-        <button type="button" class="chip" data-ed="kids" aria-pressed="false">Kids</button>
-        <button type="button" class="chip" data-ed="main" aria-pressed="true">Main</button>
-        <button type="button" class="chip" data-ed="adult" aria-pressed="false">Adult</button>
+        <button type="button" class="chip" data-ed="kids" aria-pressed="false">Junior</button>
+        <button type="button" class="chip" data-ed="main" aria-pressed="true">Explorer</button>
+        <button type="button" class="chip" data-ed="adult" aria-pressed="false">Iyun</button>
       </div>
       <div class="quiz" id="quiz" aria-live="polite"></div>
 
-      <div class="wk-step" id="lab"><span class="wk-n">3</span><div><h3>Try it yourself</h3><p>This week’s experiments, straight from the magazine’s “Try it” boxes.</p></div></div>
+      <div class="wk-step" id="lab"><span class="wk-n">3</span><div><h3>Try it yourself</h3><p>This issue’s experiments, straight from the magazine’s “Try it” boxes.</p></div></div>
       <div class="lab-tabs" role="tablist" aria-label="Experiments" id="lab-tabs"></div>
       <div class="lab" id="lab-bee" hidden>
         <div class="lab-grid">
@@ -555,6 +625,25 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         <div class="reveal" id="eye-reveal" hidden>That's your blind spot, where the optic nerve leaves the eye and there are no rods or cones at all. Your brain fills in the gap so smoothly that you never notice. With the broken line, the gap seems to close up: your brain fills in what "should" be there. <i>He Who forms the eye, does He not see?</i> (Tehillim 94:9)</div>
       </div>
 
+
+      <div class="lab" id="lab-sun" hidden>
+        <div class="flower" style="max-width: 520px; margin: 0 auto">
+        <div class="spiral-box"><canvas id="spiral" aria-label="A sunflower head drawn seed by seed at the chosen angle"></canvas></div>
+        <div class="angle-row">
+          <span class="angle-val" id="angle-val">137.5°</span>
+          <span class="angle-verdict good" id="angle-verdict">Seeds fill the head evenly.</span>
+        </div>
+        <label for="angle" class="flower-note"><b>Can you design a better sunflower?</b> In a sunflower, each new seed grows about 137.5° around from the one before. Change it by even half a degree and watch what happens.</label>
+        <input type="range" id="angle" min="90" max="180" step="0.1" value="137.5">
+        <div class="presets">
+          <button type="button" class="chip" data-a="137.5" aria-pressed="true">137.5° golden</button>
+          <button type="button" class="chip" data-a="137" aria-pressed="false">137°</button>
+          <button type="button" class="chip" data-a="120" aria-pressed="false">120°</button>
+          <button type="button" class="chip" data-a="144" aria-pressed="false">144°</button>
+          <button type="button" class="chip" id="regrow" aria-pressed="false">Grow again</button>
+        </div>
+      </div>
+      </div>
       <div class="lab" id="lab-leaf" hidden>
         <div class="lab-grid">
           <figure>
@@ -611,17 +700,17 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       <div class="shelf-bar">
         <div class="presets" role="group" aria-label="Filter by edition">
           <button type="button" class="chip" data-ed="all" aria-pressed="true">All</button>
-          <button type="button" class="chip" data-ed="main" aria-pressed="false">Main</button>
-          <button type="button" class="chip" data-ed="adult" aria-pressed="false">Adult</button>
-          <button type="button" class="chip" data-ed="kids" aria-pressed="false">Kids</button>
+          <button type="button" class="chip" data-ed="kids" aria-pressed="false">Junior</button>
+          <button type="button" class="chip" data-ed="main" aria-pressed="false">Explorer</button>
+          <button type="button" class="chip" data-ed="adult" aria-pressed="false">Iyun</button>
         </div>
         <span class="pp" style="color: var(--shelf-muted); font-size: .9rem">Kislev 5787 · 2 issues · 70 pages</span>
       </div>
       <div class="covers" id="covers"></div>
       <div class="ed-note">
-        <div><b>Main edition</b><span>For curious minds: the science, the pesukim and hands-on experiments.</span></div>
-        <div><b>Adult Edition</b><span>A journal in the light of Torah and Chazal, with every mekor cited.</span></div>
-        <div><b>Kids</b><span>Big pictures, short facts, puzzles and things to color.</span></div>
+        <div><b>Junior · ages 5–9</b><span>Big pictures, short facts, puzzles and things to color.</span></div>
+        <div><b>Explorer · ages 10–16 and families</b><span>The science, the pesukim and hands-on experiments.</span></div>
+        <div><b>Iyun · older teens and adults</b><span>The same wonders learned in depth, in the light of Torah and Chazal, with every mekor cited.</span></div>
       </div>
     </div>
   </section>
@@ -630,17 +719,17 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     <section class="sec" id="listen">
       <div class="sec-head">
         <span class="eyebrow">Listen</span>
-        <h2>Two science podcasts, one tap away</h2>
-        <p>Short, wonder-filled episodes that play right here. Pick a show.</p>
+        <h2>Listen and explore</h2>
+        <p>Amazon Deep Science episodes play right here. Journey to Space is on its way; meanwhile, explore Mars in 3D.</p>
       </div>
       <div class="listen">
         <div class="pod">
           <div class="lab-tabs" role="tablist" aria-label="Podcasts" id="show-tabs" style="margin-bottom: 4px">
-            <button type="button" class="chip" role="tab" data-show="0" aria-selected="true" aria-pressed="true">🌿 Deep Canopy</button>
+            <button type="button" class="chip" role="tab" data-show="0" aria-selected="true" aria-pressed="true">🌿 Amazon Deep Science</button>
             <button type="button" class="chip" role="tab" data-show="1" aria-selected="false" aria-pressed="false">🪐 Journey to Space</button>
           </div>
           <span class="eyebrow" id="show-kind">A weekly science podcast</span>
-          <h3 id="show-name">Deep Canopy</h3>
+          <h3 id="show-name">Amazon Deep Science</h3>
           <p class="ep-desc" id="show-tag" style="color: var(--muted)"></p>
           <div class="player" id="player">
             <button type="button" class="play" id="pl-play" aria-label="Play episode 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg></button>
@@ -667,7 +756,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
         <div class="pod" id="side-canopy" style="background: var(--surface)">
           <span class="eyebrow">Read along</span>
           <h3>Episode 1 in the magazine</h3>
-          <p>“The River in the Sky” is also <b>Amazon Lesson 1</b> in Issue 2: one big Amazon tree can breathe out 500 to 1,000 liters of water a day, and together the trees send up as much water as the Amazon River itself.</p>
+          <p>“The River in the Sky” is also <b>Amazon Lesson 1</b> in Issue 2: the biggest Amazon trees can each breathe out hundreds of liters of water a day, and all the trees together send up about as much water as the Amazon River carries.</p>
           <a class="btn ghost" href="#magazine" data-open="main2" data-page="6" style="justify-self: start">Read Amazon Lesson 1</a>
         </div>
         <div class="pod mars" id="side-space" hidden>
@@ -757,6 +846,28 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       </div>
     </section>
   </div>
+
+  <div class="wrap">
+    <section class="sec" id="about">
+      <div class="sec-head">
+        <span class="eyebrow">About</span>
+        <h2>About Niflaos HaBorei</h2>
+      </div>
+      <div class="about">
+        <div class="about-list">
+          <div><h3>Why we made it</h3><p>The Rambam writes that the path to loving and fearing Hashem begins with looking closely at His creations. Niflaos HaBorei is made by the Niflaos HaBorei team to help children and adults do exactly that: real wonders of the natural world, side by side with the pesukim and Chazal.</p></div>
+          <div><h3>How we research</h3><p>Every scientific fact comes from published research or reputable science sources, and every Torah source is cited so you can look it up. Where science is uncertain, or the identification of an animal in Tanach is discussed, we say so. Photos are used with permission or under open licenses, with credit under each one.</p></div>
+          <div><h3>Found a mistake?</h3><p>We want to get it right. A corrections address is coming soon. Until then, please tell whoever shared this site with you.</p></div>
+        </div>
+        <div class="signup" id="signup">
+          <span class="eyebrow">Every Wednesday</span>
+          <h3>Get Niflaos HaBorei every week</h3>
+          <p>A new discovery from Hashem’s world, the latest issue, and a printable sheet for the Shabbos table, sent once a week.</p>
+          <span class="soon">Email and WhatsApp sign-up coming soon</span>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
 
 <footer>
@@ -773,6 +884,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     <select id="rd-jump"></select>
     <a class="rd-btn" id="rd-pdf" href="#" target="_blank" rel="noopener" download style="text-decoration:none">⬇ PDF</a>
     <button type="button" class="rd-btn" id="rd-zoom" aria-pressed="false">Zoom</button>
+    <button type="button" class="rd-btn" id="rd-share">🔗 Copy link</button>
     <button type="button" class="rd-btn" id="rd-close">Close</button>
   </div>
   <div class="rd-track" id="rd-track" tabindex="0" aria-label="Magazine pages"></div>
@@ -800,7 +912,8 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
 
   function drawSpiral(count) {
     const r0 = canvas.getBoundingClientRect();
-    const w = Math.max(1, r0.width), dpr = window.devicePixelRatio || 1;
+    if (r0.width < 40) return;
+    const w = r0.width, dpr = window.devicePixelRatio || 1;
     canvas.width = w * dpr; canvas.height = w * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const c = w / 2, scale = (w / 2 - 8) / Math.sqrt(N), a = angleDeg * Math.PI / 180;
     ctx.clearRect(0, 0, w, w);
@@ -824,7 +937,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     angleDeg = +v; angleInput.value = v;
     angleVal.textContent = angleDeg.toFixed(1) + '°';
     const golden = Math.abs(angleDeg - 137.5) < 0.15;
-    verdict.textContent = golden ? 'Perfect packing. No gaps.' : 'Gaps and spokes appear. Seeds are wasted.';
+    verdict.textContent = golden ? 'Seeds fill the head evenly.' : 'Gaps and spokes appear. Space is wasted.';
     verdict.className = 'angle-verdict ' + (golden ? 'good' : 'bad');
     presetBtns.forEach(b => b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.a - angleDeg) < 0.05)));
     cancelAnimationFrame(raf); shown = N; drawSpiral(N);
@@ -862,9 +975,67 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   });
   showCr(0);
 
+  /* ---------- Wonders carousel ---------- */
+  (function () {
+    const track = document.getElementById('wow-track'), slides = [...track.children], dots = document.getElementById('wow-dots');
+    let i = 0, timer = null, paused = false;
+    slides.forEach((_, k) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show wonder ' + (k + 1)); d.addEventListener('click', () => { stop(); go(k); }); dots.appendChild(d); });
+    function mark() { [...dots.children].forEach((d, k) => d.setAttribute('aria-current', String(k === i))); }
+    function go(k) { i = (k + slides.length) % slides.length; track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); mark(); }
+    function stop() { paused = true; clearInterval(timer); }
+    document.getElementById('wow-prev').addEventListener('click', () => { stop(); go(i - 1); });
+    document.getElementById('wow-next').addEventListener('click', () => { stop(); go(i + 1); });
+    let st; track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const k = Math.round(track.scrollLeft / track.clientWidth); if (k !== i) { i = k; mark(); } }, 80); });
+    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => track.addEventListener(ev, stop, { passive: true }));
+    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stop(); go(i + 1); } if (e.key === 'ArrowLeft') { stop(); go(i - 1); } });
+    mark();
+    if (!reduce) timer = setInterval(() => { if (!paused && document.visibilityState === 'visible') go(i + 1); }, 7000);
+  })();
+
+  /* ---------- Mystery creature ---------- */
+  (function () {
+    const M = { id: 'hyrax', img: 'creature/rock-hyrax-sunning.jpg', pos: '27% 31%',
+      clues: ['I live in Eretz Yisrael. You can see me at Ein Gedi.', 'My feet grip smooth rock like suction cups.', 'I have two tiny tusks.', 'I warm up every morning by sunbathing on the rocks with my family.', 'Shlomo HaMelech says I am small but wise, and that I make my home in the rock.'],
+      answers: ['hyrax', 'shafan', 'shofon', 'dassie', 'rock rabbit', 'rock badger', 'coney', 'שפן'] };
+    const zoom = document.getElementById('mys-zoom'), list = document.getElementById('mys-clues'), msg = document.getElementById('mys-msg');
+    const nextB = document.getElementById('mys-next'), reveal = document.getElementById('creature-reveal');
+    zoom.style.backgroundImage = `url(${M.img})`; zoom.style.backgroundPosition = M.pos;
+    let shown = 0;
+    const key = 'mystery:' + M.id;
+    function addClue() { if (shown >= M.clues.length) return; const li = document.createElement('li'); li.textContent = M.clues[shown++]; list.appendChild(li); nextB.disabled = shown >= M.clues.length; if (shown >= M.clues.length) nextB.textContent = 'That’s every clue'; zoom.style.backgroundSize = Math.max(160, 760 - shown * 120) + '%'; }
+    function show(win) {
+      while (shown < M.clues.length) addClue();
+      zoom.style.backgroundSize = 'cover'; zoom.style.backgroundPosition = 'center'; zoom.querySelector('span').textContent = 'The rock hyrax';
+      msg.className = 'mys-msg ' + (win ? 'yes' : ''); msg.textContent = win ? 'Correct! It’s the rock hyrax, the shafan.' : 'It’s the rock hyrax, the shafan.';
+      document.getElementById('mys-form').hidden = true; document.getElementById('mys-give').hidden = true; nextB.hidden = true;
+      reveal.hidden = false; try { localStorage.setItem(key, '1'); } catch (e) {}
+    }
+    nextB.addEventListener('click', addClue);
+    document.getElementById('mys-give').addEventListener('click', () => { show(false); reveal.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+    document.getElementById('mys-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const g = document.getElementById('mys-in').value.trim().toLowerCase();
+      if (!g) return;
+      if (M.answers.some(a => g.includes(a))) { show(true); return; }
+      msg.className = 'mys-msg no'; msg.textContent = shown < M.clues.length ? 'Not quite. Try another clue.' : 'Not quite. Try again, or tap “Show me the answer.”';
+      if (shown < M.clues.length) addClue();
+    });
+    addClue(); addClue();
+    let seen = null; try { seen = localStorage.getItem(key); } catch (e) {}
+    if (seen) show(false);
+  })();
+
   /* ---------- This week: issues, quizzes, experiments ---------- */
-  const ED_NAMES = { kids: 'Kids', main: 'Main', adult: 'Adult' };
-  const ED_WHO = { kids: 'For young readers', main: 'For curious minds', adult: 'With Torah and Chazal' };
+  const ED_NAMES = { kids: 'Junior', main: 'Explorer', adult: 'Iyun' };
+  const ED_SLUG = { kids: 'junior', main: 'explorer', adult: 'iyun' };
+  function setHash(h) { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {} }
+  function copyLink(h, btn) {
+    const url = location.origin + location.pathname + '#' + h, old = btn.textContent;
+    const done = t => { btn.textContent = t; setTimeout(() => { btn.textContent = old; }, 2200); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => done('✓ Link copied'), () => done(url));
+    else done(url);
+  }
+  const ED_WHO = { kids: 'Ages 5–9', main: 'Ages 10–16 and families', adult: 'Older teens and adults, with sources' };
   const WEEKS = [
     { n: 1, label: 'Issue 1', date: 'Kislev 5787', mags: { kids: 'kids1', main: 'main1', adult: 'adult1' }, labs: [['bee', 'Decode the bee dance'], ['eye', 'Find your blind spot']],
       quiz: {
@@ -893,7 +1064,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
           { q: 'Why must we look straight at a word in order to read it?', o: ['The cones crowd into the fovea, at the center of vision', 'Rods only work in dim light', 'The lens flips the image'], a: 0, x: 'The fovea, a tiny pit at the center of the retina, is packed with the cones that see fine detail.', p: 13 },
         ],
       } },
-    { n: 2, label: 'Issue 2', date: 'Kislev 5787', mags: { kids: 'kids2', main: 'main2', adult: 'adult2' }, labs: [['leaf', 'Watch a leaf change color'], ['tree', 'Name that tree']],
+    { n: 2, label: 'Issue 2', date: 'Kislev 5787', sheet: 'pdf/shabbos-table-issue-2.pdf', mags: { kids: 'kids2', main: 'main2', adult: 'adult2' }, labs: [['leaf', 'Watch a leaf change color'], ['tree', 'Name that tree']],
       quiz: {
         kids: [
           { q: 'Where were the yellow and orange colors hiding all summer?', o: ['Under the green in the leaf', 'In the roots', 'In the rain'], a: 0, x: 'In the fall the green goes away, and the yellow and orange that were hiding underneath can finally show!', p: 3 },
@@ -901,7 +1072,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
           { q: 'The red oak is the state tree of which state?', o: ['New York', 'New Jersey', 'Florida'], a: 1, x: 'The red oak is New Jersey’s state tree. Its leaves have bumps called lobes, and it grows acorns.', p: 2 },
           { q: 'A dogwood’s four big white “petals” are really…', o: ['Its real flowers', 'Special leaves', 'Its seeds'], a: 1, x: 'They are special leaves. The real flowers are the tiny yellow dots in the middle!', p: 4 },
           { q: 'What do Amazon trees breathe out through tiny holes in their leaves?', o: ['Water', 'Smoke', 'Sand'], a: 0, x: 'All the trees together send up as much water as the giant Amazon River: a river in the sky!', p: 5 },
-          { q: 'When do we start asking for rain with “v’sein tal umatar”?', o: ['On Rosh Hashana', 'Friday night, December 4', 'On Pesach'], a: 1, x: 'Outside Eretz Yisrael, we start asking for rain in Shemoneh Esrei on Friday night, December 4.', p: 5 },
+          { q: 'When did we start asking for rain with “v’sein tal umatar” this year?', o: ['On Rosh Hashana', 'Motzei Shabbos, December 5', 'On Pesach'], a: 1, x: 'Outside Eretz Yisrael we start on the night of December 4 or 5. This year December 4 was Friday night, Shabbos, when we don’t say the weekday Shemoneh Esrei, so we began on Motzei Shabbos.', p: 5 },
         ],
         main: [
           { q: 'Which pigment do trees make fresh, right before their leaves fall?', o: ['Chlorophyll', 'Carotenoids', 'Anthocyanins'], a: 2, x: 'Reds and purples come from anthocyanins, made new in the fall. Scientists still debate why.', p: 3 },
@@ -931,6 +1102,8 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     document.getElementById('wk-name').textContent = W.label;
     document.getElementById('wk-date').textContent = W.date;
     document.getElementById('wk-latest').hidden = wi !== WEEKS.length - 1;
+    const sh = document.getElementById('wk-sheet'); sh.hidden = !W.sheet;
+    if (W.sheet) sh.innerHTML = `🕯️ <b>Around the Shabbos table:</b> a two-page sheet with three facts, a pasuk and questions for every age. <a href="${W.sheet}" target="_blank" rel="noopener">Print the Shabbos sheet (PDF)</a>`;
     document.getElementById('wk-prev').disabled = wi === 0;
     document.getElementById('wk-next').disabled = wi === WEEKS.length - 1;
     const eds = document.getElementById('wk-eds'); eds.innerHTML = '';
@@ -958,7 +1131,10 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     const W = WEEKS[wi], id = W.mags[ed], read = isRead(id);
     quiz.innerHTML = `<div class="qz-gate"><span class="eyebrow">${W.label} · ${ED_NAMES[ed]} edition · ${W.quiz[ed].length} questions</span><h4>${read ? 'Ready? You’ve opened this edition.' : 'Read the ' + ED_NAMES[ed] + ' edition first'}</h4><p>${read ? 'Every question comes from its pages. Good luck!' : 'This quiz is about the ' + ED_NAMES[ed] + ' edition of ' + W.label + '. Every answer is in its pages.'}</p><div class="presets">${read ? '' : '<button type="button" class="btn" id="qz-read">Read the ' + ED_NAMES[ed] + ' edition</button>'}<button type="button" class="btn${read ? '' : ' ghost'}" id="qz-start">${read ? 'Start the quiz' : 'I’ve read it, start the quiz'}</button></div></div>`;
     const r = document.getElementById('qz-read'); if (r) r.addEventListener('click', () => openReader(id, 0));
-    document.getElementById('qz-start').addEventListener('click', () => { QUIZ = W.quiz[ed]; qi = 0; results = []; started = true; showQ(); });
+    document.getElementById('qz-start').addEventListener('click', () => { QUIZ = W.quiz[ed]; qi = 0; results = []; started = true; setHash('quiz-' + W.n + '-' + ED_SLUG[ed]); showQ(); });
+    const share = document.createElement('button'); share.type = 'button'; share.className = 'qz-link'; share.textContent = '🔗 Copy a link to this quiz';
+    share.addEventListener('click', () => copyLink('quiz-' + W.n + '-' + ED_SLUG[ed], share));
+    quiz.querySelector('.qz-gate').appendChild(share);
   }
   function qzHeader() {
     const dots = QUIZ.map((_, i) => `<i class="${results[i] === true ? 'right' : results[i] === false ? 'wrong' : i === qi ? 'cur' : ''}"></i>`).join('');
@@ -1006,18 +1182,22 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   }
   function renderLabs() {
     const W = WEEKS[wi], tabs = document.getElementById('lab-tabs'); tabs.innerHTML = '';
-    ['bee', 'eye', 'leaf', 'tree'].forEach(k => { document.getElementById('lab-' + k).hidden = true; });
-    W.labs.forEach(([k, name], i) => {
+    ['bee', 'eye', 'leaf', 'tree', 'sun'].forEach(k => { document.getElementById('lab-' + k).hidden = true; });
+    [...W.labs, ['sun', '🌻 Design a sunflower']].forEach(([k, name], i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'tab');
       b.textContent = name; b.dataset.lab = k;
-      b.addEventListener('click', () => showLab(k));
+      b.addEventListener('click', () => { showLab(k); setHash('try-' + k); });
       tabs.appendChild(b);
     });
+    const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'chip'; lk.textContent = '🔗 Copy link';
+    lk.addEventListener('click', () => { const on = document.querySelector('#lab-tabs .chip[aria-pressed="true"]'); copyLink('try-' + (on ? on.dataset.lab : W.labs[0][0]), lk); });
+    tabs.appendChild(lk);
     showLab(W.labs[0][0]);
   }
   function showLab(k) {
     document.querySelectorAll('#lab-tabs .chip').forEach(b => { const on = b.dataset.lab === k; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-selected', String(on)); });
-    ['bee', 'eye', 'leaf', 'tree'].forEach(x => { document.getElementById('lab-' + x).hidden = x !== k; });
+    ['bee', 'eye', 'leaf', 'tree', 'sun'].forEach(x => { document.getElementById('lab-' + x).hidden = x !== k; });
+    if (k === 'sun') requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }
   document.querySelectorAll('[data-mag]').forEach(b => b.addEventListener('click', () => openReader(WEEKS.find(w => w.n === +b.dataset.mag).mags.main, +b.dataset.p)));
 
@@ -1061,7 +1241,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     const box = document.getElementById('tree-box'), pathEl = document.getElementById('tree-path');
     const KEY = {
       start: { q: 'Does it have needles or leaves?', o: [['Needles', 'needles'], ['Leaves', 'leaves']] },
-      needles: { q: 'Count the needles in one bundle. How many?', o: [['3, stiff needles', 'pitch'], ['5, soft needles', 'white']] },
+      needles: { q: 'Count the needles in one bundle. How many?', o: [['3, stiff needles', 'pitch'], ['5, soft needles', 'white'], ['Another number', 'other']] },
       leaves: { q: 'Is it green in winter, with stiff, spiny leaves?', o: [['Yes, spiny and evergreen', 'holly'], ['No', 'pairs']] },
       pairs: { q: 'Do the leaves grow in pairs, opposite each other, with veins that curve toward the tip?', o: [['Yes', 'dogwood'], ['No', 'lobes']] },
       lobes: { q: 'Does the leaf have deep bumps (lobes) along its edge?', o: [['Yes, it’s lobed', 'tips'], ['No, just wavy rounded teeth', 'chestnut']] },
@@ -1073,27 +1253,33 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       holly: ['American holly', 'Ilex opaca', 'Male and female flowers grow on separate trees, so only female hollies have red berries.'],
       dogwood: ['Flowering dogwood', 'Cornus florida', 'Look for round, button-like buds at the twig tips: next spring’s flowers, already packed and waiting.'],
       chestnut: ['Chestnut oak', 'Quercus montana', 'An oak with no lobes at all, and thick, deeply ridged bark. It grows in dry, poor soil.'],
-      red: ['Red oak group', 'Quercus rubra and relatives', 'The northern red oak is New Jersey’s state tree. Black and scarlet oaks also have bristle tips; scarlet oak’s gaps cut almost to the middle.'],
+      red: ['Red oak group', 'Quercus rubra and similar oaks', 'The northern red oak is New Jersey’s state tree. Black and scarlet oaks also have bristle tips; scarlet oak’s gaps cut almost to the middle.'],
       whiteoak: ['White oak', 'Quercus alba', 'Its acorns ripen in one season, while the red oaks take two.'],
+      other: ['A different pine', 'Not in this guide', 'This guide covers only the two pines most common at Allaire. Bundles of 2 needles could be a Virginia or shortleaf pine; check a regional field guide.'],
+      unsure: ['Hard to tell from here', 'Try looking more closely', 'Look at a few leaves or needle bundles, not just one, and check a twig up close. This guide covers only 8 common trees of Allaire, so your tree may be one that isn’t included yet.'],
     };
     let trail = [];
     function ask(node) {
       if (RES[node]) return result(node);
       const K = KEY[node];
-      pathEl.textContent = trail.length ? 'Your answers: ' + trail.join(' → ') : 'Answer a few questions about a tree you see.';
+      pathEl.textContent = trail.length ? 'Your answers: ' + trail.join(' → ') : 'Answer a few questions about a tree you see. This guide covers 8 common trees of Allaire State Park.';
       box.innerHTML = `<h4 class="tree-q"></h4><div class="tree-opts"></div>`;
       box.querySelector('.tree-q').textContent = K.q;
       K.o.forEach(([label, next], i) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'qz-opt';
-        b.innerHTML = `<span class="k">${'AB'[i]}</span><span></span>`; b.lastChild.textContent = label;
+        b.innerHTML = `<span class="k">${'ABC'[i]}</span><span></span>`; b.lastChild.textContent = label;
         b.addEventListener('click', () => { trail.push(label); ask(next); });
         box.querySelector('.tree-opts').appendChild(b);
       });
+      const u = document.createElement('button'); u.type = 'button'; u.className = 'qz-opt';
+      u.innerHTML = '<span class="k">?</span><span>I’m not sure</span>';
+      u.addEventListener('click', () => { trail.push('Not sure'); result('unsure'); });
+      box.querySelector('.tree-opts').appendChild(u);
     }
     function result(k) {
       const [nm, sci, fact] = RES[k];
       pathEl.textContent = 'Your answers: ' + trail.join(' → ');
-      box.innerHTML = `<div class="tree-res"><span class="eyebrow">It’s probably a…</span><span class="nm"></span><i></i><p></p><div class="presets"><button type="button" class="btn" id="tree-again">Name another tree</button></div></div>`;
+      box.innerHTML = `<div class="tree-res"><span class="eyebrow">${k === 'unsure' || k === 'other' ? 'Result' : 'It’s probably a…'}</span><span class="nm"></span><i></i><p></p><div class="presets"><button type="button" class="btn" id="tree-again">Name another tree</button></div></div>`;
       box.querySelector('.nm').textContent = nm; box.querySelector('i').textContent = sci; box.querySelector('p').textContent = fact;
       document.getElementById('tree-again').addEventListener('click', () => { trail = []; ask('start'); });
     }
@@ -1172,7 +1358,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"></path></svg>';
   const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg>';
   const SHOWS = [
-    { name: 'Deep Canopy', kind: 'A weekly science podcast', hosts: 'Alex & Jordan', tag: 'Past the postcards and into the science of the Amazon rainforest: its climate, hidden history, living networks, and the forces reshaping it.', eps: [
+    { name: 'Amazon Deep Science', kind: 'A weekly science podcast', hosts: 'Alex & Jordan', tag: 'Past the postcards and into the science of the Amazon rainforest: its climate, hidden history, living networks, and the forces reshaping it.', eps: [
     { n: 1, t: 'The River in the Sky', date: 'October 8, 2026', src: 'audio/ep1-river-in-the-sky.mp3', d: 500.06, read: ['main2', 6], x: 'The Amazon moves as much water into the atmosphere as its river carries to the ocean. Follow that invisible current from a single leaf to farms, reservoirs, and cities across South America, and hear what breaks when the forest’s water pump weakens.' },
     { n: 2, t: 'The Black Earth', date: 'October 15, 2026', src: 'audio/ep2-black-earth.mp3', d: 399.77, x: 'The Amazon’s natural soil is washed-out and barely farmable, yet scattered across the basin are patches of pitch-black earth, terra preta, that stay fertile thousands of years after people made them. How Indigenous Amazonians engineered the soil, and why modern biochar is trying to reinvent their recipe.' },
     { n: 3, t: 'The Carbon Vault', date: 'October 22, 2026', src: 'audio/ep3-carbon-vault.mp3', d: 529.44, x: 'Under the flooded forests of northern Peru lies the largest peatland complex in the Americas, a waterlogged vault holding billions of tonnes of carbon that science overlooked until 2014. Into the Pastaza-Marañón peatlands, the most carbon-dense landscape in the Amazon.' },
@@ -1412,7 +1598,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   }
   let marsReady = false, marsWantFull = false;
   function openMars3D() {
-    setShow(1);
+    setShow(1); setHash('explore-3d');
     const box = document.getElementById('side-space');
     if (box.classList.contains('full')) return;
     if (marsReady) document.getElementById('mars-full').click(); else marsWantFull = true;
@@ -1421,12 +1607,12 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
 
   /* ---------- Magazine ---------- */
   const ISSUES = [
-    { id: 'main2', edition: 'main', editionName: 'Main edition', label: 'Issue 2', sub: 'Leaves, Allaire and the river in the sky', count: 10, latest: true },
-    { id: 'adult2', edition: 'adult', editionName: 'Adult Edition', label: 'Issue 2', sub: 'Two forests, one question', count: 14, latest: true },
-    { id: 'kids2', edition: 'kids', editionName: 'Kids', label: 'Issue 2', sub: 'Why do leaves turn red?', count: 8, latest: true },
-    { id: 'main1', edition: 'main', editionName: 'Main edition', label: 'Issue 1', sub: 'Three hearts, blue blood', count: 12 },
-    { id: 'adult1', edition: 'adult', editionName: 'Adult Edition', label: 'Issue 1', sub: 'The obligation to look', count: 16 },
-    { id: 'kids1', edition: 'kids', editionName: 'Kids', label: 'Issue 1', sub: 'Meet the octopus!', count: 10 },
+    { id: 'main2', edition: 'main', editionName: 'Explorer', label: 'Issue 2', sub: 'Leaves, Allaire and the river in the sky', count: 10, latest: true },
+    { id: 'adult2', edition: 'adult', editionName: 'Iyun', label: 'Issue 2', sub: 'Two forests, one question', count: 14, latest: true },
+    { id: 'kids2', edition: 'kids', editionName: 'Junior', label: 'Issue 2', sub: 'Why do leaves turn red?', count: 8, latest: true },
+    { id: 'main1', edition: 'main', editionName: 'Explorer', label: 'Issue 1', sub: 'Three hearts, blue blood', count: 12 },
+    { id: 'adult1', edition: 'adult', editionName: 'Iyun', label: 'Issue 1', sub: 'The obligation to look', count: 16 },
+    { id: 'kids1', edition: 'kids', editionName: 'Junior', label: 'Issue 1', sub: 'Meet the octopus!', count: 10 },
   ];
   const cache = {}, fontsAdded = new Set();
   function loadIssue(id) {
@@ -1469,7 +1655,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
   const rdTitle = document.getElementById('rd-title'), rdCount = document.getElementById('rd-count');
   const jump = document.getElementById('rd-jump'), prev = document.getElementById('rd-prev'), next = document.getElementById('rd-next');
   const zoomBtn = document.getElementById('rd-zoom');
-  let pages = [], idx = 0, lastFocus = null, zoomed = false;
+  let pages = [], idx = 0, lastFocus = null, zoomed = false, curIssue = null;
 
   function fitPages() {
     const availW = track.clientWidth - 32, availH = track.clientHeight - 24;
@@ -1478,6 +1664,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     track.querySelectorAll('.rd-page').forEach(h => { h.style.width = w + 'px'; h.style.height = (w * 1056 / 816) + 'px'; h.style.setProperty('--s', w / 816); });
   }
   function updateUI() {
+    if (curIssue && !reader.hidden) setHash('read-' + curIssue + '-p' + (idx + 1));
     rdCount.textContent = `${idx + 1} / ${pages.length}`;
     prev.disabled = idx === 0; next.disabled = idx === pages.length - 1;
     jump.value = String(idx);
@@ -1495,7 +1682,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     rdTitle.textContent = 'Loading…';
     try {
       const d = await loadIssue(id);
-      pages = d.pages;
+      pages = d.pages; curIssue = id;
       rdTitle.textContent = d.title;
       const pdfName = { main1: 'niflaos-haborei-issue-1', adult1: 'niflaos-haborei-adult-issue-1', kids1: 'niflaos-haborei-kids-issue-1', main2: 'niflaos-haborei-issue-2', adult2: 'niflaos-haborei-adult-issue-2', kids2: 'niflaos-haborei-kids-issue-2' }[id];
       const pdfA = document.getElementById('rd-pdf'); pdfA.hidden = !pdfName; if (pdfName) { pdfA.href = 'pdf/' + pdfName + '.pdf'; pdfA.setAttribute('aria-label', 'Download ' + d.title + ' as a PDF to print'); }
@@ -1517,7 +1704,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     document.getElementById('rd-close').focus();
   }
   function closeReader() {
-    reader.hidden = true; document.body.style.overflow = '';
+    reader.hidden = true; document.body.style.overflow = ''; curIssue = null; setHash('');
     zoomed = false; reader.classList.remove('zoomed'); zoomBtn.setAttribute('aria-pressed', 'false');
     if (lastFocus) lastFocus.focus();
   }
@@ -1552,6 +1739,28 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     e.preventDefault(); openReader(a.dataset.open, +(a.dataset.page || 0));
   }));
   renderWeek();
+
+  /* ---------- Shareable links: #read-main2-p7, #quiz-2-explorer, #try-leaf, #explore-3d ---------- */
+  document.getElementById('rd-share').addEventListener('click', e => { if (curIssue) copyLink('read-' + curIssue + '-p' + (idx + 1), e.currentTarget); });
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let m;
+    if ((m = h.match(/^read-([a-z]+\d+)-p(\d+)$/))) { if (curIssue !== m[1]) openReader(m[1], (+m[2] || 1) - 1); return; }
+    if ((m = h.match(/^quiz-(\d+)-(junior|explorer|iyun)$/))) {
+      const w = WEEKS.findIndex(x => x.n === +m[1]); if (w < 0) return;
+      wi = w; ed = Object.keys(ED_SLUG).find(k => ED_SLUG[k] === m[2]); renderWeek();
+      document.querySelectorAll('#qz-tabs .chip').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.ed === ed)));
+      document.getElementById('qz-tabs').scrollIntoView({ block: 'start' }); return;
+    }
+    if ((m = h.match(/^try-(bee|eye|leaf|tree|sun)$/))) {
+      const w = m[1] === 'sun' ? wi : WEEKS.findIndex(x => x.labs.some(l => l[0] === m[1])); if (w < 0) return;
+      if (wi !== w) { wi = w; renderWeek(); } showLab(m[1]);
+      document.getElementById('lab').scrollIntoView({ block: 'start' }); return;
+    }
+    if (h === 'explore-3d') { openMars3D(); return; }
+  }
+  window.addEventListener('hashchange', route);
+  if (location.hash) setTimeout(route, 50);
 })();
 </script>
 
