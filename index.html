@@ -264,26 +264,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 
 /* Wonders carousel */
 .wow { position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 18px; overflow: hidden; background: #0B1410; color: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
-.wow-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.wow-track::-webkit-scrollbar { display: none; }
-.wow-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; position: relative; display: flex; align-items: flex-end; background-repeat: no-repeat; }
-.wow-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,10,8,.92) 0%, rgba(4,10,8,.55) 38%, rgba(4,10,8,0) 65%); }
-.wow-mys { background-image: url(creature/rock-hyrax-sunning.jpg); background-size: 520%; background-position: 27% 31%; }
-.wow-light { background: radial-gradient(circle at 70% 20%, #4B4F8C 0%, #1B2147 45%, #070A1C 100%); }
-.wow-bolt { position: absolute; top: 4%; left: 34%; width: 38%; height: auto; filter: drop-shadow(0 0 18px #FFE08A) drop-shadow(0 0 40px #B9A2FF); animation: boltflash 5s infinite; }
-@keyframes boltflash { 0%, 62%, 100% { opacity: 1; } 64% { opacity: .25; } 66% { opacity: 1; } 68% { opacity: .5; } }
-@media (prefers-reduced-motion: reduce) { .wow-bolt { animation: none; } }
-.wow-mars { background: #05070C url(img/hero-mars.jpg) center 22% / 92% no-repeat; }
-.wow-text { position: relative; padding: 0 24px 72px; display: grid; gap: 8px; }
-.wow-eye { font-size: .74rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #E0B457; }
-.wow-text h2 { margin: 0; font-family: var(--font-he); font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.05; color: #fff; }
-.wow-text p { color: #D7E0DA; font-size: 1rem; max-width: 34ch; }
-.wow-btn { justify-self: start; background: #E0B457; border-color: #E0B457; color: #1A1407; margin-top: 4px; }
-.wow-ctl { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; align-items: center; gap: 14px; }
-.wow-arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(0,0,0,.35); color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; }
-.wow-dots { display: flex; gap: 8px; }
-.wow-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.4); cursor: pointer; }
-.wow-dots button[aria-current="true"] { background: #E0B457; width: 22px; border-radius: 999px; }
 @media (max-width: 880px) { .wow { max-width: 480px; width: 100%; justify-self: center; } }
 
 /* Lab */
@@ -528,74 +508,55 @@ body { font-family: var(--font-body); }
 }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style>
+<link rel="stylesheet" href="journal.css">
 </head>
 <body>
 
-<div class="masthead">
-  <div class="wrap">
+<a class="skip" href="#top">Skip to content</a>
+<div class="masthead" id="home">
+  <a class="wrap" href="#home" aria-label="Niflaos HaBorei home">
     <span class="mh-he" lang="he">נפלאות הבורא</span>
     <span class="mh-seal" aria-hidden="true">נ</span>
-    <span class="mh-en"><b>NIFLAOS HABOREI</b><span>Torah &amp; Nature Review · <span id="mh-issue">Issue 2 · Kislev 5787</span></span></span>
-  </div>
+    <span class="mh-en"><b>Niflaos HaBorei</b><span>Torah &amp; Nature Review</span></span>
+  </a>
 </div>
-<header class="top">
+<header class="top"><div class="wrap">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="sections">☰ &nbsp; Menu</button>
+  <nav aria-label="Sections" id="sections">
+    <a href="#magazine">Magazine</a><a href="#creature">Mystery Creature</a>
+    <a href="#qz-tabs">Quizzes</a><a href="#lab">Experiments</a>
+    <a href="#listen">Listen</a><a href="#explore-3d" data-mars3d>3D Explorer</a>
+    <a href="#archive">Archive</a><a href="#about">About</a>
+  </nav>
+  <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch between light and dark">Dark</button>
+  <a class="paper" id="sheet-link" href="#week">Shabbos Table</a>
+</div></header>
+<main id="top" tabindex="-1">
   <div class="wrap">
-    <a class="brand" href="#top" lang="he">נפלאות הבורא</a>
-    <nav aria-label="Sections">
-      <a href="#creature">Creature</a>
-      <a href="#week">Latest issue</a>
-      <a href="#magazine">Magazine</a>
-      <a href="#listen">Listen</a>
-      <a href="#bracha">Brachos</a>
-      <a href="#body">Asher Yatzar</a>
-      <a href="#about">About</a>
-      <a href="#listen" data-mars3d>3D Explorer</a>
-      <button type="button" class="theme-btn" id="theme-btn" aria-label="Switch between light and dark">Dark</button>
-    </nav>
-  </div>
-</header>
-
-<main id="top">
-  <div class="wrap">
-    <section class="hero">
-      <div>
-        <h1 class="hero-he" lang="he">מָה רַבּוּ<br>מַעֲשֶׂיךָ ה׳</h1>
-        <p class="hero-en">Niflaos HaBorei · Wonders of the Creator</p>
-        <p class="hero-lede"><strong>How great are Your works, Hashem; You made them all with wisdom</strong> (Tehillim 104:24). Real wonders from the natural world, each beside a pasuk, with experiments to try and a magazine for every age.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#magazine">Read the magazine</a>
-          <a class="btn ghost" href="#week">Take the quiz</a>
-          <a class="btn mars-cta" href="#listen" data-mars3d>Explore in 3D</a>
+    <section class="front" aria-label="Featured discoveries" aria-roledescription="carousel">
+      <div class="plate">
+        <div class="intro">
+          <span class="edition" id="mh-issue">Torah &amp; Nature Review</span>
+          <h1>Wonders of<br>the Creator</h1>
+          <p class="verse" title="Tehillim 104:24" lang="he" dir="rtl">מָה רַבּוּ מַעֲשֶׂיךָ ה׳</p>
+          <p class="invitation">Why does an octopus need three hearts? How does a tree make rain? Discover Hashem’s wisdom in the world around us.</p>
+          <div class="actions"><a class="btn" href="#magazine">Read the magazine</a><a class="btn ghost" href="#qz-tabs">Take a quiz</a></div>
+        </div>
+        <div class="specimen" id="specimen">
+          <div class="art"><img id="drawing" fetchpriority="high" alt="" src="img/engravings/hyrax.webp">
+            <button id="swap" type="button">See photo</button>
+            <small id="credit" hidden></small>
+          </div>
+          <div class="question" aria-live="polite" aria-atomic="true"><span id="hint"></span><a id="solve" href="#creature">Solve the mystery</a></div>
         </div>
       </div>
-      <div class="wow" aria-roledescription="carousel" aria-label="Wonders of creation">
-        <div class="wow-track" id="wow-track">
-          <article class="wow-slide wow-mys" aria-label="1 of 3">
-            <div class="wow-text"><span class="wow-eye">Mystery creature</span><h2>Who am I?</h2><p>I live in Eretz Yisrael. My feet grip smooth rock like suction cups. And Shlomo HaMelech calls me wise.</p><a class="btn wow-btn" href="#creature">Solve the mystery</a></div>
-          </article>
-          <article class="wow-slide wow-light" aria-label="2 of 3">
-            <svg class="wow-bolt" viewBox="0 0 200 400" aria-hidden="true"><path d="M120 0 L 92 120 L 118 126 L 70 250 L 98 256 L 40 400 L 150 210 L 120 204 L 168 96 L 138 90 L 176 0 Z" fill="#FFF4D6"/></svg>
-            <div class="wow-text"><span class="wow-eye">Behind the Bracha</span><h2>Hotter than the surface of the sun.</h2><p>Gone in a fraction of a second, and it helps feed the plants below.</p><a class="btn wow-btn" href="#bracha">The wonder behind the bracha</a></div>
-          </article>
-          <article class="wow-slide wow-mars" aria-label="3 of 3">
-            <div class="wow-text"><span class="wow-eye">3D Explorer</span><h2>The planet that lost its sky.</h2><p>Long ago, scientists believe, Mars had rivers and lakes. Today it is dry and red.</p><a class="btn wow-btn" href="#listen" data-mars3d>Explore it in 3D</a></div>
-          </article>
-        </div>
-        <div class="wow-ctl"><button type="button" class="wow-arrow" id="wow-prev" aria-label="Previous wonder">‹</button><div class="wow-dots" id="wow-dots"></div><button type="button" class="wow-arrow" id="wow-next" aria-label="Next wonder">›</button></div>
-      </div>
+      <div class="choices" id="choices" role="group" aria-label="Choose a featured discovery"></div>
     </section>
-
-    <section class="rambam">
-      <p class="he" lang="he">וְהֵיאַךְ הִיא הַדֶּרֶךְ לְאַהֲבָתוֹ וְיִרְאָתוֹ? בְּשָׁעָה שֶׁיִּתְבּוֹנֵן הָאָדָם בְּמַעֲשָׂיו וּבְרוּאָיו הַנִּפְלָאִים הַגְּדוֹלִים, וְיִרְאֶה מֵהֶן חָכְמָתוֹ שֶׁאֵין לָהּ עֵרֶךְ וְלֹא קֵץ, מִיָּד הוּא אוֹהֵב וּמְשַׁבֵּחַ וּמְפָאֵר.</p>
-      <div>
-        <p class="en">And what is the path to loving and fearing Him? When a person contemplates His great and wondrous works and creations, and sees in them His wisdom that has no measure and no end, he immediately loves, praises and glorifies.</p>
-        <span class="src">Rambam · Hilchos Yesodei HaTorah 2:2</span>
-      </div>
-    </section>
-
+    <div class="highlights" id="highlights"></div>
+    <div class="quick"><span>Read the latest issue</span><div id="editions"></div></div>
     <section class="sec" id="creature">
       <div class="sec-head">
-        <span class="cr-badge"><i></i>New every week</span>
+        <span class="cr-badge"><i></i>Solve the clues</span>
         <h2>Creature of the Week</h2>
       </div>
       <div class="mys" id="mystery">
@@ -881,7 +842,7 @@ body { font-family: var(--font-body); }
 
     <section class="sec" id="bracha" style="padding-top: 0">
       <div class="sec-head">
-        <span class="cr-badge"><i></i>A new bracha every week</span>
+        <span class="cr-badge"><i></i>Torah &amp; nature</span>
         <h2>Behind the Bracha</h2>
         <p>One bracha at a time, and the wonder behind it, so that the next time you say it, you know what you're thanking Hashem for.</p>
       </div>
@@ -947,9 +908,9 @@ body { font-family: var(--font-body); }
   <div class="wrap">
     <section class="sec" id="body" style="padding-top: 0">
       <div class="sec-head">
-        <span class="cr-badge"><i></i>A new part of the body every week</span>
+        <span class="cr-badge"><i></i>Inside the human body</span>
         <h2>Asher Yatzar</h2>
-        <p>We say it many times a day. Each week, one part of the body, what it really does, and the words in the bracha that describe it.</p>
+        <p>We say it many times a day. One part of the body, what it really does, and the words in the bracha that describe it.</p>
       </div>
       <div class="bb">
         <div class="bb-hero by-hero">
@@ -957,7 +918,7 @@ body { font-family: var(--font-body); }
             <img src="img/engravings/heart.webp" alt="" width="579" height="780">
           </div>
           <div>
-            <span class="bb-saw">This week: the heart</span>
+            <span class="bb-saw">The heart</span>
             <h3>Four Hollows, Four Doors</h3>
             <p class="sub">A pump about the size of your fist that has not stopped since before you were born.</p>
           </div>
@@ -1012,6 +973,18 @@ body { font-family: var(--font-body); }
       </div>
     </section>
 
+    <section class="sec" id="archive">
+      <div class="sec-head"><h2>Discovery archive</h2></div>
+      <div id="collection"></div>
+    </section>
+    <section class="rambam">
+      <p class="he" lang="he">וְהֵיאַךְ הִיא הַדֶּרֶךְ לְאַהֲבָתוֹ וְיִרְאָתוֹ? בְּשָׁעָה שֶׁיִּתְבּוֹנֵן הָאָדָם בְּמַעֲשָׂיו וּבְרוּאָיו הַנִּפְלָאִים הַגְּדוֹלִים, וְיִרְאֶה מֵהֶן חָכְמָתוֹ שֶׁאֵין לָהּ עֵרֶךְ וְלֹא קֵץ, מִיָּד הוּא אוֹהֵב וּמְשַׁבֵּחַ וּמְפָאֵר.</p>
+      <div>
+        <p class="en">And what is the path to loving and fearing Him? When a person contemplates His great and wondrous works and creations, and sees in them His wisdom that has no measure and no end, he immediately loves, praises and glorifies.</p>
+        <span class="src">Rambam · Hilchos Yesodei HaTorah 2:2</span>
+      </div>
+    </section>
+
     <section class="sec" id="about">
       <div class="sec-head">
         <span class="eyebrow">About</span>
@@ -1021,12 +994,12 @@ body { font-family: var(--font-body); }
         <div class="about-list">
           <div><h3>Why we made it</h3><p>The Rambam writes that the path to loving and fearing Hashem begins with looking closely at His creations. Niflaos HaBorei is made by the Niflaos HaBorei team to help children and adults do exactly that: real wonders of the natural world, side by side with the pesukim and Chazal.</p></div>
           <div><h3>How we research</h3><p>Every scientific fact comes from published research or reputable science sources, and every Torah source is cited so you can look it up. Where science is uncertain, or the identification of an animal in Tanach is discussed, we say so. Photos are used with permission or under open licenses, with credit under each one.</p></div>
-          <div><h3>Found a mistake?</h3><p>We want to get it right. A corrections address is coming soon. Until then, please tell whoever shared this site with you.</p></div>
+          <div><h3>Found a mistake?</h3><p id="corrections">We want to get it right. A corrections address is coming soon. Until then, please tell whoever shared this site with you.</p></div>
         </div>
         <div class="signup" id="signup">
-          <span class="eyebrow">Every Wednesday</span>
-          <h3>Get Niflaos HaBorei every week</h3>
-          <p>A new discovery from Hashem’s world, the latest issue, and a printable sheet for the Shabbos table, sent once a week.</p>
+          <span class="eyebrow">Stay in touch</span>
+          <h3>Get new issues</h3>
+          <p>A new discovery from Hashem’s world, the latest issue, and a printable sheet for the Shabbos table, delivered when a new issue comes out.</p>
           <span class="soon">Email and WhatsApp sign-up coming soon</span>
         </div>
       </div>
@@ -1059,6 +1032,7 @@ body { font-family: var(--font-body); }
   </div>
 </div>
 
+<script src="features.js"></script>
 <script>
 (function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1139,23 +1113,6 @@ body { font-family: var(--font-body); }
   });
   showCr(0);
 
-  /* ---------- Wonders carousel ---------- */
-  (function () {
-    const track = document.getElementById('wow-track'), slides = [...track.children], dots = document.getElementById('wow-dots');
-    let i = 0, timer = null, paused = false;
-    slides.forEach((_, k) => { const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show wonder ' + (k + 1)); d.addEventListener('click', () => { stop(); go(k); }); dots.appendChild(d); });
-    function mark() { [...dots.children].forEach((d, k) => d.setAttribute('aria-current', String(k === i))); }
-    function go(k) { i = (k + slides.length) % slides.length; track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); mark(); }
-    function stop() { paused = true; clearInterval(timer); }
-    document.getElementById('wow-prev').addEventListener('click', () => { stop(); go(i - 1); });
-    document.getElementById('wow-next').addEventListener('click', () => { stop(); go(i + 1); });
-    let st; track.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const k = Math.round(track.scrollLeft / track.clientWidth); if (k !== i) { i = k; mark(); } }, 80); });
-    ['pointerdown', 'touchstart', 'wheel'].forEach(ev => track.addEventListener(ev, stop, { passive: true }));
-    track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { stop(); go(i + 1); } if (e.key === 'ArrowLeft') { stop(); go(i - 1); } });
-    mark();
-    if (!reduce) timer = setInterval(() => { if (!paused && document.visibilityState === 'visible') go(i + 1); }, 7000);
-  })();
-
   /* ---------- Mystery creature ---------- */
   (function () {
     const M = { id: 'hyrax', img: 'creature/rock-hyrax-sunning.jpg', pos: '27% 31%',
@@ -1180,13 +1137,24 @@ body { font-family: var(--font-body); }
       e.preventDefault();
       const g = document.getElementById('mys-in').value.trim().toLowerCase();
       if (!g) return;
-      if (M.answers.some(a => g.includes(a))) { show(true); return; }
+      if (M.answers.some(a => g === a || g.endsWith(' ' + a))) { show(true); return; }
       msg.className = 'mys-msg no'; msg.textContent = shown < M.clues.length ? 'Not quite. Try another clue.' : 'Not quite. Try again, or tap “Show me the answer.”';
       if (shown < M.clues.length) addClue();
     });
     addClue(); addClue();
     let seen = null; try { seen = localStorage.getItem(key); } catch (e) {}
     if (seen) show(false);
+    const retry = document.createElement('button');
+    retry.type = 'button'; retry.className = 'btn ghost'; retry.textContent = 'Play again';
+    retry.onclick = () => {
+      try { localStorage.removeItem(key); } catch (e) {}
+      list.replaceChildren(); shown = 0; msg.textContent = '';
+      zoom.style.backgroundPosition = M.pos; zoom.querySelector('span').textContent = 'Extreme close-up';
+      document.getElementById('mys-form').hidden = document.getElementById('mys-give').hidden = nextB.hidden = false;
+      document.getElementById('mys-in').value = ''; nextB.textContent = 'Next clue';
+      reveal.hidden = true; addClue(); addClue(); nextB.focus();
+    };
+    reveal.querySelector('.cr-main').append(retry);
   })();
 
   /* ---------- This week: issues, quizzes, experiments ---------- */
@@ -1663,7 +1631,14 @@ body { font-family: var(--font-body); }
     if (marsStarted) return; marsStarted = true;
     const sc = document.createElement('script');
     sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-    sc.onload = buildMars;
+    sc.onload = () => {
+      try { buildMars(); } catch (error) {
+        const message = document.getElementById('mars-load');
+        message.hidden = false;
+        message.textContent = '3D graphics are unavailable in this browser. Try a browser with WebGL enabled.';
+        document.getElementById('side-space').scrollIntoView({block:'start'});
+      }
+    };
     sc.onerror = () => { document.getElementById('mars-load').textContent = '3D Mars could not load. Check your connection.'; marsStarted = false; };
     document.head.appendChild(sc);
   }
@@ -1758,11 +1733,13 @@ body { font-family: var(--font-body); }
     marsReady = true;
     fb.addEventListener('click', () => { const on = !box.classList.contains('full'); box.classList.toggle('full', on); fb.textContent = on ? 'Close full screen' : 'Full screen'; document.body.style.overflow = on ? 'hidden' : ''; requestAnimationFrame(size); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('full')) fb.click(); });
+    fb.addEventListener('click', () => { if (!box.classList.contains('full') && location.hash === '#explore-3d') setHash('listen'); });
     if (marsWantFull) { marsWantFull = false; fb.click(); }
   }
   let marsReady = false, marsWantFull = false;
   function openMars3D() {
     setShow(1); setHash('explore-3d');
+    if (!marsReady) document.getElementById('side-space').scrollIntoView({block:'start'});
     const box = document.getElementById('side-space');
     if (box.classList.contains('full')) return;
     if (marsReady) document.getElementById('mars-full').click(); else marsWantFull = true;
@@ -1855,7 +1832,7 @@ body { font-family: var(--font-body); }
         const s = document.createElement('div'); s.className = 'rd-slide';
         s.setAttribute('role', 'group'); s.setAttribute('aria-label', `Page ${i + 1}: ${p.title}`);
         const h = document.createElement('div'); h.className = 'rd-page';
-        s.appendChild(h); track.appendChild(s); mountPage(h, p.html);
+        s.appendChild(h); track.appendChild(s); mountPage(h, p.html.replaceAll('[YOUR CONTACT]', 'niflaos.com'));
         const o = document.createElement('option'); o.value = String(i); o.textContent = `${i + 1} · ${p.title}`; jump.appendChild(o);
       });
       fitPages();
@@ -1904,10 +1881,122 @@ body { font-family: var(--font-body); }
   }));
   renderWeek();
 
+  // Keep each discovery available even when it leaves the cover.
+  (function () {
+    const library = window.niflaosFeatures, get = id => document.getElementById(id);
+    const menu = get('menu'), nav = get('sections');
+    function toggleMenu(open) {
+      menu.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('expanded', open);
+    }
+    menu.onclick = () => toggleMenu(!nav.classList.contains('expanded'));
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) toggleMenu(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('expanded')) { toggleMenu(false); menu.focus(); }
+    });
+    function tag(parent, type, label, css) {
+      const node = document.createElement(type);
+      if (label) node.textContent = label;
+      if (css) node.className = css;
+      parent.append(node); return node;
+    }
+    function point(anchor, story) {
+      anchor.href = story.link;
+      if (story.link === '#explore-3d') anchor.onclick = e => { e.preventDefault(); openMars3D(); };
+      else anchor.onclick = null;
+    }
+    const latest = WEEKS[WEEKS.length - 1];
+    if (latest.sheet) { get('sheet-link').href = latest.sheet; get('sheet-link').target = '_blank'; get('sheet-link').rel = 'noopener'; }
+    for (const key of ['kids','main','adult']) {
+      const link = tag(get('editions'), 'a', ED_NAMES[key]);
+      tag(link, 'span', ED_WHO[key].split(',')[0]);
+      link.href = '#read-' + latest.mags[key] + '-p1';
+      link.onclick = e => { e.preventDefault(); openReader(latest.mags[key], 0); };
+    }
+    if (!library) return;
+    const {stories} = library;
+    const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    const active = (library.schedule || []).filter(row => row.from <= today)
+      .sort((a,b) => b.from.localeCompare(a.from))[0] || library;
+    function illustrated(keys, defaults) {
+      const valid = (keys || []).filter(k => stories[k]?.art && stories[k].action && stories[k].link);
+      return valid.length ? valid : defaults.filter(k => stories[k]?.art);
+    }
+    const cover = illustrated(active.cover,library.cover);
+    const highlights = illustrated(active.highlights,library.highlights);
+    if (!cover.length) return;
+    const art = get('drawing'), swap = get('swap'), choices = get('choices');
+    let current = 0, isPhoto = false;
+    function draw() {
+      const item = stories[cover[current]];
+      art.src = isPhoto ? item.photo : item.art;
+      art.alt = isPhoto ? 'Wildlife photograph of the mystery animal on a rock' : item.alt;
+      swap.hidden = !item.photo;
+      swap.textContent = isPhoto ? 'See engraving' : 'See photo';
+      get('credit').hidden = !isPhoto;
+      get('credit').textContent = '';
+      if (isPhoto && item.credit) {
+        const ref = tag(get('credit'), 'a', item.credit);
+        ref.href = item.creditUrl || CR.find(c => c.src === item.photo)?.page || '#creature';
+        ref.target = '_blank'; ref.rel = 'noopener';
+      }
+      get('specimen').className = 'specimen ' + (isPhoto ? 'photo' : item.style);
+    }
+    function select(index) {
+      current = (index + cover.length) % cover.length;
+      const item = stories[cover[current]];
+      isPhoto = false; draw();
+      get('hint').textContent = item.hint;
+      get('solve').textContent = item.action;
+      point(get('solve'),item);
+      Array.from(choices.children).forEach((b,i) => b.setAttribute('aria-pressed', String(i === current)));
+    }
+    cover.forEach((key,i) => {
+      const button = tag(choices, 'button', stories[key].series);
+      button.type = 'button'; button.onclick = () => select(i);
+      button.onkeydown = e => {
+        if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+        e.preventDefault(); select(i + (e.key === 'ArrowRight' ? 1 : -1)); choices.children[current].focus();
+      };
+    });
+    swap.onclick = () => { isPhoto = !isPhoto; draw(); };
+    let start;
+    const panel = get('specimen');
+    panel.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
+    panel.addEventListener('touchend', e => {
+      if (!start) return;
+      const end = e.changedTouches[0], dx = end.clientX - start.clientX;
+      if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(end.clientY - start.clientY)*1.5) select(current + (dx < 0 ? 1 : -1));
+      start = null;
+    }, {passive:true});
+    select(0);
+    for (const key of highlights) {
+      const item = stories[key], a = tag(get('highlights'),'a', '', 'story '+item.style);
+      point(a,item);
+      const pic = tag(a,'img'); pic.src = item.art; pic.alt = '';
+      const body = tag(a,'div');
+      tag(body,'span',item.series,'edition'); tag(body,'h2',item.title);
+      tag(body,'p',item.hint); tag(body,'b',item.action);
+    }
+    for (const [key, item] of Object.entries(stories)) {
+      const a = tag(get('collection'),'a'); point(a,item);
+      tag(a, 'span', item.series, 'edition'); tag(a,'strong',item.title);
+    }
+    for (const [key, name] of [['emailSignup','Subscribe by email'],['whatsapp','Join on WhatsApp']]) {
+      if (!/^https:\/\//.test(library[key])) continue;
+      const a = tag(get('signup'),'a',name,'btn'); a.href = library[key];
+      get('signup').querySelector('.soon').hidden = true;
+    }
+    if (library.correctionsEmail) {
+      const p = get('corrections'); p.textContent = 'Send a correction to ';
+      tag(p,'a',library.correctionsEmail).href = 'mailto:' + library.correctionsEmail;
+    }
+  })();
+
   /* ---------- Shareable links: #read-main2-p7, #quiz-2-explorer, #try-leaf, #explore-3d ---------- */
   document.getElementById('rd-share').addEventListener('click', e => { if (curIssue) copyLink('read-' + curIssue + '-p' + (idx + 1), e.currentTarget); });
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = location.hash.slice(1);
     let m;
     if ((m = h.match(/^read-([a-z]+\d+)-p(\d+)$/))) { if (curIssue !== m[1]) openReader(m[1], (+m[2] || 1) - 1); return; }
     if ((m = h.match(/^quiz-(\d+)-(junior|explorer|iyun)$/))) {
