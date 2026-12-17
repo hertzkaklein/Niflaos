@@ -14,41 +14,46 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23143B30'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23E0B457' font-family='serif'%3E%D7%A0%3C/text%3E%3C/svg%3E">
 <title>Niflaos HaBorei</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: a field-journal of creation. Light journal sections, one deep-green "shelf" band for the magazine, and hands-on experiments throughout. */
 :root {
-  --bg: #EEF1EC;
-  --surface: #E2E8E1;
-  --card: #F7F9F6;
-  --fg: #142A26;
-  --muted: #4D615B;
-  --line: #C4CEC5;
-  --accent: #9A6B12;
-  --accent-soft: #E9D9AE;
+  --bg: #F4EFE4;
+  --surface: #EAE2D1;
+  --card: #FAF7F0;
+  --fg: #1D241E;
+  --muted: #4A5248;
+  --line: #C5B99E;
+  --rule-dark: #8C7F63;
+  --accent: #A6461A;
+  --accent-soft: #EBDDBF;
   --seed: #6B4A0E;
-  --leaf: #2F6B4F;
-  --shelf: #143B30;
-  --shelf-2: #1C4A3D;
-  --shelf-fg: #EEF1EC;
-  --shelf-muted: #A9C2B6;
-  --gold: #E0B457;
+  --leaf: #255440;
+  --shelf: #183A2C;
+  --shelf-2: #255440;
+  --shelf-fg: #F4EFE4;
+  --shelf-muted: #C9D6C8;
+  --gold: #C69B3D;
+  --navy: #0D1629;
+  --crimson: #A8322E;
   --scrim: rgba(7, 14, 12, 0.96);
   --font-he: "Frank Ruhl Libre", "David", "Times New Roman", serif;
-  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0F1916; --surface: #16231F; --card: #132019; --fg: #E4ECE5; --muted: #9DB0A8; --line: #2A3B35;
-    --accent: #E0B457; --accent-soft: #3A3018; --seed: #E9C676; --leaf: #7CC39E;
-    --shelf: #0A211A; --shelf-2: #123128; color-scheme: dark;
+    --bg: #15130F; --surface: #1E1B16; --card: #1B1914; --fg: #EDE6D6; --muted: #B5AC98; --line: #3A342A; --rule-dark: #6E6450;
+    --accent: #E2A06E; --accent-soft: #3A2A1A; --seed: #E9C676; --leaf: #7CC39E; --crimson: #F0928C;
+    --shelf: #0F2219; --shelf-2: #1C3A2C; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0F1916; --surface: #16231F; --card: #132019; --fg: #E4ECE5; --muted: #9DB0A8; --line: #2A3B35;
-  --accent: #E0B457; --accent-soft: #3A3018; --seed: #E9C676; --leaf: #7CC39E;
-  --shelf: #0A211A; --shelf-2: #123128; color-scheme: dark;
+  --bg: #15130F; --surface: #1E1B16; --card: #1B1914; --fg: #EDE6D6; --muted: #B5AC98; --line: #3A342A; --rule-dark: #6E6450;
+  --accent: #E2A06E; --accent-soft: #3A2A1A; --seed: #E9C676; --leaf: #7CC39E; --crimson: #F0928C;
+  --shelf: #0F2219; --shelf-2: #1C3A2C; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -422,7 +427,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .signup p { color: var(--shelf-muted); }
 .signup .soon { color: var(--gold); border-color: rgba(224,180,87,.5); }
 /* Asher Yatzar: the body, one part a week */
-.by-hero { background: #3B1414; }
 .by-heart { width: min(100%, 220px); justify-self: center; color: #E8746A; }
 .by-heart svg { width: 100%; height: auto; display: block; transform-origin: 50% 55%; animation: by-beat 0.86s ease-in-out infinite; }
 .by-heart.tap svg { animation: none; }
@@ -453,11 +457,87 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
 @media (max-width: 480px) {
   .sec { padding-block: 48px; }
 }
+/* ===== Journal look (parchment, engravings, ruled frames) ===== */
+body { font-family: var(--font-body); }
+.btn, .chip, .top nav, .eyebrow, .cr-badge, .bb-saw, .wow-eye, .theme-btn, input, select, .storm-out, .by-next { font-family: var(--font-ui); }
+.sec-head h2, .mys h3, .bb-hero h3, .bb-card h4, .about h3 { font-family: var(--font-display); letter-spacing: -.01em; }
+.btn { border-radius: 3px; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; padding: 12px 20px; background: var(--shelf); border-color: var(--shelf); color: #F4EFE4; }
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--rule-dark); }
+.chip { border-radius: 3px; }
+.top { border-bottom: 1px solid var(--rule-dark); }
+.top nav a { text-transform: uppercase; letter-spacing: .08em; font-size: .76rem; font-weight: 600; color: var(--fg); }
+.top nav a:hover { color: var(--accent); }
+
+.masthead { border-bottom: 1px solid var(--line); background: var(--card); }
+.masthead .wrap { display: flex; justify-content: center; align-items: center; gap: clamp(14px, 3vw, 28px); padding-block: 18px; flex-wrap: wrap; text-align: center; }
+.mh-he { font-family: var(--font-he); font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.3rem); direction: rtl; line-height: 1; }
+.mh-seal { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; color: var(--gold); font-family: var(--font-he); font-weight: 700; font-size: 1.3rem; box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--gold); }
+.mh-en { display: grid; gap: 4px; text-align: left; }
+.mh-en b { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.6rem); letter-spacing: .08em; }
+.mh-en span { font-family: var(--font-ui); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+@media (max-width: 560px) { .mh-en { text-align: center; } .masthead .wrap { flex-direction: column; gap: 8px; } }
+
+/* Ruled specimen frames with gold corners */
+.mys, .bb-card, .by-hero { border-radius: 2px; border: 1px solid var(--rule-dark); box-shadow: inset 0 0 0 5px var(--card), inset 0 0 0 6px var(--line); position: relative; }
+.bb-think { border: 1px solid var(--rule-dark); box-shadow: inset 0 0 0 5px var(--accent-soft), inset 0 0 0 6px var(--line); }
+.mys::before, .bb-card::before, .by-hero::before, .mys::after, .bb-card::after, .by-hero::after { content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none; }
+.mys::before, .bb-card::before, .by-hero::before { top: 3px; left: 3px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+.mys::after, .bb-card::after, .by-hero::after { bottom: 3px; right: 3px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+.bb-fact { border-top: 1px solid var(--rule-dark); box-shadow: 0 -4px 0 -3px var(--rule-dark); padding-top: 14px; }
+
+/* Asher Yatzar: anatomical plate on parchment */
+.by-hero { background: var(--card); color: var(--fg); }
+.by-hero .sub { color: var(--muted); }
+.by-hero .bb-saw { color: var(--accent); }
+.by-hero .bb-text { background: color-mix(in srgb, var(--surface) 55%, transparent); border-color: var(--line); }
+.by-hero .bb-text .he b, .by-hero .tr b { color: var(--crimson); }
+.by-hero .bb-text .tr { color: var(--muted); }
+.by-heart { width: min(100%, 260px); }
+.by-heart img { width: 100%; height: auto; display: block; border-radius: 4px; transform-origin: 50% 55%; animation: by-beat 0.86s ease-in-out infinite; }
+.by-heart.tap img { animation: none; }
+.by-heart.tap.go img { animation: by-one .3s ease-out; }
+@media (prefers-reduced-motion: reduce) { .by-heart img, .by-heart.tap.go img { animation: none; } }
+
+/* Behind the Bracha: navy and gold plate */
+#bracha .bb-hero:not(.by-hero) { background: var(--navy) url("img/engravings/lightning.webp") center / cover no-repeat; border: 1px solid #C69B3D; border-radius: 2px; }
+#bracha .bb-hero:not(.by-hero)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,22,41,.15), rgba(13,22,41,.72) 45%, rgba(13,22,41,.72) 60%, rgba(13,22,41,.2)); pointer-events: none; }
+#bracha .bb-hero:not(.by-hero) > * { z-index: 1; }
+#bracha .bb-hero h3, #bracha .bb-saw { color: #E2C06E; }
+
+/* Shabbos sheet as a ticket */
+.wk-sheet { position: relative; background: var(--card); border: 1.5px solid var(--shelf); border-radius: 2px; box-shadow: inset 0 0 0 6px var(--card), inset 0 0 0 7px color-mix(in srgb, var(--accent) 60%, transparent); padding: 18px 26px; text-align: center; }
+.wk-sheet::before, .wk-sheet::after { content: ""; position: absolute; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--shelf); }
+.wk-sheet::before { left: -9px; } .wk-sheet::after { right: -9px; }
+
+/* Magazine covers: framed cards */
+.cover-art { border-radius: 2px; outline: 1px solid color-mix(in srgb, var(--gold) 70%, transparent); outline-offset: 5px; }
+/* Squarer, engraved-plate corners throughout */
+.flower, .quiz, .qz-opt, .qz-fb, .cr-photo, .cr-thumb, .cr-torah, .wk-bar, .wk-btn, .wk-ed, .mars-stage, .mars-era, .theme-btn, .mys-zoom, .mys-guess input, .wow, .lab, .lab svg, .blind, .reveal, .rd-btn, .pod, .player, .soon, .bb-text, .signup, .by-next span, .bb-hero { border-radius: 3px; }
+.wow { border: 1px solid var(--rule-dark); }
+.by-heart img { mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .by-heart img { mix-blend-mode: normal; outline: 1px solid var(--gold); outline-offset: 4px; } }
+:root[data-theme="dark"] .by-heart img { mix-blend-mode: normal; outline: 1px solid var(--gold); outline-offset: 4px; }
+#bracha .bb-hero:not(.by-hero)::after { background: linear-gradient(90deg, rgba(13,22,41,.86), rgba(13,22,41,.74) 55%, rgba(13,22,41,.4)); }
+#bracha .bb-hero canvas { opacity: .55; }
+@media (max-width: 700px) {
+  .top .brand { display: none; }
+  .top .wrap { padding-block: 8px; }
+  .top nav { flex-wrap: nowrap; overflow-x: auto; gap: 16px; width: 100%; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-block: 4px; }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a, .top nav button { flex: 0 0 auto; white-space: nowrap; }
+}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style>
 </head>
 <body>
 
+<div class="masthead">
+  <div class="wrap">
+    <span class="mh-he" lang="he">נפלאות הבורא</span>
+    <span class="mh-seal" aria-hidden="true">נ</span>
+    <span class="mh-en"><b>NIFLAOS HABOREI</b><span>Torah &amp; Nature Review · <span id="mh-issue">Issue 2 · Kislev 5787</span></span></span>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top" lang="he">נפלאות הבורא</a>
@@ -874,7 +954,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
       <div class="bb">
         <div class="bb-hero by-hero">
           <div class="by-heart" id="by-heart" aria-hidden="true">
-            <svg viewBox="0 0 100 92"><path fill="currentColor" d="M50 88 C20 66 4 50 4 30 C4 15 15 4 29 4 C38 4 45 9 50 16 C55 9 62 4 71 4 C85 4 96 15 96 30 C96 50 80 66 50 88 Z"/><path d="M30 40 h14 l5 -12 l7 24 l5 -12 h10" fill="none" stroke="#3B1414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <img src="img/engravings/heart.webp" alt="" width="579" height="780">
           </div>
           <div>
             <span class="bb-saw">This week: the heart</span>
@@ -883,7 +963,7 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
           </div>
           <div class="bb-text" style="grid-column: 1 / -1">
             <div class="he" lang="he">…אֲשֶׁר יָצַר אֶת הָאָדָם בְּחׇכְמָה, וּבָרָא בוֹ נְקָבִים נְקָבִים <b>חֲלוּלִים חֲלוּלִים</b>. גָּלוּי וְיָדוּעַ לִפְנֵי כִסֵּא כְבוֹדֶךָ, שֶׁאִם <b>יִפָּתֵחַ</b> אֶחָד מֵהֶם, אוֹ <b>יִסָּתֵם</b> אֶחָד מֵהֶם…</div>
-            <span class="tr">…Who formed man with wisdom, and created in him many openings and many <b style="color: #F2A59E">hollows</b>. It is revealed and known before Your throne of glory that if one of them were to <b style="color: #F2A59E">open</b>, or one of them were to be <b style="color: #F2A59E">blocked</b>…</span>
+            <span class="tr">…Who formed man with wisdom, and created in him many openings and many <b>hollows</b>. It is revealed and known before Your throne of glory that if one of them were to <b>open</b>, or one of them were to be <b>blocked</b>…</span>
           </div>
         </div>
 
@@ -1866,6 +1946,8 @@ footer .he { font-family: var(--font-he); font-size: 1.1rem; color: var(--fg); d
     });
     reset.addEventListener('click', () => { times = []; heart.classList.remove('tap', 'go'); out.textContent = 'Waiting for your first beat…'; });
   })();
+
+  (function () { const el = document.getElementById('mh-issue'); const w = WEEKS[WEEKS.length - 1]; if (el && w) el.textContent = w.label + (w.date ? ' · ' + w.date : ''); })();
 })();
 </script>
 
