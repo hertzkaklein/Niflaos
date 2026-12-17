@@ -144,3 +144,136 @@ html {scroll-padding-top:82px}
 @media(max-width:1050px){.pod.mars.full {padding-top:65px}}
 @media(max-width:560px){.choices button {justify-content:flex-start}}
 @media(max-width:355px){.mh-seal {display:none}.top .wrap{gap:4px}.actions .btn {font-size:.72rem;padding-inline:6px}}
+
+/* Natural history comparison plate */
+.specimen {grid-template-rows:1fr auto auto;align-content:center}
+.specimen.pair {padding:8px 6px 0}
+.pair .art {overflow:hidden;min-height:0;aspect-ratio:1.46;width:100%;align-self:center;outline:1px solid #aa9161;outline-offset:3px}
+.pair .art img {object-fit:cover;mix-blend-mode:normal;user-select:none;pointer-events:none;object-position:50% 54%}
+#compare,#wipe {position:absolute;inset:0;width:100%;height:100%;margin:0}
+#wildlife {clip-path:inset(0 0 0 var(--split))}
+#wipe {appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#wipe::-webkit-slider-thumb {appearance:none;width:1px;height:100%}
+#wipe::-moz-range-thumb {width:1px;border:0}
+#rule {position:absolute;left:var(--split);top:0;bottom:0;width:3px;background:var(--paper);box-shadow:0 0 4px #322006;pointer-events:none;transform:translateX(-50%)}
+#rule span {position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);height:42px;width:42px;text-align:center;background:#fff8e6;color:#183a2c;font:700 24px/37px Georgia;border-radius:50%;border:2px solid #88652c;box-shadow:0 2px 8px #0005}
+#compare:focus-within #rule span {outline:3px solid #fff;box-shadow:0 0 0 6px #1b4437}
+#legend {display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;margin:12px 0 3px;font:600 .83rem var(--font-ui)}
+#credit {position:static;background:none;padding:0;display:flex;gap:6px;font:400 .76rem var(--font-body)}
+#credit {color:#675537;flex-wrap:wrap;justify-content:center;row-gap:0}
+#credit a {color:inherit}
+.specimen:not(.pair) {grid-template-rows:1fr auto}
+@media(max-width:800px){.pair .art{height:auto;aspect-ratio:1.55}.specimen.pair{padding:10px 4px 0}#legend{justify-content:center;gap:2px 12px}#credit{font-size:.74rem}.pair .question{padding-top:6px}}
+/* Edition jackets. Text remains selectable, images supplied from the cover plate. */
+.book {container-type:inline-size;width:100%;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;color:#173b32;background:#faefce;isolation:isolate;box-shadow:0 6px 14px #160f002a}
+.wk-ed .cv.book,.cover-art.book {background:#f6eed9;border-radius:1px}
+.book.kids,.wk-ed .cv.kids {background:#ffe6a6;color:#9c3014}
+.book.adult,.wk-ed .cv.adult {background:#10223b;color:#f2d18e}
+.book::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#2015003d,transparent 2%,#24180026 3%,transparent 5%,transparent 90%,#2113040a);border:1px solid #b693507a}
+.book .imprint {padding:4.1cqw 1cqw 0;font:700 3.75cqw/1.4 var(--font-ui);text-transform:uppercase;letter-spacing:.15em}
+.book .publication {font:700 15.9cqw/1.05 var(--font-display);text-transform:uppercase;padding:1.3cqw 0 3.1cqw;letter-spacing:-.04em}
+.book.main .publication {font-size:13.3cqw;line-height:1.25}
+.book.adult .publication {letter-spacing:.12em;padding-left:.12em}
+.book.kids .publication {font-family:var(--font-ui);font-weight:800;letter-spacing:.025em}
+.jacket {display:block;flex:1;background-image:url(img/journal/covers.webp);background-size:303% auto;background-repeat:no-repeat;border-block:1px solid #bfa167;min-height:0}
+.book .subject {font:600 5.6cqw/1.15 var(--font-display);padding:3.3cqw 2cqw 4.3cqw;letter-spacing:-.02em}
+.cover,.wk-ed {align-content:start}
+.cover .cover-meta {padding-top:7px}
+.cover-meta .ti,.wk-ed b,.sec-head h2,.pod h3,.tree-q,.lab-say,.qz-q,.qz-gate h4,.wk-step h3,.leaf-stage {font-family:var(--font-display)}
+.cover-meta .ti {line-height:1.25}
+#week .wk-ed {padding:21px 14px 15px;gap:15px}
+.wk-ed .cv.book {width:min(100%,265px)}
+.wk-ed .who,.wk-ed .st {font:600 .9rem/1.4 var(--font-ui)}
+.wk-ed .st {margin-top:9px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:880px){#week .wk-ed {grid-template-columns:35% 1fr;align-items:center;text-align:left;justify-items:start;padding:13px}}
+@media(max-width:535px){.covers {grid-template-columns:1fr;max-width:310px;margin-inline:auto}.cover-meta .ti{font-size:1.1rem}.wk-ed .cv.book .subject{font-size:6cqw}}
+/* Field work */
+.lab,.quiz,.wk-ed,.pod:not(.mars) {border:1px solid var(--rule-dark);outline:1px solid var(--line);outline-offset:-6px;background:var(--card);padding:clamp(21px,3vw,36px);border-radius:1px}
+.lab-tabs,.presets {gap:9px}
+.chip,.qz-link,.wk-btn {font:600 .92rem/1.4 var(--font-ui)}
+.lab-tabs .chip,.presets .chip {border-radius:2px;padding:10px 14px}
+.lab-tabs .chip[aria-pressed=true],.presets .chip[aria-pressed=true] {background:#194332;color:#fff6e3;border-color:#194332}
+.lab-tabs .chip:last-child:not([data-lab]):not([data-show]):not([data-ed]) {margin-left:auto}
+.lab figure {display:flex;flex-direction:column;justify-content:center;align-items:center}
+.lab figcaption {font:700 .82rem/1.3 var(--font-ui);color:var(--accent);text-align:center}
+.lab-ctl {margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.lab input[type=range] {cursor:pointer;accent-color:#a44721;height:24px}
+.lab-foot {font-size:1rem}
+.lab-grid {align-items:center}
+#lab-leaf .pig>div {grid-template-columns:minmax(125px,auto) 1fr;font-size:1rem}
+#lab-leaf .pig i {border-radius:1px}
+#lab-leaf .leaf-stage {padding-block:12px;border-top:1px solid var(--line);line-height:1.45;margin-top:10px}
+#leaf-svg {width:100%;max-width:310px;overflow:hidden;mix-blend-mode:multiply}
+#leaf-g {transform-origin:50% 90%}
+#leaf-shape,.spiral-box,.field-art,.eye-art,.scope,.amazon-art {display:block;aspect-ratio:1;background:url(img/journal/plates.webp) 50% 0/300% 200% no-repeat;mix-blend-mode:multiply}
+#leaf-shape[data-kind=oak] {background-image:url(img/journal/field.webp);background-position:left bottom}
+#leaf-shape[data-kind=gold] {background-image:url(img/journal/field.webp);background-position:center bottom}
+#leaf-shape {clip-path:inset(1%);transition:filter .08s}
+#lab-sun .flower {padding:0;background:none;border:0;max-width:none!important;display:grid;grid-template-columns:47% 1fr;column-gap:4%;align-items:center}
+.spiral-box {grid-column:1;grid-row:1/5;position:relative;background-position:0 0}
+#spiral {position:absolute;left:24%;top:24%;width:52%;height:52%;border-radius:50%}
+.flower .angle-row {align-self:end}
+.flower .presets {align-self:start}
+.field-art,.eye-art {float:right;width:34%;margin:0 1% 10px 5%;background-position:0 100%;clip-path:inset(1%)}
+.eye-art {width:26%;background-position:50% 100%;margin-top:15px}
+#lab-tree .lab-foot,#lab-eye .lab-foot {clear:both}
+#lab-eye .steps {display:block;line-height:1.9;padding:25px}
+#lab-tree .tree-opts {overflow:hidden}
+#lab-eye .blind {border:1px solid var(--rule-dark);width:min(100%,480px);margin-inline:auto;padding-inline:28px}
+#lab-eye .bx {font-size:1.8rem}
+#lab-eye .bd {width:18px;height:18px}
+#lab-eye .bline {background:linear-gradient(90deg,#111 0 calc(100% - 27px), transparent calc(100% - 27px) calc(100% - 10px),#111 calc(100% - 10px))}
+#lab-bee figure>svg {border:1px solid var(--line);background:#fffaed;max-width:385px}
+#lab-bee svg svg {overflow:hidden;width:220px;height:230px}
+#lab-bee #bee svg {width:40px;height:40px}
+#lab-bee #flowers svg {width:32px;height:32px}
+#flowers,#bee {mix-blend-mode:multiply}
+#lab-bee text {font-family:var(--font-ui);paint-order:stroke;stroke:#fff5cf;stroke-width:3px}
+.quiz {max-width:none;position:relative;isolation:isolate;min-height:240px;align-content:center;padding-right:34%;overflow:hidden}
+.quiz::after {content:'';position:absolute;right:3.5%;top:50%;transform:translateY(-50%);width:min(26%,240px);aspect-ratio:1;border-radius:50%;background:url(img/journal/covers.webp) 50% 100%/303% 202%;border:4px double var(--card);outline:1px solid var(--rule-dark);z-index:-1}
+.quiz[data-edition=kids]::after {background-position-x:0}
+.quiz[data-edition=adult]::after {background-position-x:100%}
+.quiz[data-issue="1"]::after {background-position-y:0}
+.quiz .qz-q,.quiz .qz-gate h4 {font-size:clamp(1.4rem,2.5vw,1.9rem);line-height:1.25}
+.quiz .qz-opt,.tree-opts button {border-radius:0;line-height:1.35}
+.quiz .qz-opt .k {border-radius:1px;font-family:var(--font-display);font-size:1rem}
+.qz-dots i {border-radius:0;height:5px;width:18px}
+.qz-link {text-underline-offset:4px}
+#side-canopy {background:var(--card)!important}
+.amazon-art {background-image:url(img/journal/field.webp);background-position:0 0;mix-blend-mode:normal;background-size:302% auto;aspect-ratio:1.35;outline:1px solid var(--gold);outline-offset:3px;margin-bottom:8px}
+#listen .pod h3 {line-height:1.2;font-size:1.9rem}
+#listen .player {background:var(--shelf);color:var(--shelf-fg);border-radius:0;border-block:3px double #b79250}
+#listen .player :is(button,span,div) {color:inherit}
+#listen .player button:not(#pl-play) {background:#ffffff14;border-color:#ffffff80}
+#listen #pl-play {background:#e5ba63;color:#172d25}
+#listen .player input {accent-color:#e5ba63}
+.pod.mars {border:1px solid #98753b;outline:1px solid #856332;outline-offset:-6px;background:radial-gradient(ellipse at center,#182640,#080f1f)}
+.observatory {display:flex;align-items:center;gap:16px}
+.scope {width:90px;border-radius:50%;background-position:100% 100%;background-size:315% 210%;mix-blend-mode:normal;outline:1px solid #ac8546}
+.observatory .eyebrow,.pod.mars h3 {color:#e6c889}
+.pod.mars.full .observatory {justify-content:center}
+.pod.mars.full h3 {text-align:center}
+#side-space .mars-stage {border:1px solid #a17d4390;border-radius:50%;outline:1px solid #a17d4380;outline-offset:4px;margin-block:10px}
+#side-space .mars-era {left:50%;top:8%;transform:translateX(-50%);white-space:nowrap}
+#side-space .mars-hint {left:50%;right:auto;bottom:7%;transform:translateX(-50%);white-space:nowrap}
+#side-space .mars-load {text-align:center;padding-inline:15%}
+#side-space input {accent-color:#e2b969}
+@media(max-width:880px){.lab-grid {gap:18px}#lab-leaf .lab-grid {grid-template-columns:37% 1fr}.lab-tabs .chip,.presets .chip {padding:9px 10px}.quiz{padding-right:30%}.quiz::after{width:21%}}
+@media(max-width:660px){
+ .quiz{padding:22px}.quiz::after{display:none}.quiz:has(.qz-gate)::after{display:block;top:22px;right:22px;transform:none;width:66px}
+ .quiz .qz-gate .eyebrow{padding-right:80px;min-height:72px;display:flex;align-items:center}
+ .quiz .presets,.lab-tabs,.presets {gap:6px}
+ .lab-tabs .chip,.presets .chip {font-size:.86rem}
+ #lab-sun .flower,#lab-leaf .lab-grid {display:flex;flex-direction:column;align-items:stretch}
+ .spiral-box {width:90%;max-width:330px;align-self:center}
+ #leaf-svg {max-width:220px}
+ .field-art,.eye-art {float:none;width:55%;margin:14px auto}
+ #lab-eye .steps {padding:12px 0 0 20px;line-height:1.6}
+ #side-space .mars-era,#side-space .mars-hint {font-size:.72rem}
+ .pod.mars.full .scope {width:72px}
+ #lab-leaf .leaf-stage {min-height:0}
+ .lab-foot {display:grid}
+}
+:root[data-theme=dark] :is(#leaf-svg,#leaf-shape,.spiral-box,.field-art,.eye-art){mix-blend-mode:normal;background-color:white;border-radius:4px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(#leaf-svg,#leaf-shape,.spiral-box,.field-art,.eye-art){mix-blend-mode:normal;background-color:white;border-radius:4px}}
+@media(prefers-reduced-motion:reduce){#leaf-shape {transition:none}}

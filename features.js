@@ -10,12 +10,16 @@ window.niflaosFeatures = {
   ],
   // Supply approved destinations when available. Empty values hide unused controls.
   emailSignup: '', whatsapp: '', correctionsEmail: '',
+  // For a draggable comparison use matching art and photo crops. Omit photo for a single picture.
+  // Update credit, creditUrl, license and licenseUrl whenever the source changes.
   stories: {
     hyrax: {
       series: 'Mystery creature', title: 'Who lives in the rocks?',
       hint: 'I can run straight up a smooth rock. Can you guess my name?',
-      art: 'img/engravings/hyrax.webp', alt: 'Engraving of a small furry animal perched on a rock',
-      photo: 'creature/rock-hyrax-sunning.jpg', credit: 'Charles J. Sharp · CC BY-SA 4.0',
+      art: 'img/journal/rock.webp', alt: 'Engraving of a small furry animal perched on a rock',
+      photo: 'creature/rock-hyrax-sunning.jpg', credit: 'Adapted from a photo by Charles J. Sharp',
+      creditUrl: 'https://commons.wikimedia.org/wiki/File:Rock_hyrax_(Procavia_capensis).jpg',
+      license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       link: '#creature', action: 'Solve the mystery', style: 'ink'
     },
     lightning: {

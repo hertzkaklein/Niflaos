@@ -543,10 +543,15 @@ body { font-family: var(--font-body); }
           <div class="actions"><a class="btn" href="#magazine">Read the magazine</a><a class="btn ghost" href="#qz-tabs">Take a quiz</a></div>
         </div>
         <div class="specimen" id="specimen">
-          <div class="art"><img id="drawing" fetchpriority="high" alt="" src="img/engravings/hyrax.webp">
-            <button id="swap" type="button">See photo</button>
-            <small id="credit" hidden></small>
+          <div class="art">
+            <img id="drawing" fetchpriority="high" alt="" src="img/journal/rock.webp">
+            <div id="compare" hidden>
+              <img id="wildlife" alt="">
+              <span id="rule" aria-hidden="true"><span>‹ ›</span></span>
+              <input type="range" id="wipe" min="0" max="100" value="52" aria-label="Compare the engraving with the wildlife photo" aria-describedby="drag-note">
+            </div>
           </div>
+          <div id="legend" hidden><span id="drag-note">Drag to compare</span><small id="credit"></small></div>
           <div class="question" aria-live="polite" aria-atomic="true"><span id="hint"></span><a id="solve" href="#creature">Solve the mystery</a></div>
         </div>
       </div>
@@ -610,7 +615,7 @@ body { font-family: var(--font-body); }
         <button type="button" class="wk-btn" id="wk-next">Later issue ›</button>
       </div>
 
-      <div class="wk-step first"><span class="wk-n">1</span><div><h3>Read the issue</h3><p>Pick your edition. Each quiz is based on its edition, so read it first. Prefer paper? Open any edition and tap <b>⬇ PDF</b> to print it for the Shabbos table or the classroom.</p></div></div>
+      <div class="wk-step first"><span class="wk-n">1</span><div><h3>Read the issue</h3><p>Pick your edition. Each quiz is based on its edition, so read it first. Prefer paper? Open any edition and tap <b>PDF</b> to print it for the Shabbos table or the classroom.</p></div></div>
       <div class="wk-eds" id="wk-eds"></div>
       <p class="wk-sheet" id="wk-sheet" hidden></p>
 
@@ -629,29 +634,24 @@ body { font-family: var(--font-body); }
           <figure>
             <figcaption>1 · Inside the dark hive</figcaption>
             <svg viewBox="0 0 220 230" role="img" aria-label="The bee's waggle run on the comb">
-              <rect width="220" height="230" fill="#F2C14E" opacity=".35"></rect>
-              <g id="comb" fill="none" stroke="#B86A12" stroke-opacity=".25" stroke-width="1"></g>
+              <svg width="220" height="230" viewBox="1028 4 504 504" preserveAspectRatio="xMidYMid slice"><image href="img/journal/field.webp" width="1536" height="1024" opacity=".57"/></svg>
               <line x1="110" y1="200" x2="110" y2="30" stroke="#1C2420" stroke-width="1.5" stroke-dasharray="5 5"></line>
               <text x="110" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#1C2420" font-family="Instrument Sans, sans-serif">UP = toward the sun</text>
               <line id="run" x1="110" y1="125" x2="110" y2="55" stroke="#B86A12" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 6"></line>
-              <g id="bee">
-                <ellipse rx="9" ry="6" fill="#1C2420"></ellipse>
-                <ellipse rx="9" ry="6" fill="none" stroke="#F2C14E" stroke-width="2.4" stroke-dasharray="3 3"></ellipse>
-                <ellipse cx="-2" cy="-7" rx="5" ry="3" fill="#FFFFFF" opacity=".8"></ellipse>
-              </g>
+              <g id="bee"><svg x="-20" y="-20" width="40" height="40" viewBox="1024 0 512 512"><image href="img/journal/plates.webp" width="1536" height="1024" transform="translate(2560 0) scale(-1 1)"/></svg></g>
             </svg>
           </figure>
           <figure>
             <figcaption>2 · Out in the field</figcaption>
             <svg viewBox="0 0 220 230" role="img" aria-label="The flowers relative to the sun and the hive">
-              <rect width="220" height="230" fill="#DCE6E4"></rect>
-              <circle cx="110" cy="26" r="15" fill="#F2C14E" stroke="#B86A12" stroke-width="2.5"></circle>
-              <text x="132" y="30" font-size="11" font-weight="700" fill="#1C2420" font-family="Instrument Sans, sans-serif">Sun</text>
-              <line x1="110" y1="195" x2="110" y2="46" stroke="#1C2420" stroke-width="1.5" stroke-dasharray="5 5"></line>
-              <line id="path" x1="110" y1="195" x2="110" y2="80" stroke="#B86A12" stroke-width="4" stroke-linecap="round"></line>
-              <g id="flowers" fill="#2F6B4F"><circle r="7" cx="0" cy="0"></circle><circle r="6" cx="10" cy="8"></circle><circle r="5" cx="-9" cy="8"></circle><circle r="3" cx="0" cy="3" fill="#F2C14E"></circle></g>
-              <rect x="96" y="195" width="28" height="20" fill="#B86A12"></rect>
-              <text x="60" y="210" font-size="11" font-weight="700" fill="#1C2420" font-family="Instrument Sans, sans-serif">Hive</text>
+              <svg width="220" height="230" viewBox="516 4 504 504" preserveAspectRatio="xMidYMid slice"><image href="img/journal/field.webp" width="1536" height="1024" opacity=".74"/></svg>
+              <circle cx="110" cy="20" r="12" fill="#ffdc66" stroke="#9c620c"/>
+              <text x="128" y="23" font-size="12" font-weight="700" fill="#292d20">Sun</text>
+              <line x1="110" y1="129" x2="110" y2="32" stroke="#22351e" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <line id="path" x1="110" y1="129" x2="110" y2="60" stroke="#813418" stroke-width="2.5"/>
+              <g id="flowers"><svg x="-16" y="-16" width="32" height="32" viewBox="1028 516 504 504"><image href="img/journal/field.webp" width="1536" height="1024"/></svg></g>
+              <g fill="#eda73b" stroke="#674521"><path d="M99 135 Q99 116 110 116 Q121 116 121 135Z"/><path d="M102 122H118 M100 126H120 M99 130H121" fill="none"/><circle cx="110" cy="133" r="2" fill="#352017"/></g>
+              <text x="126" y="133" font-size="12" font-weight="700" fill="#292d20">Hive</text>
             </svg>
           </figure>
         </div>
@@ -667,11 +667,11 @@ body { font-family: var(--font-body); }
 
       <div class="lab" id="lab-eye" hidden>
         <div class="blind" id="blind"><span class="bx">X</span><span class="bline"></span><span class="bd"></span></div>
-        <ol class="steps">
+        <div class="eye-art" aria-hidden="true"></div><ol class="steps">
           <li>Cover your <b>left</b> eye.</li>
-          <li>With your right eye, stare at the <b>X</b>. Don't look at the dot.</li>
+          <li>With your right eye, stare at the <b>X</b>. <span id="focus-instruction">Don't look at the dot.</span></li>
           <li>Start about an arm's length from the screen and slowly move closer.</li>
-          <li>At one spot, the dot vanishes.</li>
+          <li><span id="focus-result">At one spot, the dot vanishes.</span></li>
         </ol>
         <div class="lab-foot">
           <div class="presets">
@@ -706,13 +706,7 @@ body { font-family: var(--font-body); }
         <div class="lab-grid">
           <figure>
             <figcaption>Watch one leaf through the fall</figcaption>
-            <svg id="leaf-svg" viewBox="0 0 200 270" role="img" aria-label="A leaf whose color changes with the slider">
-              <g id="leaf-g">
-                <path id="leaf-shape" d="M100 8 C 160 40, 185 120, 150 190 C 130 225, 110 240, 100 250 C 90 240, 70 225, 50 190 C 15 120, 40 40, 100 8 Z" fill="#3E7B3A"></path>
-                <path d="M100 20 L 100 262" stroke="rgba(0,0,0,.28)" stroke-width="3" fill="none"></path>
-                <g fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2.5"><path d="M100 70 C 125 80, 145 100, 150 130"></path><path d="M100 70 C 75 80, 55 100, 50 130"></path><path d="M100 110 C 125 120, 142 145, 140 175"></path><path d="M100 110 C 75 120, 58 145, 60 175"></path><path d="M100 150 C 118 160, 128 180, 122 205"></path><path d="M100 150 C 82 160, 72 180, 78 205"></path></g>
-              </g>
-            </svg>
+            <div id="leaf-svg"><div id="leaf-g"><div id="leaf-shape" role="img" aria-label="Leaf changing color with the season"></div></div></div>
           </figure>
           <div class="pig">
             <div><span>Chlorophyll</span><i><b id="pg-chl" style="background:#3E7B3A"></b></i></div>
@@ -725,7 +719,7 @@ body { font-family: var(--font-body); }
         <div class="lab-ctl">
           <div class="presets" role="group" aria-label="Kind of tree">
             <button type="button" class="chip" data-tree="red" aria-pressed="true">Dogwood (makes red)</button>
-            <button type="button" class="chip" data-tree="gold" aria-pressed="false">A gold-only tree</button>
+            <button type="button" class="chip" data-tree="gold" aria-pressed="false">Ginkgo (turns gold)</button>
             <button type="button" class="chip" data-tree="oak" aria-pressed="false">Oak (turns brown)</button>
           </div>
           <label for="leaf-t" class="flower-note">Drag from summer to late fall</label>
@@ -738,7 +732,7 @@ body { font-family: var(--font-body); }
       </div>
 
       <div class="lab" id="lab-tree" hidden>
-        <div class="tree-path" id="tree-path"></div>
+        <div class="field-art" aria-hidden="true"></div><div class="tree-path" id="tree-path"></div>
         <div id="tree-box"></div>
         <div class="lab-foot">
           <span>Take it to Allaire or any woods near you. Answer what you see, and it tells you which tree it is.</span>
@@ -783,8 +777,8 @@ body { font-family: var(--font-body); }
       <div class="listen">
         <div class="pod">
           <div class="lab-tabs" role="tablist" aria-label="Podcasts" id="show-tabs" style="margin-bottom: 4px">
-            <button type="button" class="chip" role="tab" data-show="0" aria-selected="true" aria-pressed="true">🌿 Amazon Deep Science</button>
-            <button type="button" class="chip" role="tab" data-show="1" aria-selected="false" aria-pressed="false">🪐 Journey to Space</button>
+            <button type="button" class="chip" role="tab" data-show="0" aria-selected="true" aria-pressed="true">Amazon Deep Science</button>
+            <button type="button" class="chip" role="tab" data-show="1" aria-selected="false" aria-pressed="false">Journey to Space</button>
           </div>
           <span class="eyebrow" id="show-kind">A weekly science podcast</span>
           <h3 id="show-name">Amazon Deep Science</h3>
@@ -812,13 +806,13 @@ body { font-family: var(--font-body); }
           <div class="ep-list" id="ep-list" aria-label="Episodes"></div>
         </div>
         <div class="pod" id="side-canopy" style="background: var(--surface)">
-          <span class="eyebrow">Read along</span>
+          <div class="amazon-art" aria-hidden="true"></div><span class="eyebrow">Read along</span>
           <h3>Episode 1 in the magazine</h3>
           <p>“The River in the Sky” is also <b>Amazon Lesson 1</b> in Issue 2: the biggest Amazon trees can each breathe out hundreds of liters of water a day, and all the trees together send up about as much water as the Amazon River carries.</p>
           <a class="btn ghost" href="#magazine" data-open="main2" data-page="6" style="justify-self: start">Read Amazon Lesson 1</a>
         </div>
         <div class="pod mars" id="side-space" hidden>
-          <span class="eyebrow">Explore in 3D</span>
+          <div class="observatory"><span class="scope" aria-hidden="true"></span><span class="eyebrow">Explore in 3D</span></div>
           <h3>The Planet That Lost Its Sky</h3>
           <div class="mars-stage" id="mars-stage">
             <canvas id="mars-cv" aria-label="A 3D Mars you can turn. Use the slider to go from Mars long ago to Mars today."></canvas>
@@ -866,7 +860,7 @@ body { font-family: var(--font-body); }
           <div class="bb-fact"><span class="num">1 thumb</span><b>Thin and enormous</b><span>The bright channel is only a few centimeters wide, yet a single flash can stretch for kilometers.</span></div>
           <div class="bb-fact"><span class="num">↑</span><b>The bright part goes up</b><span>A faint leader creeps down from the cloud. When it touches, the brilliant flash you see races back up, at up to a third of the speed of light.</span></div>
           <div class="bb-fact"><span class="num">BOOM</span><b>Thunder is air exploding</b><span>The air is heated so fast that it bursts outward. That shock wave is the thunder you hear.</span></div>
-          <div class="bb-fact"><span class="num">N → 🌱</span><b>Lightning makes plant food</b><span>The heat splits nitrogen in the air so it can join with oxygen. The rain carries it down as nitrates that plants need to grow.</span></div>
+          <div class="bb-fact"><span class="num">Nitrogen</span><b>Lightning makes plant food</b><span>The heat splits nitrogen in the air so it can join with oxygen. The rain carries it down as nitrates that plants need to grow.</span></div>
         </div>
 
         <div class="bb-row">
@@ -886,8 +880,8 @@ body { font-family: var(--font-body); }
             <h4>How far away is the storm?</h4>
             <p style="color: var(--muted)">Light reaches you almost instantly, but sound takes about 3 seconds to travel 1 km. Next storm, tap when you see the flash and again when you hear the thunder.</p>
             <div class="storm-btns">
-              <button type="button" class="btn" id="st-flash">⚡ I saw the flash</button>
-              <button type="button" class="btn ghost" id="st-boom" disabled>🔊 I heard thunder</button>
+              <button type="button" class="btn" id="st-flash">I saw the flash</button>
+              <button type="button" class="btn ghost" id="st-boom" disabled>I heard thunder</button>
             </div>
             <div class="storm-out" id="st-out" aria-live="polite">Waiting for a flash…</div>
           </div>
@@ -933,7 +927,7 @@ body { font-family: var(--font-body); }
           <div class="bb-fact"><span class="num">~7,000 L</span><b>Pumped every day</b><span>About 5 liters a minute at rest, which comes to more than 7,000 liters of blood a day.</span></div>
           <div class="bb-fact"><span class="num">4</span><b>Hollows</b><span>Two small chambers on top collect the blood. Two strong ones below push it out, one side to the lungs and one side to the whole body.</span></div>
           <div class="bb-fact"><span class="num">lub-dub</span><b>The sound is doors closing</b><span>Four valves open and shut with every beat so blood only flows one way. The "lub-dub" you hear is the valves snapping shut.</span></div>
-          <div class="bb-fact"><span class="num">⚡</span><b>Its own spark</b><span>A tiny cluster of cells in the heart sends out an electric signal for every beat. The heart doesn't wait for the brain to tell it to beat.</span></div>
+          <div class="bb-fact"><span class="num">Signal</span><b>Its own spark</b><span>A tiny cluster of cells in the heart sends out an electric signal for every beat. The heart doesn't wait for the brain to tell it to beat.</span></div>
           <div class="bb-fact"><span class="num">~100,000 km</span><b>Of blood vessels</b><span>Laid end to end, your blood vessels would wrap around the earth about two and a half times. Most are thinner than a hair.</span></div>
         </div>
 
@@ -954,7 +948,7 @@ body { font-family: var(--font-body); }
             <h4>Count your own heartbeats</h4>
             <p style="color: var(--muted)">Put two fingers on the inside of your wrist, below your thumb, or on the side of your neck. When you feel your pulse, tap the button with every beat. Ten taps is enough.</p>
             <div class="storm-btns">
-              <button type="button" class="btn by-tap" id="by-tap">❤️ Tap with each beat</button>
+              <button type="button" class="btn by-tap" id="by-tap">Tap with each beat</button>
               <button type="button" class="btn ghost" id="by-reset">Start over</button>
             </div>
             <div class="by-out" id="by-out" aria-live="polite">Waiting for your first beat…</div>
@@ -1019,9 +1013,9 @@ body { font-family: var(--font-body); }
     <span class="rd-title" id="rd-title">Magazine</span>
     <label for="rd-jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jump to page</label>
     <select id="rd-jump"></select>
-    <a class="rd-btn" id="rd-pdf" href="#" target="_blank" rel="noopener" download style="text-decoration:none">⬇ PDF</a>
+    <a class="rd-btn" id="rd-pdf" href="#" target="_blank" rel="noopener" download style="text-decoration:none">PDF</a>
     <button type="button" class="rd-btn" id="rd-zoom" aria-pressed="false">Zoom</button>
-    <button type="button" class="rd-btn" id="rd-share">🔗 Copy link</button>
+    <button type="button" class="rd-btn" id="rd-share">Copy link</button>
     <button type="button" class="rd-btn" id="rd-close">Close</button>
   </div>
   <div class="rd-track" id="rd-track" tabindex="0" aria-label="Magazine pages"></div>
@@ -1055,13 +1049,17 @@ body { font-family: var(--font-body); }
     canvas.width = w * dpr; canvas.height = w * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const c = w / 2, scale = (w / 2 - 8) / Math.sqrt(N), a = angleDeg * Math.PI / 180;
     ctx.clearRect(0, 0, w, w);
-    ctx.fillStyle = css('--accent-soft'); ctx.beginPath(); ctx.arc(c, c, w / 2 - 2, 0, Math.PI * 2); ctx.fill();
+    const disk = ctx.createRadialGradient(c,c,0,c,c,w/2);
+    disk.addColorStop(0,'#cf8926');disk.addColorStop(0.8,'#af691a');disk.addColorStop(1,'#65330e');
+    ctx.fillStyle = disk; ctx.beginPath(); ctx.arc(c, c, w / 2, 0, Math.PI * 2); ctx.fill();
     const seed = css('--seed'), accent = css('--leaf');
     for (let i = 0; i < count; i++) {
       const r = scale * Math.sqrt(i + 0.5), t = i * a;
       const dot = Math.max(1.4, scale * 0.42 * (0.55 + 0.45 * (i / N)));
-      ctx.fillStyle = (i % 21 === 0) ? accent : seed;
-      ctx.beginPath(); ctx.arc(c + r * Math.cos(t), c + r * Math.sin(t), dot, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = i%4 ? '#41230e' : '#583213';
+      const sx = c+r*Math.cos(t), sy = c+r*Math.sin(t);
+      ctx.beginPath(); ctx.ellipse(sx,sy,dot*1.15,dot*.85,t,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#d79b4c';ctx.beginPath();ctx.arc(sx-.25*dot,sy-.3*dot,dot*.24,0,Math.PI*2);ctx.fill();
     }
   }
   function grow() {
@@ -1235,24 +1233,23 @@ body { font-family: var(--font-body); }
     document.getElementById('wk-date').textContent = W.date;
     document.getElementById('wk-latest').hidden = wi !== WEEKS.length - 1;
     const sh = document.getElementById('wk-sheet'); sh.hidden = !W.sheet;
-    if (W.sheet) sh.innerHTML = `🕯️ <b>Around the Shabbos table:</b> a two-page sheet with three facts, a pasuk and questions for every age. <a href="${W.sheet}" target="_blank" rel="noopener">Print the Shabbos sheet (PDF)</a>`;
+    if (W.sheet) sh.innerHTML = `<b>Around the Shabbos table:</b> a two-page sheet with three facts, a pasuk and questions for every age. <a href="${W.sheet}" target="_blank" rel="noopener">Print the Shabbos sheet (PDF)</a>`;
     document.getElementById('wk-prev').disabled = wi === 0;
     document.getElementById('wk-next').disabled = wi === WEEKS.length - 1;
     const eds = document.getElementById('wk-eds'); eds.innerHTML = '';
     ['kids', 'main', 'adult'].forEach(e => {
       const id = W.mags[e], b = document.createElement('button');
       b.type = 'button'; b.className = 'wk-ed';
-      b.innerHTML = `<span class="cv"><span class="pagehost"></span></span><span><b>${ED_NAMES[e]} edition</b><span class="who">${ED_WHO[e]}</span><span class="st${isRead(id) ? ' done' : ''}">${isRead(id) ? '✓ Opened · read again' : 'Read it →'}</span></span>`;
+      b.innerHTML = `<span class="cv"><span class="pagehost"></span></span><span><b>${ED_NAMES[e]} edition</b><span class="who">${ED_WHO[e]}</span><span class="st${isRead(id) ? ' done' : ''}">${isRead(id) ? '✓ Opened · read again' : 'Read it'}</span></span>`;
       b.setAttribute('aria-label', `Read the ${ED_NAMES[e]} edition of ${W.label}`);
       b.addEventListener('click', () => openReader(id, 0));
       eds.appendChild(b);
-      const host = b.querySelector('.pagehost'); ro.observe(host);
-      loadIssue(id).then(d => mountPage(host, d.pages[0].html)).catch(() => {});
+      illustratedCover(b, id);
     });
     started = false; showGate();
     renderLabs();
   }
-  function refreshReadMarks() { if (!document.getElementById('wk-eds')) return; const W = WEEKS[wi]; document.querySelectorAll('#wk-eds .wk-ed').forEach((b, i) => { const id = W.mags[['kids', 'main', 'adult'][i]], st = b.querySelector('.st'); st.className = 'st' + (isRead(id) ? ' done' : ''); st.textContent = isRead(id) ? '✓ Opened · read again' : 'Read it →'; }); if (!started) showGate(); }
+  function refreshReadMarks() { if (!document.getElementById('wk-eds')) return; const W = WEEKS[wi]; document.querySelectorAll('#wk-eds .wk-ed').forEach((b, i) => { const id = W.mags[['kids', 'main', 'adult'][i]], st = b.querySelector('.st'); st.className = 'st' + (isRead(id) ? ' done' : ''); st.textContent = isRead(id) ? '✓ Opened · read again' : 'Read it'; }); if (!started) showGate(); }
   document.getElementById('wk-prev').addEventListener('click', () => { if (wi > 0) { wi--; renderWeek(); } });
   document.getElementById('wk-next').addEventListener('click', () => { if (wi < WEEKS.length - 1) { wi++; renderWeek(); } });
   document.querySelectorAll('#qz-tabs .chip').forEach(t => t.addEventListener('click', () => {
@@ -1261,10 +1258,11 @@ body { font-family: var(--font-body); }
   }));
   function showGate() {
     const W = WEEKS[wi], id = W.mags[ed], read = isRead(id);
+    quiz.dataset.edition = ed; quiz.dataset.issue = W.n;
     quiz.innerHTML = `<div class="qz-gate"><span class="eyebrow">${W.label} · ${ED_NAMES[ed]} edition · ${W.quiz[ed].length} questions</span><h4>${read ? 'Ready? You’ve opened this edition.' : 'Read the ' + ED_NAMES[ed] + ' edition first'}</h4><p>${read ? 'Every question comes from its pages. Good luck!' : 'This quiz is about the ' + ED_NAMES[ed] + ' edition of ' + W.label + '. Every answer is in its pages.'}</p><div class="presets">${read ? '' : '<button type="button" class="btn" id="qz-read">Read the ' + ED_NAMES[ed] + ' edition</button>'}<button type="button" class="btn${read ? '' : ' ghost'}" id="qz-start">${read ? 'Start the quiz' : 'I’ve read it, start the quiz'}</button></div></div>`;
     const r = document.getElementById('qz-read'); if (r) r.addEventListener('click', () => openReader(id, 0));
     document.getElementById('qz-start').addEventListener('click', () => { QUIZ = W.quiz[ed]; qi = 0; results = []; started = true; setHash('quiz-' + W.n + '-' + ED_SLUG[ed]); showQ(); });
-    const share = document.createElement('button'); share.type = 'button'; share.className = 'qz-link'; share.textContent = '🔗 Copy a link to this quiz';
+    const share = document.createElement('button'); share.type = 'button'; share.className = 'qz-link'; share.textContent = 'Copy a link to this quiz';
     share.addEventListener('click', () => copyLink('quiz-' + W.n + '-' + ED_SLUG[ed], share));
     quiz.querySelector('.qz-gate').appendChild(share);
   }
@@ -1315,13 +1313,13 @@ body { font-family: var(--font-body); }
   function renderLabs() {
     const W = WEEKS[wi], tabs = document.getElementById('lab-tabs'); tabs.innerHTML = '';
     ['bee', 'eye', 'leaf', 'tree', 'sun'].forEach(k => { document.getElementById('lab-' + k).hidden = true; });
-    [...W.labs, ['sun', '🌻 Design a sunflower']].forEach(([k, name], i) => {
+    [...W.labs, ['sun', 'Design a sunflower']].forEach(([k, name], i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'tab');
       b.textContent = name; b.dataset.lab = k;
       b.addEventListener('click', () => { showLab(k); setHash('try-' + k); });
       tabs.appendChild(b);
     });
-    const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'chip'; lk.textContent = '🔗 Copy link';
+    const lk = document.createElement('button'); lk.type = 'button'; lk.className = 'chip'; lk.textContent = 'Copy link';
     lk.addEventListener('click', () => { const on = document.querySelector('#lab-tabs .chip[aria-pressed="true"]'); copyLink('try-' + (on ? on.dataset.lab : W.labs[0][0]), lk); });
     tabs.appendChild(lk);
     showLab(W.labs[0][0]);
@@ -1336,7 +1334,7 @@ body { font-family: var(--font-body); }
   /* ---------- Leaf color experiment ---------- */
   (function () {
     const shape = document.getElementById('leaf-shape'), t = document.getElementById('leaf-t'), stage = document.getElementById('leaf-stage'), g = document.getElementById('leaf-g');
-    const P = { chl: [62, 123, 58], car: [227, 168, 43], ant: [140, 34, 54], tan: [116, 81, 47] };
+
     let tree = 'red';
     function draw() {
       const x = +t.value / 100;
@@ -1344,10 +1342,12 @@ body { font-family: var(--font-body); }
       const car = x < 0.75 ? 0.9 : Math.max(0.15, 0.9 - (x - 0.75) * 3);
       const ant = tree === 'red' ? Math.min(1, Math.max(0, (x - 0.2) * 2.4)) : tree === 'oak' ? Math.min(0.35, Math.max(0, (x - 0.4))) : 0;
       const tan = tree === 'oak' ? Math.min(1, Math.max(0, (x - 0.35) * 1.6)) : Math.max(0, (x - 0.85) * 3);
-      const w = { chl: chl * 3, car: car * (1 - chl * 0.85) * (1 - ant * 0.75), ant: ant * 2.6, tan: tan * 1.2 };
-      const sum = w.chl + w.car + w.ant + w.tan || 1;
-      const rgb = [0, 1, 2].map(c => Math.round((P.chl[c] * w.chl + P.car[c] * w.car + P.ant[c] * w.ant + P.tan[c] * w.tan) / sum));
-      shape.setAttribute('fill', `rgb(${rgb.join(',')})`);
+      const change = Math.min(1, x*1.45);
+      const hue = {red:-75, gold:-31, oak:-54}[tree];
+      const saturation = {red:1.45,gold:1.6,oak:0.83}[tree];
+      shape.dataset.kind = tree;
+      shape.style.filter = 'hue-rotate(' + hue*change + 'deg) saturate(' + (1 + (saturation-1)*change) + ')';
+      shape.setAttribute('aria-label', ({red:'Dogwood',gold:'Ginkgo',oak:'Oak'})[tree] + ' leaf, ' + (x<.15?'summer':x<.5?'early fall':'late fall'));
       document.getElementById('pg-chl').style.width = (chl * 100) + '%';
       document.getElementById('pg-car').style.width = (car * 100) + '%';
       document.getElementById('pg-ant').style.width = (ant * 100) + '%';
@@ -1419,12 +1419,6 @@ body { font-family: var(--font-body); }
   })();
 
   /* ---------- Bee dance ---------- */
-  const comb = document.getElementById('comb');
-  for (let row = 0; row < 9; row++) for (let col = 0; col < 8; col++) {
-    const x = col * 30 + (row % 2 ? 15 : 0), y = row * 26 + 10, r = 15;
-    const pts = [...Array(6)].map((_, k) => { const t = Math.PI / 3 * k + Math.PI / 6; return (x + r * Math.cos(t)).toFixed(1) + ',' + (y + r * Math.sin(t)).toFixed(1); }).join(' ');
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'polygon'); p.setAttribute('points', pts); comb.appendChild(p);
-  }
   const run = document.getElementById('run'), bee = document.getElementById('bee');
   const path = document.getElementById('path'), flowersG = document.getElementById('flowers');
   const dance = document.getElementById('dance'), say = document.getElementById('dance-say');
@@ -1441,9 +1435,9 @@ body { font-family: var(--font-body); }
     theta = +d; const t = theta * Math.PI / 180;
     const ex = CX + RUN * Math.sin(t), ey = CY - RUN * Math.cos(t);
     run.setAttribute('x2', ex.toFixed(1)); run.setAttribute('y2', ey.toFixed(1));
-    const R = 110, hx = 110, hy = 195;
+    const R = 76, hx = 110, hy = 129;
     const fx = hx + R * Math.sin(t), fy = hy - R * Math.cos(t);
-    const cfx = Math.max(16, Math.min(204, fx)), cfy = Math.max(52, Math.min(214, fy));
+    const cfx = Math.max(16, Math.min(204, fx)), cfy = Math.max(50, Math.min(214, fy));
     path.setAttribute('x2', cfx.toFixed(1)); path.setAttribute('y2', cfy.toFixed(1));
     flowersG.setAttribute('transform', `translate(${cfx.toFixed(1)} ${cfy.toFixed(1)})`);
     say.innerHTML = describe(theta);
@@ -1474,6 +1468,9 @@ body { font-family: var(--font-body); }
     const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
     e.currentTarget.setAttribute('aria-pressed', String(on));
     document.getElementById('blind').classList.toggle('line', on);
+    document.getElementById('focus-instruction').textContent = on ? 'Keep looking at the X as you move.' : "Don't look at the dot.";
+    document.getElementById('focus-result').textContent = on ? 'Look for a distance where the gap seems to close.' : 'At one spot, the dot vanishes.';
+    document.getElementById('saw-it').textContent = on ? 'The gap disappeared!' : 'The dot disappeared!';
     e.currentTarget.textContent = on ? 'Back to the dot' : 'Try the broken line';
   });
 
@@ -1767,10 +1764,36 @@ body { font-family: var(--font-body); }
     const root = host.shadowRoot || host.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>:host{display:block;overflow:hidden;contain:content}.pg{width:816px;height:1056px;transform:scale(var(--s,1));transform-origin:0 0}</style><div class="pg">${html}</div>`;
   }
-  const ro = new ResizeObserver(entries => entries.forEach(e => e.target.style.setProperty('--s', e.contentRect.width / 816)));
+  function illustratedCover(button, id) {
+    const issue = ISSUES.find(entry => entry.id === id);
+    const art = button.querySelector('.cv, .cover-art');
+    const columns = {kids:0, main:1, adult:2};
+    const tier = issue.edition;
+    const title = {kids1:'Meet the octopus', main1:'The bird that chases the sun', adult1:'The palms that woke up',
+      kids2:'Why do leaves turn red?', main2:'The mystery at Allaire', adult2:'The river in the sky'}[id];
+    if (!title) {
+      const host = art.querySelector('.pagehost');
+      const resize = new ResizeObserver(entries => host.style.setProperty('--s',entries[0].contentRect.width / 816));
+      resize.observe(host);
+      loadIssue(id).then(d => { mountPage(host, d.pages[0].html); art.querySelector('.ph')?.remove(); }).catch(() => {});
+      return;
+    }
+    art.replaceChildren();
+    art.classList.add('book',tier);
+    const row = id.endsWith('2') ? 1 : 0;
+    const add = (cls, text) => {
+      const span = document.createElement('span'); span.className=cls; span.textContent=text;
+      art.append(span); return span;
+    };
+    add('imprint','Niflaos HaBorei  ·  ' + issue.label);
+    add('publication',issue.editionName);
+    const pic = add('jacket','');
+    pic.style.backgroundPosition = (columns[tier] * 50) + '% ' + (row * 100) + '%';
+    add('subject',title);
+  }
 
   const covers = document.getElementById('covers');
-  ISSUES.forEach(is => {
+  [...ISSUES].sort((a,b) => Number(b.latest)-Number(a.latest) || ['kids','main','adult'].indexOf(a.edition)-['kids','main','adult'].indexOf(b.edition)).forEach(is => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'cover'; b.dataset.ed = is.edition;
     b.setAttribute('aria-label', `Read ${is.editionName}, ${is.label}`);
@@ -1781,10 +1804,7 @@ body { font-family: var(--font-body); }
     b.querySelector('.pp').textContent = `${is.count} pages · Kislev 5787`;
     b.addEventListener('click', () => openReader(is.id, 0));
     covers.appendChild(b);
-    const host = b.querySelector('.pagehost');
-    ro.observe(host);
-    loadIssue(is.id).then(d => { mountPage(host, d.pages[0].html); b.querySelector('.ph').hidden = true; })
-      .catch(() => { b.querySelector('.ph').textContent = 'Cover could not load. Tap to try again.'; delete cache[is.id]; });
+    illustratedCover(b, is.id);
   });
   document.querySelectorAll('#magazine .chip[data-ed]').forEach(c => c.addEventListener('click', () => {
     document.querySelectorAll('#magazine .chip[data-ed]').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
@@ -1925,27 +1945,40 @@ body { font-family: var(--font-body); }
     const cover = illustrated(active.cover,library.cover);
     const highlights = illustrated(active.highlights,library.highlights);
     if (!cover.length) return;
-    const art = get('drawing'), swap = get('swap'), choices = get('choices');
-    let current = 0, isPhoto = false;
+    const art = get('drawing'), wipe = get('wipe'), choices = get('choices');
+    let current = 0;
+    function compare() {
+      const pct = Number(wipe.value);
+      get('compare').style.setProperty('--split', pct + '%');
+      wipe.setAttribute('aria-valuetext', pct + '% engraving, ' + (100-pct) + '% photograph');
+    }
+    wipe.addEventListener('input', compare);
     function draw() {
       const item = stories[cover[current]];
-      art.src = isPhoto ? item.photo : item.art;
-      art.alt = isPhoto ? 'Wildlife photograph of the mystery animal on a rock' : item.alt;
-      swap.hidden = !item.photo;
-      swap.textContent = isPhoto ? 'See engraving' : 'See photo';
-      get('credit').hidden = !isPhoto;
-      get('credit').textContent = '';
-      if (isPhoto && item.credit) {
-        const ref = tag(get('credit'), 'a', item.credit);
-        ref.href = item.creditUrl || CR.find(c => c.src === item.photo)?.page || '#creature';
-        ref.target = '_blank'; ref.rel = 'noopener';
+      art.src = item.art;
+      art.alt = item.alt;
+      get('compare').hidden = get('legend').hidden = !item.photo;
+      get('credit').replaceChildren();
+      if (item.photo) {
+        get('wildlife').src = item.photo;
+        wipe.value = 52; compare();
+        const src = CR.find(c => c.src === item.photo);
+        const by = item.credit || src?.by;
+        const license = item.license || src?.lic;
+        function attribution(label, url) {
+          if (!label) return;
+          const ref = tag(get('credit'), url ? 'a' : 'span', label);
+          if (url) { ref.href = url; ref.target = '_blank'; ref.rel = 'noopener'; }
+        }
+        attribution(by, item.creditUrl || src?.page);
+        attribution(license, item.licenseUrl || src?.licUrl);
       }
-      get('specimen').className = 'specimen ' + (isPhoto ? 'photo' : item.style);
+      get('specimen').className = 'specimen ' + (item.photo ? 'pair' : item.style);
     }
     function select(index) {
       current = (index + cover.length) % cover.length;
       const item = stories[cover[current]];
-      isPhoto = false; draw();
+      draw();
       get('hint').textContent = item.hint;
       get('solve').textContent = item.action;
       point(get('solve'),item);
@@ -1959,10 +1992,10 @@ body { font-family: var(--font-body); }
         e.preventDefault(); select(i + (e.key === 'ArrowRight' ? 1 : -1)); choices.children[current].focus();
       };
     });
-    swap.onclick = () => { isPhoto = !isPhoto; draw(); };
+
     let start;
     const panel = get('specimen');
-    panel.addEventListener('touchstart', e => { start = e.touches[0]; }, {passive:true});
+    panel.addEventListener('touchstart', e => { start = e.target.closest('#compare') ? null : e.touches[0]; }, {passive:true});
     panel.addEventListener('touchend', e => {
       if (!start) return;
       const end = e.changedTouches[0], dx = end.clientX - start.clientX;
