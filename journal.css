@@ -148,10 +148,10 @@ html {scroll-padding-top:82px}
 /* Natural history comparison plate */
 .specimen {grid-template-rows:1fr auto auto;align-content:center}
 .specimen.pair {padding:8px 6px 0}
-.pair .art {overflow:hidden;min-height:0;aspect-ratio:1.46;width:100%;align-self:center;outline:1px solid #aa9161;outline-offset:3px}
+.pair .art {overflow:hidden;min-height:0;aspect-ratio:1.5;width:100%;align-self:center;outline:1px solid #aa9161;outline-offset:3px}
 .pair .art img {object-fit:cover;mix-blend-mode:normal;user-select:none;pointer-events:none;object-position:50% 54%}
 #compare,#wipe {position:absolute;inset:0;width:100%;height:100%;margin:0}
-#wildlife {clip-path:inset(0 0 0 var(--split))}
+#detail {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 #wipe {appearance:none;opacity:0;cursor:ew-resize;touch-action:pan-y}
 #wipe::-webkit-slider-thumb {appearance:none;width:1px;height:100%}
 #wipe::-moz-range-thumb {width:1px;border:0}
@@ -163,7 +163,7 @@ html {scroll-padding-top:82px}
 #credit {color:#675537;flex-wrap:wrap;justify-content:center;row-gap:0}
 #credit a {color:inherit}
 .specimen:not(.pair) {grid-template-rows:1fr auto}
-@media(max-width:800px){.pair .art{height:auto;aspect-ratio:1.55}.specimen.pair{padding:10px 4px 0}#legend{justify-content:center;gap:2px 12px}#credit{font-size:.74rem}.pair .question{padding-top:6px}}
+@media(max-width:800px){.pair .art{height:auto;aspect-ratio:1.5}.specimen.pair{padding:10px 4px 0}#legend{justify-content:center;gap:2px 12px}#credit{font-size:.74rem}.pair .question{padding-top:6px}}
 /* Edition jackets. Text remains selectable, images supplied from the cover plate. */
 .book {container-type:inline-size;width:100%;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;color:#173b32;background:#faefce;isolation:isolate;box-shadow:0 6px 14px #160f002a}
 .wk-ed .cv.book,.cover-art.book {background:#f6eed9;border-radius:1px}
@@ -277,3 +277,15 @@ html {scroll-padding-top:82px}
 :root[data-theme=dark] :is(#leaf-svg,#leaf-shape,.spiral-box,.field-art,.eye-art){mix-blend-mode:normal;background-color:white;border-radius:4px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(#leaf-svg,#leaf-shape,.spiral-box,.field-art,.eye-art){mix-blend-mode:normal;background-color:white;border-radius:4px}}
 @media(prefers-reduced-motion:reduce){#leaf-shape {transition:none}}
+.specimen.pair {grid-template-rows:1fr auto auto auto}
+.pair #legend {justify-content:center;gap:5px 12px;font-size:.94rem;color:#173f31;text-align:center}
+#show-detail {border:1px solid #92794a;background:#fff9eb;color:#173f31;font:700 .88rem var(--font-ui);cursor:pointer;padding:8px 12px;min-width:88px}
+#show-detail:hover,#show-detail:focus-visible {background:#173f31;color:white}
+.pair .question {padding-bottom:7px;gap:5px}
+.pair #hint {max-width:43ch;min-height:2.64em;display:grid;align-content:center}
+.pair #credit {justify-content:center;margin-bottom:12px}
+#rule {top:0;bottom:0;left:clamp(25px,var(--split),calc(100% - 25px))}
+#rule span {top:40%;background:#173f31;color:#fff9e0;border-color:#fff1c7}
+#compare:focus-within #rule span{outline-offset:-4px}
+#compare[hidden],#legend[hidden],#credit[hidden]{display:none}
+@media(max-width:540px){.pair #legend{display:grid;grid-template-columns:1fr auto;text-align:left;font-size:.91rem;gap:8px}.pair #hint{min-height:3.96em}.pair #credit{font-size:.7rem}#show-detail{min-height:44px}}

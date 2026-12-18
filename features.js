@@ -10,14 +10,18 @@ window.niflaosFeatures = {
   ],
   // Supply approved destinations when available. Empty values hide unused controls.
   emailSignup: '', whatsapp: '', correctionsEmail: '',
-  // For a draggable comparison use matching art and photo crops. Omit photo for a single picture.
+  // For a discovery slider add a transparent detail illustration aligned to the base art, plus prompt, discovery and detailAlt. Omit detail for a single picture.
   // Update credit, creditUrl, license and licenseUrl whenever the source changes.
   stories: {
     hyrax: {
       series: 'Mystery creature', title: 'Who lives in the rocks?',
-      hint: 'I can run straight up a smooth rock. Can you guess my name?',
+      hint: 'How do I climb steep rocks without slipping?',
+      prompt: 'Slide right to see my foot up close',
+      revealedPrompt: 'Up close · The gripping pad',
+      detail: 'img/journal/grip.svg', detailAlt: 'Enlarged view of a soft foot pad pressed against uneven rock',
+      discovery: 'My soft, rubbery foot pads grip the rock. Tiny glands keep the pads moist.',
       art: 'img/journal/rock.webp', alt: 'Engraving of a small furry animal perched on a rock',
-      photo: 'creature/rock-hyrax-sunning.jpg', credit: 'Adapted from a photo by Charles J. Sharp',
+      credit: 'Engraving after Charles J. Sharp',
       creditUrl: 'https://commons.wikimedia.org/wiki/File:Rock_hyrax_(Procavia_capensis).jpg',
       license: 'CC BY-SA 4.0', licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
       link: '#creature', action: 'Solve the mystery', style: 'ink'

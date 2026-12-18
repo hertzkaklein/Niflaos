@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+ <defs>
+  <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="6" patternTransform="rotate(34)"><path stroke="#47311e" stroke-width=".8" d="M1 0V6"/></pattern>
+  <pattern id="fur" patternUnits="userSpaceOnUse" width="19" height="13" patternTransform="rotate(-22)"><path d="M0 4Q7 0 14 2M4 8L18 7M1 11L9 10" fill="none" stroke="#53341e" stroke-width=".85"/></pattern>
+  <linearGradient id="coat" x2=".3" y2="1"><stop stop-color="#8c5e35"/><stop offset=".55" stop-color="#edcca0"/><stop offset="1" stop-color="#a07344"/></linearGradient>
+  <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#e1a67a"/><stop offset="1" stop-color="#9f4428"/></linearGradient>
+  <clipPath id="lens"><circle cx="155" cy="313" r="130"/></clipPath>
+  <path id="pad" d="M81 308 Q99 292 133 299 C164 302 184 276 236 280 Q263 286 260 311 Q257 332 225 334 L201 331 174 337 146 334 116 341 86 339 Q68 330 81 308Z"/>
+  <path id="foot" d="M286 189L214 179Q201 225 149 242C117 252 92 254 73 273Q43 297 51 318Q60 334 85 319L101 299Q117 315 147 304L178 299Q200 286 224 294Q254 301 272 282L291 259Z"/>
+  <path id="rock" d="M8 347L50 339 86 342 116 344 146 337 174 340 201 334 225 337 251 331 265 319 293 327V464H8Z"/>
+ </defs>
+ <g fill="none" stroke="#734621" stroke-width="2.8">
+  <path d="M178 174L311 223M276 380L335 261" stroke="#f8e9bc" stroke-width="6"/>
+  <path d="M178 174L311 223M276 380L335 261"/>
+  <circle cx="313" cy="249" r="27" stroke="#fff4da" stroke-width="6"/><circle cx="313" cy="249" r="27"/>
+ </g>
+ <circle cx="155" cy="313" r="140" fill="#fff1d3" stroke="#4c341d" stroke-width="3"/>
+ <circle cx="155" cy="313" r="135" fill="none" stroke="#a07939" stroke-width="2"/>
+ <g clip-path="url(#lens)" stroke="#48311e" stroke-width="2" stroke-linejoin="round">
+  <use href="#rock" fill="#c6af87"/><use href="#rock" fill="url(#hatch)"/>
+  <path d="M39 350L85 359 96 374 121 367 140 346 181 353 210 345 245 354 256 343 M85 359L69 378 M182 354L159 386 M210 346L222 379" fill="none" stroke-width="1.2"/>
+  <use href="#pad" fill="url(#skin)"/><use href="#pad" fill="url(#hatch)" opacity=".38"/>
+  <path d="M103 311L100 326M129 312L126 327M154 310L153 323M183 300L180 322M212 303L210 318M241 304L238 317" stroke="#f8ca92" stroke-width="3" stroke-linecap="round"/>
+  <use href="#foot" fill="url(#coat)"/><use href="#foot" fill="url(#fur)" opacity=".78"/>
+  <path d="M50 296Q41 301 40 322L60 318Q68 305 50 296Z" fill="#f3dfb6"/>
+  <path d="M71 285Q76 275 101 274M101 299Q94 277 116 269M113 256Q157 258 202 222M194 269Q249 264 271 229M219 278L260 264" stroke-width="1.2" fill="none"/>
+  <path d="M85 340L116 342 146 335 174 338 201 332 225 335 247 330" stroke="#206967" stroke-width="4" fill="none"/>
+  <path d="M31 386H274V452H31Z" fill="#fff1d3" stroke="none"/>
+  <path d="M74 383L106 383 148 319" fill="none" stroke="#fff7dc" stroke-width="6"/>
+  <path d="M74 383L106 383 148 319" fill="none"/>
+  <circle cx="148" cy="319" r="5" fill="#fff4d3"/>
+ </g>
+ <circle cx="155" cy="313" r="130" fill="none" stroke="#614521" stroke-width="2"/>
+ <text x="155" y="413" fill="#213e30" font-family="Georgia,serif" font-weight="bold" font-size="29" text-anchor="middle">Foot pad</text>
+</svg>

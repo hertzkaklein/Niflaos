@@ -508,7 +508,7 @@ body { font-family: var(--font-body); }
 }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style>
-<link rel="stylesheet" href="journal.css">
+<link rel="stylesheet" href="journal.css?v=grip2">
 </head>
 <body>
 
@@ -546,13 +546,14 @@ body { font-family: var(--font-body); }
           <div class="art">
             <img id="drawing" fetchpriority="high" alt="" src="img/journal/rock.webp">
             <div id="compare" hidden>
-              <img id="wildlife" alt="">
+              <img id="detail" alt="">
               <span id="rule" aria-hidden="true"><span>‹ ›</span></span>
-              <input type="range" id="wipe" min="0" max="100" value="52" aria-label="Compare the engraving with the wildlife photo" aria-describedby="drag-note">
+              <input type="range" id="wipe" min="0" max="100" value="0" aria-label="Reveal the illustrated detail" aria-describedby="drag-note hint">
             </div>
           </div>
-          <div id="legend" hidden><span id="drag-note">Drag to compare</span><small id="credit"></small></div>
+          <div id="legend" hidden><span id="drag-note"></span><button id="show-detail" type="button" aria-controls="hint detail">Show me</button></div>
           <div class="question" aria-live="polite" aria-atomic="true"><span id="hint"></span><a id="solve" href="#creature">Solve the mystery</a></div>
+          <small id="credit"></small>
         </div>
       </div>
       <div class="choices" id="choices" role="group" aria-label="Choose a featured discovery"></div>
@@ -1026,7 +1027,7 @@ body { font-family: var(--font-body); }
   </div>
 </div>
 
-<script src="features.js"></script>
+<script src="features.js?v=grip2"></script>
 <script>
 (function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1949,31 +1950,44 @@ body { font-family: var(--font-body); }
     let current = 0;
     function compare() {
       const pct = Number(wipe.value);
-      get('compare').style.setProperty('--split', pct + '%');
-      wipe.setAttribute('aria-valuetext', pct + '% engraving, ' + (100-pct) + '% photograph');
+      const item = stories[cover[current]];
+      const open = pct >= 50;
+      get('drag-note').textContent = open ? item.revealedPrompt || 'Up close' : item.prompt;
+      const panel = get('compare');
+      panel.style.setProperty('--split', pct + '%');
+      const message = open ? item.discovery : item.hint;
+      if (get('hint').textContent !== message) get('hint').textContent = message;
+      get('show-detail').textContent = open ? 'Reset' : 'Show me';
+      get('detail').alt = open ? item.detailAlt : '';
+      wipe.setAttribute('aria-valuetext', pct + '% revealed. ' + message);
     }
     wipe.addEventListener('input', compare);
+    get('show-detail').addEventListener('click', () => {
+      wipe.value = Number(wipe.value) >= 50 ? 0 : 100;
+      compare();
+    });
     function draw() {
       const item = stories[cover[current]];
       art.src = item.art;
       art.alt = item.alt;
-      get('compare').hidden = get('legend').hidden = !item.photo;
+      get('compare').hidden = get('legend').hidden = !item.detail;
       get('credit').replaceChildren();
-      if (item.photo) {
-        get('wildlife').src = item.photo;
-        wipe.value = 52; compare();
-        const src = CR.find(c => c.src === item.photo);
-        const by = item.credit || src?.by;
-        const license = item.license || src?.lic;
+      get('credit').hidden = !item.credit;
+      if (item.detail) {
+        get('detail').src = item.detail;
+        get('drag-note').textContent = item.prompt;
+        wipe.value = 0; compare();
+      }
+      if (item.credit) {
         function attribution(label, url) {
           if (!label) return;
           const ref = tag(get('credit'), url ? 'a' : 'span', label);
           if (url) { ref.href = url; ref.target = '_blank'; ref.rel = 'noopener'; }
         }
-        attribution(by, item.creditUrl || src?.page);
-        attribution(license, item.licenseUrl || src?.licUrl);
+        attribution(item.credit, item.creditUrl);
+        attribution(item.license, item.licenseUrl);
       }
-      get('specimen').className = 'specimen ' + (item.photo ? 'pair' : item.style);
+      get('specimen').className = 'specimen ' + (item.detail ? 'pair' : item.style);
     }
     function select(index) {
       current = (index + cover.length) % cover.length;
