@@ -268,7 +268,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .wow-track::-webkit-scrollbar { display: none; }
 .wow-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; position: relative; display: flex; align-items: flex-end; background-repeat: no-repeat; }
 .wow-slide::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,10,8,.92) 0%, rgba(4,10,8,.55) 38%, rgba(4,10,8,0) 65%); }
-.wow-mys { background-image: url(creature/rock-hyrax-sunning.jpg); background-size: 520%; background-position: 27% 31%; }
+.wow-mys { background-image: url(creature/lion-male-portrait.jpg); background-size: 420%; background-position: 34% 38%; }
 .wow-light { background: radial-gradient(circle at 70% 20%, #4B4F8C 0%, #1B2147 45%, #070A1C 100%); }
 .wow-bolt { position: absolute; top: 4%; left: 34%; width: 38%; height: auto; filter: drop-shadow(0 0 18px #FFE08A) drop-shadow(0 0 40px #B9A2FF); animation: boltflash 5s infinite; }
 @keyframes boltflash { 0%, 62%, 100% { opacity: 1; } 64% { opacity: .25; } 66% { opacity: 1; } 68% { opacity: .5; } }
@@ -526,6 +526,7 @@ body { font-family: var(--font-body); }
   .top nav::-webkit-scrollbar { display: none; }
   .top nav a, .top nav button { flex: 0 0 auto; white-space: nowrap; }
 }
+.cr-src { margin-top: 14px; font-size: .82rem; color: var(--muted); }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style>
 </head>
@@ -571,7 +572,7 @@ body { font-family: var(--font-body); }
       <div class="wow" aria-roledescription="carousel" aria-label="Wonders of creation">
         <div class="wow-track" id="wow-track">
           <article class="wow-slide wow-mys" aria-label="1 of 3">
-            <div class="wow-text"><span class="wow-eye">Mystery creature</span><h2>Who am I?</h2><p>I live in Eretz Yisrael. My feet grip smooth rock like suction cups. And Shlomo HaMelech calls me wise.</p><a class="btn wow-btn" href="#creature">Solve the mystery</a></div>
+            <div class="wow-text"><span class="wow-eye">Mystery creature</span><h2>Who am I?</h2><p>I rest up to 20 hours a day. My voice carries for miles. And farmers paint eyes on their cows to keep me away.</p><a class="btn wow-btn" href="#creature">Solve the mystery</a></div>
           </article>
           <article class="wow-slide wow-light" aria-label="2 of 3">
             <svg class="wow-bolt" viewBox="0 0 200 400" aria-hidden="true"><path d="M120 0 L 92 120 L 118 126 L 70 250 L 98 256 L 40 400 L 150 210 L 120 204 L 168 96 L 138 90 L 176 0 Z" fill="#FFF4D6"/></svg>
@@ -611,28 +612,28 @@ body { font-family: var(--font-body); }
       </div>
       <div class="creature" id="creature-reveal" hidden>
         <figure class="cr-main">
-          <div class="cr-photo"><img id="cr-img" src="creature/rock-hyrax-sunning.jpg" alt="A rock hyrax stretched out on a warm boulder against a blue sky"></div>
+          <div class="cr-photo"><img id="cr-img" src="creature/lion-male-portrait.jpg" alt="A male lion with a dark mane resting on a red earth mound"></div>
           <figcaption class="cr-credit" id="cr-credit"></figcaption>
           <div class="cr-thumbs" id="cr-thumbs"></div>
         </figure>
         <div>
           <div class="cr-name">
-            <h3>The Rock Hyrax</h3>
-            <span class="sci">Procavia capensis · the rock rabbit</span>
-            <span class="he" lang="he">שָׁפָן</span>
+            <h3>The Lion</h3>
+            <span class="sci">Panthera leo · the African lion</span>
+            <span class="he" lang="he">אַרְיֵה</span>
           </div>
           <ul class="cr-facts">
-            <li><span class="ic">1</span><div><b>Tiny tusks</b><span>It looks like an oversized guinea pig, but it has two small tusks, like a miniature elephant: front teeth that keep growing all its life.</span></div></li>
-            <li><span class="ic">2</span><div><b>Feet like suction cups</b><span>The soles of its feet are soft, rubbery pads kept moist by glands. Muscles can pull up the middle of each pad, so it grips steep, smooth rock and runs straight up it.</span></div></li>
-            <li><span class="ic">3</span><div><b>It needs the sun to warm up</b><span>A hyrax can’t keep its body temperature steady the way most mammals do. Colonies start the morning sunbathing together on the rocks and huddle close when it gets cold.</span></div></li>
-            <li><span class="ic">4</span><div><b>A lookout on duty</b><span>While the group feeds, one hyrax keeps watch and gives a sharp alarm call at the sight of an eagle or a leopard, and everyone vanishes into the cracks. You can see them in Israel at Ein Gedi.</span></div></li>
+            <li><span class="ic">1</span><div><b>Two painted eyes can stop a hunt</b><span>A lion hunts by surprise. When it thinks it has been seen, it usually gives up. In Botswana, researchers painted eyes on the rumps of 683 cattle. Lions and leopards killed none of them, while 15 of 835 unpainted cattle nearby were killed. Farmers in Zimbabwe now paint eyes on their goats and cows too.</span></div></li>
+            <li><span class="ic">2</span><div><b>A roar you can hear miles away</b><span>On a still night, a lion's roar can be heard about 8 km (5 miles) away. Lions roar to tell other lions whose land this is.</span></div></li>
+            <li><span class="ic">3</span><div><b>The lionesses do most of the hunting</b><span>The females of a pride usually hunt together. They spread out and close in from different sides, often in the dark.</span></div></li>
+            <li><span class="ic">4</span><div><b>Up to 20 hours of rest</b><span>Lions spend most of the day lying in the shade, often 16 to 20 hours. They save their strength for short, powerful bursts, and their eyes see far better than ours in dim light.</span></div></li>
           </ul>
           <div class="cr-torah">
             <span class="eyebrow">In Tanach</span>
-            <div class="he" lang="he">שְׁפַנִּים עַם לֹא עָצוּם, וַיָּשִׂימוּ בַסֶּלַע בֵּיתָם</div>
-            <p>“The hyraxes are a people without strength, yet they make their home in the rock” (Mishlei 30:26). Shlomo HaMelech counts it among four small creatures that are “exceedingly wise.” Tehillim 104:18 says the same: <i>סְלָעִים מַחְסֶה לַשְׁפַנִּים</i>, “the rocks are a refuge for the hyraxes.” The <i>shafan</i> is also listed in the Torah among animals that are not kosher (Vayikra 11:5).</p>
-            <small>Many identify the shafan with the rock hyrax. As with many animals in Tanach, the identification is discussed and not certain.</small>
+            <div class="he" lang="he">לַיִשׁ גִּבּוֹר בַּבְּהֵמָה, וְלֹא יָשׁוּב מִפְּנֵי כֹל</div>
+            <p>“The lion, mightiest among the beasts, who turns back from nothing” (Mishlei 30:30). The lion runs from no one. Yet it doesn't waste its strength: an ambush only works by surprise, so a lion that has been spotted usually waits for another chance. Yaakov Avinu calls Yehudah <i>גּוּר אַרְיֵה</i>, a lion cub (Bereishis 49:9). And the very first halacha in Shulchan Aruch tells us <i>יִתְגַּבֵּר כָּאֲרִי לַעֲמֹד בַּבֹּקֶר</i>: to rise in the morning with the strength of a lion (Orach Chaim 1:1).</p>
           </div>
+          <p class="cr-src">Inspired by “Turning vulnerable livestock into four-eyed beasts helps protect them in Zimbabwe,” <a href="https://news.mongabay.com/2026/09/turning-vulnerable-livestock-into-four-eyed-beasts-helps-protect-them-in-zimbabwe/" target="_blank" rel="noopener">Mongabay, September 30, 2026</a>. Study: Radford et al., <i>Communications Biology</i> 3, 430 (2020).</p>
         </div>
       </div>
     </section>
@@ -1118,10 +1119,11 @@ body { font-family: var(--font-body); }
 
   /* ---------- Creature of the week ---------- */
   const CR = [
-    { src: 'creature/rock-hyrax-sunning.jpg', alt: 'A rock hyrax stretched out on a warm boulder against a blue sky', by: 'Charles J. Sharp', lic: 'CC BY-SA 4.0', licUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Rock_hyrax_(Procavia_capensis).jpg' },
-    { src: 'creature/rock-hyrax-family.jpg', alt: 'A family of rock hyraxes huddled together at the entrance to a rock shelter', by: 'Giles Laurent', lic: 'CC BY-SA 4.0', licUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:190_Rock_hyrax_family_in_Damaraland_Photo_by_Giles_Laurent.jpg' },
+    { src: 'creature/lion-male-portrait.jpg', alt: 'A male lion with a dark mane resting on a red earth mound', by: 'Charles J. Sharp', lic: 'CC BY-SA 4.0', licUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Lion_(Panthera_leo)_male_6y.jpg', tall: true },
+    { src: 'creature/lion-pride-etosha.jpg', alt: 'A male lion standing with a cub while lionesses rest in the shade of a tree', by: 'Charles J. Sharp', lic: 'CC BY-SA 4.0', licUrl: 'https://creativecommons.org/licenses/by-sa/4.0', page: 'https://commons.wikimedia.org/wiki/File:Lion_(Panthera_leo)_male_and_cub_Etosha.jpg' },
+    { src: 'creature/lion-yawn-kgalagadi.jpg', alt: 'A lion yawning wide, showing its long canine teeth', by: 'Yathin S Krishnappa', lic: 'CC BY-SA 3.0', licUrl: 'https://creativecommons.org/licenses/by-sa/3.0', page: 'https://commons.wikimedia.org/wiki/File:Panthera_leo_yawn_(Kgalagadi,_2012).jpg' },
   ];
-  /* Past creatures: Egyptian vulture (Dec 2026) */
+  /* Past creatures: Egyptian vulture (Dec 2026), rock hyrax (Dec 2026) */
   const crImg = document.getElementById('cr-img'), crCredit = document.getElementById('cr-credit'), crThumbs = document.getElementById('cr-thumbs');
   function showCr(i) {
     const c = CR[i];
@@ -1158,9 +1160,9 @@ body { font-family: var(--font-body); }
 
   /* ---------- Mystery creature ---------- */
   (function () {
-    const M = { id: 'hyrax', img: 'creature/rock-hyrax-sunning.jpg', pos: '27% 31%',
-      clues: ['I live in Eretz Yisrael. You can see me at Ein Gedi.', 'My feet grip smooth rock like suction cups.', 'I have two tiny tusks.', 'I warm up every morning by sunbathing on the rocks with my family.', 'Shlomo HaMelech says I am small but wise, and that I make my home in the rock.'],
-      answers: ['hyrax', 'shafan', 'shofon', 'dassie', 'rock rabbit', 'rock badger', 'coney', 'שפן'] };
+    const M = { id: 'lion', img: 'creature/lion-male-portrait.jpg', pos: '34% 38%',
+      clues: ['I can rest up to 20 hours a day.', 'On a still night, my voice can be heard about 8 km away.', 'In my family, the females do most of the hunting, as a team.', 'Farmers paint eyes on their cows to stop me from attacking.', 'Yaakov Avinu compared Yehudah to my cub.'],
+      answers: ['lion', 'aryeh', 'arye', 'אריה', 'ארי', 'לביא'] };
     const zoom = document.getElementById('mys-zoom'), list = document.getElementById('mys-clues'), msg = document.getElementById('mys-msg');
     const nextB = document.getElementById('mys-next'), reveal = document.getElementById('creature-reveal');
     zoom.style.backgroundImage = `url(${M.img})`; zoom.style.backgroundPosition = M.pos;
@@ -1169,8 +1171,8 @@ body { font-family: var(--font-body); }
     function addClue() { if (shown >= M.clues.length) return; const li = document.createElement('li'); li.textContent = M.clues[shown++]; list.appendChild(li); nextB.disabled = shown >= M.clues.length; if (shown >= M.clues.length) nextB.textContent = 'That’s every clue'; zoom.style.backgroundSize = Math.max(160, 760 - shown * 120) + '%'; }
     function show(win) {
       while (shown < M.clues.length) addClue();
-      zoom.style.backgroundSize = 'cover'; zoom.style.backgroundPosition = 'center'; zoom.querySelector('span').textContent = 'The rock hyrax';
-      msg.className = 'mys-msg ' + (win ? 'yes' : ''); msg.textContent = win ? 'Correct! It’s the rock hyrax, the shafan.' : 'It’s the rock hyrax, the shafan.';
+      zoom.style.backgroundSize = 'cover'; zoom.style.backgroundPosition = 'center'; zoom.querySelector('span').textContent = 'The lion';
+      msg.className = 'mys-msg ' + (win ? 'yes' : ''); msg.textContent = win ? 'Correct! It’s the lion, the aryeh.' : 'It’s the lion, the aryeh.';
       document.getElementById('mys-form').hidden = true; document.getElementById('mys-give').hidden = true; nextB.hidden = true;
       reveal.hidden = false; try { localStorage.setItem(key, '1'); } catch (e) {}
     }
