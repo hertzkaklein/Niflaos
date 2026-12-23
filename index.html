@@ -527,6 +527,38 @@ body { font-family: var(--font-body); }
   .top nav a, .top nav button { flex: 0 0 auto; white-space: nowrap; }
 }
 .cr-src { margin-top: 14px; font-size: .82rem; color: var(--muted); }
+
+/* Week of Teves 5787: rainbow hero, eye plate, small credit lines */
+#bracha .bb-hero.bb-rain { background: #18233A url("img/bracha/rainbow-alaska.jpg") center 30% / cover no-repeat; border: 1px solid #C69B3D; border-radius: 2px; }
+#bracha .bb-hero.bb-rain::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,22,41,.82), rgba(13,22,41,.55) 50%, rgba(13,22,41,.35)); pointer-events: none; }
+#bracha .bb-hero.bb-rain > * { z-index: 1; }
+.bb-credit, .bb-past { font-size: .78rem; color: var(--muted); margin: 6px 2px 0; }
+.bb-credit a { color: var(--muted); }
+.bb-past { font-size: .85rem; margin-top: 4px; }
+.rb-card { display: grid; gap: 10px; }
+.rb-sky { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 3px; }
+.by-plate { margin: 0; }
+.by-plate img { animation: none !important; mix-blend-mode: multiply; background: #fff; }
+.by-plate figcaption { font-size: .72rem; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+.by-plate figcaption a { color: var(--muted); }
+.by-plate.go img { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .by-plate img { mix-blend-mode: normal; } }
+:root[data-theme="dark"] .by-plate img { mix-blend-mode: normal; }
+.wow-rain { background: #18233A url("img/bracha/rainbow-alaska.jpg") center 30% / cover no-repeat; }
+.wow-rain::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,10,28,.78), rgba(7,10,28,.35) 60%, rgba(7,10,28,.1)); }
+.wow-rain > * { position: relative; }
+
+/* Issue 3 labs */
+.soil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 520px; margin: 0 auto; }
+.soil-grid figure { margin: 0; display: grid; gap: 6px; justify-items: center; text-align: center; }
+.soil-grid figcaption { font-weight: 700; font-size: .95rem; }
+.soil-col { width: 100%; max-width: 200px; height: auto; display: block; }
+.soil-col circle { transition: transform 1.1s ease-in, opacity 1.1s ease-in; transform-box: fill-box; }
+.soil-col circle.gone { transform: translateY(160px); opacity: 0; }
+.soil-rain line { stroke: #6FA8DC; stroke-width: 2; stroke-linecap: round; animation: soil-drop .8s linear forwards; }
+@keyframes soil-drop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(40px); opacity: 0; } }
+.soil-n { font-family: var(--font-mono); font-size: .9rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .soil-col circle { transition: none; } }
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style>
 </head>
@@ -536,7 +568,7 @@ body { font-family: var(--font-body); }
   <div class="wrap">
     <span class="mh-he" lang="he">נפלאות הבורא</span>
     <span class="mh-seal" aria-hidden="true">נ</span>
-    <span class="mh-en"><b>NIFLAOS HABOREI</b><span>Torah &amp; Nature Review · <span id="mh-issue">Issue 2 · Kislev 5787</span></span></span>
+    <span class="mh-en"><b>NIFLAOS HABOREI</b><span>Torah &amp; Nature Review · <span id="mh-issue">Issue 3 · Teves 5787</span></span></span>
   </div>
 </div>
 <header class="top">
@@ -574,9 +606,8 @@ body { font-family: var(--font-body); }
           <article class="wow-slide wow-mys" aria-label="1 of 3">
             <div class="wow-text"><span class="wow-eye">Mystery creature</span><h2>Who am I?</h2><p>I rest up to 20 hours a day. My voice carries for miles. And farmers paint eyes on their cows to keep me away.</p><a class="btn wow-btn" href="#creature">Solve the mystery</a></div>
           </article>
-          <article class="wow-slide wow-light" aria-label="2 of 3">
-            <svg class="wow-bolt" viewBox="0 0 200 400" aria-hidden="true"><path d="M120 0 L 92 120 L 118 126 L 70 250 L 98 256 L 40 400 L 150 210 L 120 204 L 168 96 L 138 90 L 176 0 Z" fill="#FFF4D6"/></svg>
-            <div class="wow-text"><span class="wow-eye">Behind the Bracha</span><h2>Hotter than the surface of the sun.</h2><p>Gone in a fraction of a second, and it helps feed the plants below.</p><a class="btn wow-btn" href="#bracha">The wonder behind the bracha</a></div>
+          <article class="wow-slide wow-rain" aria-label="2 of 3">
+            <div class="wow-text"><span class="wow-eye">Behind the Bracha</span><h2>Every color was in the sunlight all along.</h2><p>Raindrops sort it out, red on top and violet below, in every rainbow ever seen.</p><a class="btn wow-btn" href="#bracha">The wonder behind the bracha</a></div>
           </article>
           <article class="wow-slide wow-mars" aria-label="3 of 3">
             <div class="wow-text"><span class="wow-eye">3D Explorer</span><h2>The planet that lost its sky.</h2><p>Long ago, scientists believe, Mars had rivers and lakes. Today it is dry and red.</p><a class="btn wow-btn" href="#listen" data-mars3d>Explore it in 3D</a></div>
@@ -646,7 +677,7 @@ body { font-family: var(--font-body); }
       </div>
       <div class="wk-bar">
         <button type="button" class="wk-btn" id="wk-prev">‹ Earlier issue</button>
-        <div class="wk-label" aria-live="polite"><span id="wk-name">Issue 2</span><span id="wk-date">Kislev 5787</span><span class="badge-s" id="wk-latest">Latest</span></div>
+        <div class="wk-label" aria-live="polite"><span id="wk-name">Issue 3</span><span id="wk-date">Teves 5787</span><span class="badge-s" id="wk-latest">Latest</span></div>
         <button type="button" class="wk-btn" id="wk-next">Later issue ›</button>
       </div>
 
@@ -785,6 +816,41 @@ body { font-family: var(--font-body); }
           <button type="button" class="qz-link" data-mag="2" data-p="5">Niflaos HaBorei · Issue 2 · p.6</button>
         </div>
       </div>
+
+      <div class="lab" id="lab-winter" hidden>
+        <div class="tree-path" id="winter-path"></div>
+        <div id="winter-box"></div>
+        <div class="lab-foot">
+          <span>No leaves? Answer what you see on the twigs and bark, and it tells you which tree it probably is.</span>
+          <button type="button" class="qz-link" data-mag="3" data-p="8">Niflaos HaBorei · Issue 3 · p.9</button>
+        </div>
+      </div>
+
+      <div class="lab" id="lab-soil" hidden>
+        <div class="soil-grid">
+          <figure>
+            <figcaption>Plain Amazon soil</figcaption>
+            <svg viewBox="0 0 140 200" class="soil-col" id="soil-a" role="img" aria-label="Plain soil losing plant food in the rain"></svg>
+            <span class="soil-n" id="soil-na"></span>
+          </figure>
+          <figure>
+            <figcaption>Black earth (with charcoal)</figcaption>
+            <svg viewBox="0 0 140 200" class="soil-col" id="soil-b" role="img" aria-label="Black earth holding on to plant food in the rain"></svg>
+            <span class="soil-n" id="soil-nb"></span>
+          </figure>
+        </div>
+        <div class="lab-ctl">
+          <div class="presets">
+            <button type="button" class="btn" id="soil-rain">🌧️ Make it rain</button>
+            <button type="button" class="btn ghost" id="soil-reset">Start over</button>
+          </div>
+          <p class="flower-note" id="soil-msg">Each gold dot is plant food. Make it rain a few times and watch which soil holds on.</p>
+        </div>
+        <div class="lab-foot">
+          <span>A simple model, not real measurements. Real black earth holds about ten times the plant food of the soil around it.</span>
+          <button type="button" class="qz-link" data-mag="3" data-p="6">Niflaos HaBorei · Issue 3 · p.7</button>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -848,7 +914,7 @@ body { font-family: var(--font-body); }
             <audio id="pl-audio" src="audio/ep1-river-in-the-sky.mp3" preload="metadata"></audio>
           </div>
           <p class="ep-desc" id="pl-desc">Trees that breathe out a second Amazon River. Read along as Amazon Lesson 1 in Issue 2.</p>
-          <button type="button" class="qz-link ep-read" id="pl-read" hidden>Read along: Amazon Lesson 1 in Issue 2</button>
+          <button type="button" class="qz-link ep-read" id="pl-read" hidden>Read along in the magazine</button>
           <div class="ep-list" id="ep-list" aria-label="Episodes"></div>
         </div>
         <div class="pod" id="side-canopy" style="background: var(--surface)">
@@ -887,60 +953,66 @@ body { font-family: var(--font-body); }
         <p>One bracha at a time, and the wonder behind it, so that the next time you say it, you know what you're thanking Hashem for.</p>
       </div>
       <div class="bb">
-        <div class="bb-hero">
-          <canvas id="bolt" aria-hidden="true"></canvas>
+        <div class="bb-hero bb-rain">
           <div>
-            <span class="bb-saw">When you see lightning</span>
-            <h3>The Flash That Builds the World</h3>
-            <p class="sub">A fraction of a second, a channel about as thick as your thumb, and some of the hottest temperatures on earth.</p>
+            <span class="bb-saw">When you see a rainbow</span>
+            <h3>Sunlight, Sorted</h3>
+            <p class="sub">Every color was hiding in plain white sunlight. Millions of raindrops sort it out, and each drop sends you just one color.</p>
           </div>
           <div class="bb-text">
-            <div class="he" lang="he">בָּרוּךְ אַתָּה ה׳ אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם <b>עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית</b></div>
-            <span class="tr">Blessed are You, Hashem our G-d, King of the universe, Who <b style="color: var(--gold)">makes the work of creation</b>.</span>
+            <div class="he" lang="he">בָּרוּךְ אַתָּה ה׳ אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם <b>זוֹכֵר הַבְּרִית</b> וְנֶאֱמָן בִּבְרִיתוֹ וְקַיָּם בְּמַאֲמָרוֹ</div>
+            <span class="tr">Blessed are You, Hashem our G-d, King of the universe, Who <b style="color: var(--gold)">remembers the covenant</b>, is faithful to His covenant, and keeps His word.</span>
           </div>
         </div>
+        <p class="bb-credit">Photo: a double rainbow in Alaska, by <a href="https://commons.wikimedia.org/wiki/File:Double-alaskan-rainbow.jpg" target="_blank" rel="noopener">Eric Rolph</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>, via Wikimedia Commons (cropped).</p>
 
         <div class="bb-facts">
-          <div class="bb-fact"><span class="num">~30,000°C</span><b>Hotter than the sun</b><span>For an instant, the air in a lightning channel gets about five times hotter than the surface of the sun.</span></div>
-          <div class="bb-fact"><span class="num">~45 / sec</span><b>All over the world, all the time</b><span>Satellites count about 45 flashes every second somewhere on earth, more than a billion a year.</span></div>
-          <div class="bb-fact"><span class="num">1 thumb</span><b>Thin and enormous</b><span>The bright channel is only a few centimeters wide, yet a single flash can stretch for kilometers.</span></div>
-          <div class="bb-fact"><span class="num">↑</span><b>The bright part goes up</b><span>A faint leader creeps down from the cloud. When it touches, the brilliant flash you see races back up, at up to a third of the speed of light.</span></div>
-          <div class="bb-fact"><span class="num">BOOM</span><b>Thunder is air exploding</b><span>The air is heated so fast that it bursts outward. That shock wave is the thunder you hear.</span></div>
-          <div class="bb-fact"><span class="num">N → 🌱</span><b>Lightning makes plant food</b><span>The heat splits nitrogen in the air so it can join with oxygen. The rain carries it down as nitrates that plants need to grow.</span></div>
+          <div class="bb-fact"><span class="num">☀ → you → 🌈</span><b>The sun is always behind you</b><span>A rainbow appears only on the side of the sky opposite the sun. If you are facing a rainbow, the sun is at your back.</span></div>
+          <div class="bb-fact"><span class="num">42°</span><b>Always the same size</b><span>The bow is part of a circle about 42 degrees wide around the point straight across from the sun. Near or far, it always looks the same size.</span></div>
+          <div class="bb-fact"><span class="num">1 bounce</span><b>Inside every drop</b><span>Light enters a raindrop, bends, bounces off the back of the drop and bends again on the way out. Each color bends a little differently, so the colors spread apart.</span></div>
+          <div class="bb-fact"><span class="num">Red on top</span><b>Violet bends the most</b><span>Red light comes out at the widest angle and violet at the narrowest, so red is always on the outside of the bow and violet on the inside.</span></div>
+          <div class="bb-fact"><span class="num">2 bounces</span><b>The double rainbow</b><span>Light that bounces twice inside the drops makes a fainter second bow, higher up, with its colors flipped. The sky between the two bows looks darker.</span></div>
+          <div class="bb-fact"><span class="num">○</span><b>Really a full circle</b><span>The ground usually hides the bottom half. From an airplane or a mountaintop, people sometimes see a rainbow as a complete ring.</span></div>
         </div>
 
         <div class="bb-row">
           <div class="bb-card">
-            <h4>Lightning for the rain</h4>
-            <div class="pq" lang="he">בְּרָקִים לַמָּטָר עָשָׂה</div>
-            <p>“He makes lightning for the rain” (Tehillim 135:7). Dovid HaMelech links lightning to rain, and that's just what we see: every storm, lightning turns air into fertilizer, and the rain brings it down to the fields.</p>
+            <h4>A sign in the clouds</h4>
+            <div class="pq" lang="he">אֶת קַשְׁתִּי נָתַתִּי בֶּעָנָן וְהָיְתָה לְאוֹת בְּרִית בֵּינִי וּבֵין הָאָרֶץ</div>
+            <p>“I have set My bow in the cloud, and it shall be a sign of the covenant between Me and the earth” (Bereishis 9:13). After the Mabul, Hashem promised never again to bring a flood over the whole world. The Ramban (9:12) writes that the rainbow comes from sunlight shining through moist air, as part of nature from the very beginning, and that from then on Hashem made it the sign of His promise.</p>
           </div>
           <div class="bb-card bb-think">
             <h4>When you say it</h4>
-            <p>The bracha doesn't say Hashem <i>made</i> creation, but that He <i>makes</i> it: <b>עוֹשֶׂה</b>, in the present. Next time you see the flash, think: right now, air hotter than the sun, a flash racing up from the ground, and food for the plants falling with the rain. Then say <b>עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית</b>.</p>
+            <p>The bracha has three parts: Hashem <b>remembers</b> the bris, is <b>faithful</b> to it, and <b>keeps</b> His word. The promise was made long ago, and every rainbow since then is that promise, kept once more. Next time, before you say <b>זוֹכֵר הַבְּרִית</b>, notice the order of the colors: red on top, violet below, the same as in every rainbow anyone has ever seen.</p>
           </div>
         </div>
 
         <div class="bb-row">
-          <div class="bb-card storm">
-            <h4>How far away is the storm?</h4>
-            <p style="color: var(--muted)">Light reaches you almost instantly, but sound takes about 3 seconds to travel 1 km. Next storm, tap when you see the flash and again when you hear the thunder.</p>
-            <div class="storm-btns">
-              <button type="button" class="btn" id="st-flash">⚡ I saw the flash</button>
-              <button type="button" class="btn ghost" id="st-boom" disabled>🔊 I heard thunder</button>
-            </div>
-            <div class="storm-out" id="st-out" aria-live="polite">Waiting for a flash…</div>
+          <div class="bb-card rb-card">
+            <h4>Where will the rainbow be?</h4>
+            <p style="color: var(--muted)">The top of a rainbow is always about 42° minus the height of the sun. Drag the sun and see what happens. In real life: on a sunny afternoon, stand with your back to the sun and spray a fine mist from a garden hose.</p>
+            <svg class="rb-sky" id="rb-sky" viewBox="0 0 360 170" role="img" aria-label="A rainbow that sinks as the sun gets higher">
+              <defs><clipPath id="rb-clip"><rect x="0" y="0" width="360" height="140"></rect></clipPath></defs>
+              <rect x="0" y="0" width="360" height="140" fill="#BFD3E6"></rect>
+              <g id="rb-bows" clip-path="url(#rb-clip)"></g>
+              <rect x="0" y="140" width="360" height="30" fill="#6E8B4E"></rect>
+              <circle id="rb-you" cx="180" cy="136" r="4" fill="#1D241E"></circle>
+            </svg>
+            <label for="rb-sun" class="flower-note">Height of the sun: <b id="rb-deg">20°</b></label>
+            <input type="range" id="rb-sun" min="0" max="60" step="1" value="20">
+            <div class="by-out" id="rb-out" aria-live="polite"></div>
           </div>
           <div class="bb-card bb-hal">
             <h4 style="color: var(--fg)">The halacha in short</h4>
             <ul>
-              <li>Say <b>עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית</b> right after seeing the lightning itself.</li>
-              <li>On thunder, the bracha is <b>שֶׁכֹּחוֹ וּגְבוּרָתוֹ מָלֵא עוֹלָם</b>.</li>
-              <li>Each bracha is said once per storm. If the sky clears completely and a new storm comes, you say it again.</li>
+              <li>On seeing a rainbow, say <b>זוֹכֵר הַבְּרִית וְנֶאֱמָן בִּבְרִיתוֹ וְקַיָּם בְּמַאֲמָרוֹ</b>.</li>
+              <li>Don't stare at the rainbow for a long time. A short look is enough for the bracha.</li>
+              <li>Many have the custom not to call others over to see it.</li>
             </ul>
-            <span>Sources: Mishnah Berachos 9:2; Shulchan Aruch Orach Chaim 227. Ask your Rav about your own practice.</span>
+            <span>Sources: Berachos 59a; Shulchan Aruch Orach Chaim 229:1; Mishnah Berurah 229:1. Ask your Rav about your own practice.</span>
           </div>
         </div>
+        <p class="bb-past"><b>Past brachos:</b> lightning, עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית (Kislev 5787).</p>
       </div>
     </section>
   </div>
@@ -954,50 +1026,51 @@ body { font-family: var(--font-body); }
       </div>
       <div class="bb">
         <div class="bb-hero by-hero">
-          <div class="by-heart" id="by-heart" aria-hidden="true">
-            <img src="img/engravings/heart.webp" alt="" width="579" height="780">
-          </div>
+          <figure class="by-heart by-plate" id="by-heart">
+            <img src="img/body/eye-gray869.png" alt="An old anatomy engraving of the eye cut in half, showing the cornea, iris, lens and retina" width="600" height="481">
+            <figcaption>The eye, cut across. From Gray’s <i>Anatomy</i> (1918), public domain, via <a href="https://commons.wikimedia.org/wiki/File:Gray869.png" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption>
+          </figure>
           <div>
-            <span class="bb-saw">This week: the heart</span>
-            <h3>Four Hollows, Four Doors</h3>
-            <p class="sub">A pump about the size of your fist that has not stopped since before you were born.</p>
+            <span class="bb-saw">This week: the eye</span>
+            <h3>A Window That Sizes Itself</h3>
+            <p class="sub">A clear window, an opening that widens and narrows, a lens that changes shape, and a screen at the back that turns light into sight.</p>
           </div>
           <div class="bb-text" style="grid-column: 1 / -1">
-            <div class="he" lang="he">…אֲשֶׁר יָצַר אֶת הָאָדָם בְּחׇכְמָה, וּבָרָא בוֹ נְקָבִים נְקָבִים <b>חֲלוּלִים חֲלוּלִים</b>. גָּלוּי וְיָדוּעַ לִפְנֵי כִסֵּא כְבוֹדֶךָ, שֶׁאִם <b>יִפָּתֵחַ</b> אֶחָד מֵהֶם, אוֹ <b>יִסָּתֵם</b> אֶחָד מֵהֶם…</div>
-            <span class="tr">…Who formed man with wisdom, and created in him many openings and many <b>hollows</b>. It is revealed and known before Your throne of glory that if one of them were to <b>open</b>, or one of them were to be <b>blocked</b>…</span>
+            <div class="he" lang="he">…אֲשֶׁר יָצַר אֶת הָאָדָם בְּחׇכְמָה, וּבָרָא בוֹ <b>נְקָבִים נְקָבִים</b> חֲלוּלִים חֲלוּלִים. גָּלוּי וְיָדוּעַ לִפְנֵי כִסֵּא כְבוֹדֶךָ, שֶׁאִם <b>יִפָּתֵחַ</b> אֶחָד מֵהֶם, אוֹ <b>יִסָּתֵם</b> אֶחָד מֵהֶם…</div>
+            <span class="tr">…Who formed man with wisdom, and created in him many <b>openings</b> and many hollows. It is revealed and known before Your throne of glory that if one of them were to <b>open</b>, or one of them were to be <b>blocked</b>…</span>
           </div>
         </div>
 
         <div class="bb-facts">
-          <div class="bb-fact"><span class="num">~100,000</span><b>Beats every day</b><span>At around 70 beats a minute, your heart beats about 100,000 times a day, awake or asleep.</span></div>
-          <div class="bb-fact"><span class="num">~7,000 L</span><b>Pumped every day</b><span>About 5 liters a minute at rest, which comes to more than 7,000 liters of blood a day.</span></div>
-          <div class="bb-fact"><span class="num">4</span><b>Hollows</b><span>Two small chambers on top collect the blood. Two strong ones below push it out, one side to the lungs and one side to the whole body.</span></div>
-          <div class="bb-fact"><span class="num">lub-dub</span><b>The sound is doors closing</b><span>Four valves open and shut with every beat so blood only flows one way. The "lub-dub" you hear is the valves snapping shut.</span></div>
-          <div class="bb-fact"><span class="num">⚡</span><b>Its own spark</b><span>A tiny cluster of cells in the heart sends out an electric signal for every beat. The heart doesn't wait for the brain to tell it to beat.</span></div>
-          <div class="bb-fact"><span class="num">~100,000 km</span><b>Of blood vessels</b><span>Laid end to end, your blood vessels would wrap around the earth about two and a half times. Most are thinner than a hair.</span></div>
+          <div class="bb-fact"><span class="num">2–8 mm</span><b>An opening that adjusts itself</b><span>The pupil, the black circle in the middle of your eye, is really a hole. In bright light it shrinks to about 2 mm; in the dark it opens to about 8 mm.</span></div>
+          <div class="bb-fact"><span class="num">⇅</span><b>The picture lands upside down</b><span>The lens casts an upside-down image on the back of the eye. Your brain turns it right side up, so you never notice.</span></div>
+          <div class="bb-fact"><span class="num">~120 million</span><b>Cells for seeing in dim light</b><span>Each eye has about 120 million rods, which work in dim light, and about 6 million cones, which see color and fine detail.</span></div>
+          <div class="bb-fact"><span class="num">◐</span><b>A lens that changes shape</b><span>A ring of tiny muscles lets the lens get rounder to focus on something close, like this page, and flatter to see far away.</span></div>
+          <div class="bb-fact"><span class="num">~15 / min</span><b>Built-in windshield wipers</b><span>You blink about 15 to 20 times a minute. Each blink spreads a thin layer of tears that cleans the eye and keeps it from drying out.</span></div>
+          <div class="bb-fact"><span class="num">~3 / sec</span><b>Always jumping</b><span>Your eyes don't glide as they read. They jump from spot to spot about three times a second, and your brain joins the pieces into one smooth picture.</span></div>
         </div>
 
         <div class="bb-row">
           <div class="bb-card">
-            <h4>Open and closed, at just the right time</h4>
-            <div class="pq" lang="he">שֶׁאִם יִפָּתֵחַ אֶחָד מֵהֶם, אוֹ יִסָּתֵם אֶחָד מֵהֶם</div>
-            <p>The heart is exactly what the bracha describes: hollows, with doors between them. Each valve has to open fully, then close tightly, again and again, about 100,000 times a day. If a valve doesn't close all the way, or a blood vessel gets blocked, the body feels it. Every beat that works is one more thing to thank Hashem for.</p>
+            <h4>An opening that opens and closes</h4>
+            <div class="pq" lang="he">וּבָרָא בוֹ נְקָבִים נְקָבִים</div>
+            <p>The pupil is exactly a <b>נֶקֶב</b>, an opening. It lets in just enough light: wider in a dark room, smaller in the sun, all by itself, without your deciding. Around it, the eyelids open and close many times a minute to keep the window clean. The bracha speaks of openings that must open and close at the right time, and the eye does both, all day long.</p>
           </div>
           <div class="bb-card bb-think">
             <h4>When you say it</h4>
-            <p>The bracha ends <b>רוֹפֵא כׇל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</b>, "Who heals all flesh and acts wondrously." <b>מַפְלִיא</b> is the same word as <b>נִפְלְאוֹת</b>, the name of this site. Next time you say Asher Yatzar, think of the four doors in your chest opening and closing as you speak.</p>
+            <p>Every morning we also thank Hashem for sight with the bracha <b>פּוֹקֵחַ עִוְרִים</b>, “Who opens the eyes of the blind.” Next time you say Asher Yatzar, think of the two small openings in your eyes adjusting, right now, to the light in the room around you.</p>
           </div>
         </div>
 
         <div class="bb-row">
           <div class="bb-card by-pulse">
-            <h4>Count your own heartbeats</h4>
-            <p style="color: var(--muted)">Put two fingers on the inside of your wrist, below your thumb, or on the side of your neck. When you feel your pulse, tap the button with every beat. Ten taps is enough.</p>
+            <h4>Watch your own pupil change</h4>
+            <p style="color: var(--muted)">You need a mirror and a room with the lights on. Press start, then cover one eye gently with your palm, without pressing on it. When the timer ends, uncover it and look straight at that eye in the mirror.</p>
             <div class="storm-btns">
-              <button type="button" class="btn by-tap" id="by-tap">❤️ Tap with each beat</button>
+              <button type="button" class="btn by-tap" id="by-tap">👁️ Start the 15-second timer</button>
               <button type="button" class="btn ghost" id="by-reset">Start over</button>
             </div>
-            <div class="by-out" id="by-out" aria-live="polite">Waiting for your first beat…</div>
+            <div class="by-out" id="by-out" aria-live="polite">Ready when you are.</div>
           </div>
           <div class="bb-card bb-hal">
             <h4 style="color: var(--fg)">The halacha in short</h4>
@@ -1009,7 +1082,8 @@ body { font-family: var(--font-body); }
             <span>Sources: Berachos 60b; Shulchan Aruch Orach Chaim 6:1 and 7:1. Ask your Rav about your own practice.</span>
           </div>
         </div>
-        <div class="by-next"><b style="color: var(--fg)">Coming up:</b> <span>The eye</span> <span>The lungs</span> <span>The kidneys</span> <span>Bones</span> <span>The ear</span></div>
+        <div class="by-next"><b style="color: var(--fg)">Coming up:</b> <span>The lungs</span> <span>The kidneys</span> <span>Bones</span> <span>The ear</span> <span>Skin</span></div>
+        <p class="bb-past"><b>Past weeks:</b> the heart (Kislev 5787).</p>
       </div>
     </section>
 
@@ -1257,6 +1331,33 @@ body { font-family: var(--font-body); }
           { q: 'In Iyov 14:9, what does a cut-down tree do “at the scent of water”?', o: ['It buds again', 'It drops its leaves', 'It bears fruit at once'], a: 0, x: 'מֵרֵיחַ מַיִם יַפְרִחַ. There is hope for a tree: a picture of dormancy, like the dogwood’s waiting buds.', p: 9 },
         ],
       } },
+    { n: 3, label: 'Issue 3', date: 'Teves 5787', sheet: 'pdf/shabbos-table-issue-3.pdf', mags: { kids: 'kids3', main: 'main3', adult: 'adult3' }, labs: [['winter', 'Winter tree detective'], ['soil', 'Black earth sponge']],
+      quiz: {
+        kids: [
+          { q: 'How does the Egyptian vulture open an ostrich egg?', o: ['It throws a stone at it', 'It sits on it until it cracks', 'It pecks it with its beak'], a: 0, x: 'The shell is too thick for its beak, so it picks up a stone and throws it until the egg breaks!', p: 2 },
+          { q: 'The bird’s Hebrew name, racham, sounds like which word?', o: ['Rachamim, mercy', 'Ruach, wind', 'Rosh, head'], a: 0, x: 'Chazal say: when the racham comes, rachamim, mercy, comes to the world (Chullin 63a).', p: 2 },
+          { q: 'Which tree gives us maple syrup?', o: ['White birch', 'Sugar maple', 'White pine'], a: 1, x: 'Maple syrup comes from the sugar maple. Its leaf is on Canada’s flag!', p: 3 },
+          { q: 'How many needles are in a white pine bundle?', o: ['3', '5', '10'], a: 1, x: 'White pine has 5 soft needles in a bundle. 3 means pitch pine.', p: 4 },
+          { q: 'In winter, when a tree has no leaves, how can you tell what it is?', o: ['You can’t', 'Look at its bark, buds and twigs', 'Only by how tall it is'], a: 1, x: 'White papery bark means birch. Long shiny stripes mean red oak. Bark, buds and twigs are great clues!', p: 4 },
+          { q: 'Who made the magic black dirt in the Amazon?', o: ['People', 'Volcanoes', 'Beavers'], a: 0, x: 'People made it, with charcoal, ash, old bones, broken pots, fish scraps and compost.', p: 5 },
+        ],
+        main: [
+          { q: 'What makes an Egyptian vulture’s yellow face brighter?', o: ['Pigments from its food: a brighter face means a healthier bird', 'It turns bright when the bird is angry', 'The desert sun burns the skin'], a: 0, x: 'The face is bare skin, and its color comes from pigments in the bird’s food.', p: 2 },
+          { q: 'How many summits does Mount Royal have?', o: ['Two', 'Three', 'Five'], a: 1, x: 'The central summit (233 m), the Outremont summit (211 m) and the Westmount summit (201 m).', p: 3 },
+          { q: 'How can you tell a Norway maple from a sugar maple?', o: ['Snap a leaf stalk: Norway maple’s sap is milky', 'Norway maple’s leaves are blue', 'Sugar maple has needles'], a: 0, x: 'The leaves look almost the same, but Norway maple oozes milky sap. A sugar maple’s sap is clear.', p: 4 },
+          { q: 'Why are visitors asked never to carry ash wood out of the forest?', o: ['Beetle larvae may be hiding under the bark', 'Ash wood is poisonous', 'Ash trees are too rare to cut'], a: 0, x: 'The emerald ash borer’s young tunnel under the bark. That’s also why the felled trees were chipped on the spot.', p: 5 },
+          { q: 'What is the secret ingredient of the Amazon’s black earth?', o: ['Charcoal, smoldered slowly', 'White sand', 'Melted snow'], a: 0, x: 'Slowly smoldered charcoal almost never breaks down, and it holds on to plant food like a sponge.', p: 6 },
+          { q: 'Seedlings in a little black earth grew up to 55% taller. What mattered most?', o: ['The microbes around their roots', 'Extra sunlight', 'More water'], a: 0, x: 'The black earth brought in helpful fungi and pushed out the ones that cause disease, like probiotics for plants.', p: 7 },
+        ],
+        adult: [
+          { q: 'According to Chullin 63a, what does it signal when the racham sits on the ground and whistles?', o: ['That Mashiach is coming', 'That rain is about to fall', 'That a harsh decree has ended'], a: 0, x: 'The Gemara brings Zechariah 10:8: “I will whistle for them and gather them in.”', p: 3 },
+          { q: 'In practice, on what does the kashrus of birds rest?', o: ['Mesorah, an unbroken tradition', 'Modern identifications of species', 'The bird’s name in Arabic'], a: 0, x: 'Identifying the Torah’s birds is famously uncertain, so in practice we rely on mesorah, not on identifications.', p: 3 },
+          { q: 'Why does sugar maple dominate the lower slopes of Mount Royal, and oak and pine the summits?', o: ['Deeper, moister soil below; thin soil over rock above', 'The summits are warmer', 'The oaks and pines were all planted'], a: 0, x: 'The forest sorts itself by slope, soil and light: it is a map of the ground beneath it.', p: 5 },
+          { q: 'On what basis may the infested ash trees be cut down?', o: ['The Rambam permits cutting a non-fruit tree when there is a need', 'Bal tashchis applies only in wartime', 'Trees in a public park have no owner'], a: 0, x: 'An ilan srak may be cut for a need (Rambam, Hil. Melachim 6:8–9), and here the cutting protects the rest of the forest.', p: 7 },
+          { q: 'What Old French word does Rashi give for livneh (Bereishis 30:37)?', o: ['Trenble, the aspen', 'Coldre, the hazel', 'Chastenier, the chestnut'], a: 0, x: 'Livneh, from lavan, white: the aspen, with its pale bark and trembling leaves. Coldre is Rashi’s word for luz.', p: 8 },
+          { q: 'Why does terra preta stay fertile when the soil around it does not?', o: ['Its charcoal resists decay and holds nutrients like a sponge', 'It contains extra aluminum', 'It is always flooded'], a: 0, x: 'Charcoal smoldered at low oxygen forms carbon that hardly decays, holding about ten times the phosphorus, calcium and magnesium of the soil around it.', p: 9 },
+        ],
+      } },
   ];
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   let wi = WEEKS.length - 1, ed = 'main';
@@ -1348,7 +1449,7 @@ body { font-family: var(--font-body); }
   }
   function renderLabs() {
     const W = WEEKS[wi], tabs = document.getElementById('lab-tabs'); tabs.innerHTML = '';
-    ['bee', 'eye', 'leaf', 'tree', 'sun'].forEach(k => { document.getElementById('lab-' + k).hidden = true; });
+    ['bee', 'eye', 'leaf', 'tree', 'winter', 'soil', 'sun'].forEach(k => { document.getElementById('lab-' + k).hidden = true; });
     [...W.labs, ['sun', '🌻 Design a sunflower']].forEach(([k, name], i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('role', 'tab');
       b.textContent = name; b.dataset.lab = k;
@@ -1362,7 +1463,7 @@ body { font-family: var(--font-body); }
   }
   function showLab(k) {
     document.querySelectorAll('#lab-tabs .chip').forEach(b => { const on = b.dataset.lab === k; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-selected', String(on)); });
-    ['bee', 'eye', 'leaf', 'tree', 'sun'].forEach(x => { document.getElementById('lab-' + x).hidden = x !== k; });
+    ['bee', 'eye', 'leaf', 'tree', 'winter', 'soil', 'sun'].forEach(x => { document.getElementById('lab-' + x).hidden = x !== k; });
     if (k === 'sun') requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }
   document.querySelectorAll('[data-mag]').forEach(b => b.addEventListener('click', () => openReader(WEEKS.find(w => w.n === +b.dataset.mag).mags.main, +b.dataset.p)));
@@ -1452,6 +1553,97 @@ body { font-family: var(--font-body); }
     ask('start');
   })();
 
+  /* ---------- Winter tree detective ---------- */
+  (function () {
+    const box = document.getElementById('winter-box'), pathEl = document.getElementById('winter-path');
+    if (!box) return;
+    const KEY = {
+      start: { q: 'Does it have green needles, or bare twigs?', o: [['Green needles', 'needles'], ['Bare twigs', 'branching']] },
+      needles: { q: 'Count the needles in one bundle. How many?', o: [['5, soft needles', 'white'], ['3, stiff needles', 'pitch'], ['Another number', 'other']] },
+      branching: { q: 'Look at a twig. Do the side buds and twigs grow in pairs, opposite each other, or do they take turns?', o: [['In pairs, opposite', 'opp'], ['They take turns', 'alt']] },
+      opp: { q: 'Look at the buds at the tip of a twig.', o: [['Sharp, pointed, brown', 'sugar'], ['Round, like tiny onions', 'dogwood'], ['Blunt and dark, on thick twigs', 'ash']] },
+      alt: { q: 'Look at the bark.', o: [['White and papery, peeling in strips', 'birch'], ['Long, flat, shiny stripes, like ski trails', 'redoak'], ['Neither', 'buds']] },
+      buds: { q: 'What color are the buds?', o: [['Bright sulfur-yellow', 'hickory'], ['Some other color', 'unsure']] },
+    };
+    const RES = {
+      white: ['Eastern white pine', 'Pinus strobus', 'Grows on the summits of Mount Royal. “W-H-I-T-E” has five letters, like its five needles.'],
+      pitch: ['Pitch pine', 'Pinus rigida', 'The pine of Allaire’s sandy hills (Issue 2). It can sprout again from buds on its trunk after a fire.'],
+      other: ['A different pine', 'Not in this guide', 'Bundles of 2 needles could be a red pine or Scots pine. Check a regional field guide.'],
+      sugar: ['Sugar maple', 'Acer saccharum', 'Careful: the invasive Norway maple also grows in pairs, but its buds are fatter and rounder. In leaf season, snap a stalk: milky sap means Norway maple.'],
+      dogwood: ['Flowering dogwood', 'Cornus florida', 'Those round buds are next spring’s flowers, already packed and waiting. Remember the mystery tree in Issue 2?'],
+      ash: ['Ash', 'Fraxinus', 'Look for small D-shaped holes in the bark: the ash borer’s exit holes. On Mount Royal, a blue dot means the tree was treated to protect it.'],
+      birch: ['White birch', 'Betula papyrifera', 'A tree that loves open light. Please don’t peel the bark: it can harm the tree.'],
+      redoak: ['Red oak', 'Quercus rubra', 'A summit tree on Mount Royal. Its acorns take two seasons to ripen.'],
+      hickory: ['Bitternut hickory', 'Carya cordiformis', 'The most northern hickory. Those sulfur-yellow buds are the easiest winter clue in the whole forest.'],
+      unsure: ['Hard to tell from here', 'Try looking more closely', 'Check a few twigs, not just one. This guide covers only the trees in Issue 3, so yours may be one that isn’t included yet.'],
+    };
+    let trail = [];
+    function ask(node) {
+      if (RES[node]) return result(node);
+      const K = KEY[node];
+      pathEl.textContent = trail.length ? 'Your answers: ' + trail.join(' → ') : 'Find a tree outside, or picture one you know. Answer a few questions about its twigs and bark.';
+      box.innerHTML = `<h4 class="tree-q"></h4><div class="tree-opts"></div>`;
+      box.querySelector('.tree-q').textContent = K.q;
+      K.o.forEach(([label, next], i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'qz-opt';
+        b.innerHTML = `<span class="k">${'ABC'[i]}</span><span></span>`; b.lastChild.textContent = label;
+        b.addEventListener('click', () => { trail.push(label); ask(next); });
+        box.querySelector('.tree-opts').appendChild(b);
+      });
+      const u = document.createElement('button'); u.type = 'button'; u.className = 'qz-opt';
+      u.innerHTML = '<span class="k">?</span><span>I’m not sure</span>';
+      u.addEventListener('click', () => { trail.push('Not sure'); result('unsure'); });
+      box.querySelector('.tree-opts').appendChild(u);
+    }
+    function result(k) {
+      const [nm, sci, fact] = RES[k];
+      pathEl.textContent = 'Your answers: ' + trail.join(' → ');
+      box.innerHTML = `<div class="tree-res"><span class="eyebrow">${k === 'unsure' || k === 'other' ? 'Result' : 'It’s probably a…'}</span><span class="nm"></span><i></i><p></p><div class="presets"><button type="button" class="btn" id="winter-again">Try another tree</button></div></div>`;
+      box.querySelector('.nm').textContent = nm; box.querySelector('i').textContent = sci; box.querySelector('p').textContent = fact;
+      document.getElementById('winter-again').addEventListener('click', () => { trail = []; ask('start'); });
+    }
+    ask('start');
+  })();
+
+  /* ---------- Black earth sponge ---------- */
+  (function () {
+    const A = document.getElementById('soil-a'), B = document.getElementById('soil-b');
+    if (!A) return;
+    const N = 20, keep = { a: 0.5, b: 0.9 }, NS = 'http://www.w3.org/2000/svg';
+    let rains = 0, dots = { a: [], b: [] };
+    function seedPos(i) { const r = Math.sin(i * 12.9898) * 43758.5453; const f = r - Math.floor(r); return [18 + (i % 5) * 26 + f * 6, 70 + Math.floor(i / 5) * 28 + f * 10]; }
+    function build(svg, dark, key) {
+      svg.innerHTML = `<rect x="4" y="40" width="132" height="150" rx="3" fill="${dark ? '#2B211B' : '#B9895A'}"></rect>` + (dark ? Array.from({ length: 26 }, (_, i) => { const [x, y] = seedPos(i + 40); return `<rect x="${x - 3}" y="${y - 12}" width="5" height="3" fill="#0E0B09" transform="rotate(${(i * 37) % 180} ${x} ${y})"></rect>`; }).join('') : '');
+      const g = document.createElementNS(NS, 'g'); svg.appendChild(g);
+      const rain = document.createElementNS(NS, 'g'); rain.setAttribute('class', 'soil-rain'); svg.appendChild(rain);
+      dots[key] = Array.from({ length: N }, (_, i) => { const c = document.createElementNS(NS, 'circle'); const [x, y] = seedPos(i + (dark ? 7 : 0)); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 4.5); c.setAttribute('fill', '#E8B93A'); c.setAttribute('stroke', '#7A5B12'); g.appendChild(c); return c; });
+    }
+    function count(k) { return dots[k].filter(c => !c.classList.contains('gone')).length; }
+    function label() {
+      document.getElementById('soil-na').textContent = `Plant food left: ${count('a')} / ${N}`;
+      document.getElementById('soil-nb').textContent = `Plant food left: ${count('b')} / ${N}`;
+    }
+    function wash(k) {
+      const left = dots[k].filter(c => !c.classList.contains('gone'));
+      const lose = Math.round(left.length * (1 - keep[k]));
+      left.sort(() => Math.random() - 0.5).slice(0, lose).forEach(c => { c.classList.add('gone'); });
+    }
+    function drops(svg) {
+      const r = svg.querySelector('.soil-rain'); r.innerHTML = '';
+      if (reduce) return;
+      for (let i = 0; i < 14; i++) { const l = document.createElementNS(NS, 'line'); const x = 10 + i * 9; l.setAttribute('x1', x); l.setAttribute('x2', x - 3); l.setAttribute('y1', 0); l.setAttribute('y2', 12); l.setAttribute('style', `animation-delay:${(i % 5) * 0.08}s`); r.appendChild(l); }
+      setTimeout(() => { r.innerHTML = ''; }, 900);
+    }
+    function reset() { rains = 0; build(A, false, 'a'); build(B, true, 'b'); label(); document.getElementById('soil-msg').textContent = 'Each gold dot is plant food. Make it rain a few times and watch which soil holds on.'; }
+    document.getElementById('soil-rain').addEventListener('click', () => {
+      rains++; drops(A); drops(B); wash('a'); wash('b'); label();
+      const a = count('a'), b = count('b');
+      document.getElementById('soil-msg').textContent = rains === 1 ? 'The rain washes plant food out of the plain soil. The charcoal in the black earth holds on to it like a sponge.' : `After ${rains} rains: plain soil ${a}, black earth ${b}. That's why cleared Amazon farmland gives out after a couple of harvests, but black earth stays rich.`;
+    });
+    document.getElementById('soil-reset').addEventListener('click', reset);
+    reset();
+  })();
+
   /* ---------- Bee dance ---------- */
   const comb = document.getElementById('comb');
   for (let row = 0; row < 9; row++) for (let col = 0; col < 8; col++) {
@@ -1526,7 +1718,7 @@ body { font-family: var(--font-body); }
   const SHOWS = [
     { name: 'Amazon Deep Science', kind: 'A weekly science podcast', hosts: 'Alex & Jordan', tag: 'Past the postcards and into the science of the Amazon rainforest: its climate, hidden history, living networks, and the forces reshaping it.', eps: [
     { n: 1, t: 'The River in the Sky', date: 'October 8, 2026', src: 'audio/ep1-river-in-the-sky.mp3', d: 500.06, read: ['main2', 6], x: 'The Amazon moves as much water into the atmosphere as its river carries to the ocean. Follow that invisible current from a single leaf to farms, reservoirs, and cities across South America, and hear what breaks when the forest’s water pump weakens.' },
-    { n: 2, t: 'The Black Earth', date: 'October 15, 2026', src: 'audio/ep2-black-earth.mp3', d: 399.77, x: 'The Amazon’s natural soil is washed-out and barely farmable, yet scattered across the basin are patches of pitch-black earth, terra preta, that stay fertile thousands of years after people made them. How Indigenous Amazonians engineered the soil, and why modern biochar is trying to reinvent their recipe.' },
+    { n: 2, t: 'The Black Earth', date: 'October 15, 2026', src: 'audio/ep2-black-earth.mp3', d: 399.77, read: ['main3', 6], x: 'The Amazon’s natural soil is washed-out and barely farmable, yet scattered across the basin are patches of pitch-black earth, terra preta, that stay fertile thousands of years after people made them. How Indigenous Amazonians engineered the soil, and why modern biochar is trying to reinvent their recipe.' },
     { n: 3, t: 'The Carbon Vault', date: 'October 22, 2026', src: 'audio/ep3-carbon-vault.mp3', d: 529.44, x: 'Under the flooded forests of northern Peru lies the largest peatland complex in the Americas, a waterlogged vault holding billions of tonnes of carbon that science overlooked until 2014. Into the Pastaza-Marañón peatlands, the most carbon-dense landscape in the Amazon.' },
     ] },
     { name: 'Journey to Space', kind: 'New series · planet by planet', hosts: 'Muse & Orion', tag: 'A short, wonder-filled tour of the solar system. Each stop explores one world in depth, its rivers, volcanoes, storms, moons and mysteries, told through the real evidence rovers, orbiters and telescopes have sent home.', eps: [
@@ -1547,7 +1739,7 @@ body { font-family: var(--font-body); }
     plDesc.textContent = E.x; plDesc.hidden = !E.x;
     document.getElementById('pl-meta').textContent = (E.date ? E.date + ' · ' : '') + SHOWS[show].hosts;
     playB.disabled = !E.src; seek.disabled = !E.src;
-    document.getElementById('pl-read').hidden = !E.read;
+    document.getElementById('pl-read').hidden = !E.read; if (E.read) document.getElementById('pl-read').textContent = 'Read along: ' + (E.read[0] === 'main3' ? 'Amazon Lesson 2 in Issue 3' : 'Amazon Lesson 1 in Issue 2');
     seek.max = Math.floor(dur);
     playB.setAttribute('aria-label', 'Play episode ' + E.n);
     epList.querySelectorAll('.ep').forEach((b, j) => b.setAttribute('aria-current', String(j === i)));
@@ -1601,50 +1793,26 @@ body { font-family: var(--font-body); }
   rateB.addEventListener('click', () => { ri = (ri + 1) % rates.length; au.playbackRate = rates[ri]; rateB.textContent = rates[ri] + '×'; });
   setShow(0);
 
-  /* ---------- Behind the Bracha: lightning ---------- */
+  /* ---------- Behind the Bracha: rainbow height ---------- */
   (function () {
-    const cv = document.getElementById('bolt'), g = cv.getContext('2d');
-    let bolt = null, alpha = 0, t0 = 0;
-    function size() { const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1; cv.width = r.width * d; cv.height = r.height * d; g.setTransform(d, 0, 0, d, 0, 0); return r; }
-    function makeBolt(w, h) {
-      const pts = [[w * (0.55 + Math.random() * 0.35), 0]];
-      let [x, y] = pts[0];
-      while (y < h) { y += 10 + Math.random() * 22; x += (Math.random() - 0.5) * 34; pts.push([x, y]); }
-      const branches = [];
-      for (let k = 0; k < 3; k++) {
-        const i = 2 + Math.floor(Math.random() * (pts.length - 4)); let [bx, by] = pts[i]; const br = [[bx, by]], dir = Math.random() < .5 ? -1 : 1;
-        for (let j = 0; j < 6; j++) { by += 8 + Math.random() * 14; bx += dir * (6 + Math.random() * 14); br.push([bx, by]); }
-        branches.push(br);
-      }
-      return { pts, branches };
-    }
+    const sun = document.getElementById('rb-sun'), deg = document.getElementById('rb-deg'), out = document.getElementById('rb-out'), bows = document.getElementById('rb-bows');
+    if (!sun) return;
+    const COLORS = ['#D7263D', '#F46036', '#F4C430', '#3BA55C', '#2E86DE', '#5B4BB7', '#8E44AD'];
+    const cx = 180, cy = 140, scale = 3.2; // px per degree
     function draw() {
-      const r = size(); g.clearRect(0, 0, r.width, r.height);
-      if (!bolt || alpha <= 0) return;
-      g.fillStyle = `rgba(224,180,87,${alpha * 0.12})`; g.fillRect(0, 0, r.width, r.height);
-      const line = (pts, wdt) => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.lineWidth = wdt; g.stroke(); };
-      g.strokeStyle = `rgba(255,244,214,${alpha})`; g.shadowColor = 'rgba(255,220,140,.9)'; g.shadowBlur = 18;
-      line(bolt.pts, 2.6); bolt.branches.forEach(b => line(b, 1.2)); g.shadowBlur = 0;
+      const h = +sun.value; deg.textContent = h + '°';
+      const top = 42 - h, top2 = 51 - h;
+      let g = '';
+      // centre of the bow sits h degrees below the horizon
+      const cyy = cy + h * scale;
+      if (top2 > 0) COLORS.slice().reverse().forEach((c, i) => { g += `<circle cx="${cx}" cy="${cyy}" r="${(50.5 + i * 0.35) * scale}" fill="none" stroke="${c}" stroke-opacity=".35" stroke-width="1.3"></circle>`; });
+      if (top > 0) COLORS.forEach((c, i) => { g += `<circle cx="${cx}" cy="${cyy}" r="${(42 - i * 0.3) * scale}" fill="none" stroke="${c}" stroke-width="1.3"></circle>`; });
+      bows.innerHTML = g;
+      out.innerHTML = top > 0
+        ? `<span>Sun ${h}° high → the top of the rainbow is about <b>${top}°</b> above the horizon.</span><span>${h <= 10 ? 'Early morning or late afternoon: the tallest rainbows.' : 'The higher the sun, the lower the bow.'}</span>`
+        : `<span>Sun ${h}° high → the rainbow would be <b>below the horizon</b>.</span><span>That's why you almost never see a rainbow around midday in summer.</span>`;
     }
-    function strike() {
-      const r = cv.getBoundingClientRect(); bolt = makeBolt(r.width, r.height); t0 = performance.now();
-      const step = now => { const e = now - t0; alpha = e < 60 ? 1 : e < 120 ? 0.3 : e < 180 ? 0.9 : Math.max(0, 0.9 - (e - 180) / 500); draw(); if (alpha > 0) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    }
-    if (!reduce) {
-      const loop = () => { if (document.visibilityState === 'visible') strike(); setTimeout(loop, 5000 + Math.random() * 6000); };
-      setTimeout(loop, 1500);
-    }
-    window.addEventListener('resize', draw);
-
-    const fl = document.getElementById('st-flash'), bm = document.getElementById('st-boom'), out = document.getElementById('st-out');
-    let tf = 0;
-    fl.addEventListener('click', () => { tf = performance.now(); bm.disabled = false; out.textContent = 'Counting… tap when you hear the thunder.'; if (!reduce) strike(); });
-    bm.addEventListener('click', () => {
-      const sec = (performance.now() - tf) / 1000; bm.disabled = true;
-      const km = sec / 3, mi = sec / 5;
-      out.innerHTML = `<b>${sec.toFixed(1)} s</b> → the lightning was about <b>${km.toFixed(1)} km</b> (${mi.toFixed(1)} miles) away.`;
-    });
+    sun.addEventListener('input', draw); draw();
   })();
 
   /* ---------- Light / dark switch ---------- */
@@ -1773,9 +1941,12 @@ body { font-family: var(--font-body); }
 
   /* ---------- Magazine ---------- */
   const ISSUES = [
-    { id: 'main2', edition: 'main', editionName: 'Explorer', label: 'Issue 2', sub: 'Leaves, Allaire and the river in the sky', count: 10, latest: true },
-    { id: 'adult2', edition: 'adult', editionName: 'Iyun', label: 'Issue 2', sub: 'Two forests, one question', count: 14, latest: true },
-    { id: 'kids2', edition: 'kids', editionName: 'Junior', label: 'Issue 2', sub: 'Why do leaves turn red?', count: 8, latest: true },
+    { id: 'main3', edition: 'main', editionName: 'Explorer', label: 'Issue 3', sub: 'The bird that throws stones', count: 10, latest: true },
+    { id: 'adult3', edition: 'adult', editionName: 'Iyun', label: 'Issue 3', sub: 'The bird called mercy', count: 14, latest: true },
+    { id: 'kids3', edition: 'kids', editionName: 'Junior', label: 'Issue 3', sub: 'I throw stones to open eggs!', count: 8, latest: true },
+    { id: 'main2', edition: 'main', editionName: 'Explorer', label: 'Issue 2', sub: 'Leaves, Allaire and the river in the sky', count: 10 },
+    { id: 'adult2', edition: 'adult', editionName: 'Iyun', label: 'Issue 2', sub: 'Two forests, one question', count: 14 },
+    { id: 'kids2', edition: 'kids', editionName: 'Junior', label: 'Issue 2', sub: 'Why do leaves turn red?', count: 8 },
     { id: 'main1', edition: 'main', editionName: 'Explorer', label: 'Issue 1', sub: 'Three hearts, blue blood', count: 12 },
     { id: 'adult1', edition: 'adult', editionName: 'Iyun', label: 'Issue 1', sub: 'The obligation to look', count: 16 },
     { id: 'kids1', edition: 'kids', editionName: 'Junior', label: 'Issue 1', sub: 'Meet the octopus!', count: 10 },
@@ -1850,7 +2021,7 @@ body { font-family: var(--font-body); }
       const d = await loadIssue(id);
       pages = d.pages; curIssue = id;
       rdTitle.textContent = d.title;
-      const pdfName = { main1: 'niflaos-haborei-issue-1', adult1: 'niflaos-haborei-adult-issue-1', kids1: 'niflaos-haborei-kids-issue-1', main2: 'niflaos-haborei-issue-2', adult2: 'niflaos-haborei-adult-issue-2', kids2: 'niflaos-haborei-kids-issue-2' }[id];
+      const pdfName = { main1: 'niflaos-haborei-issue-1', adult1: 'niflaos-haborei-adult-issue-1', kids1: 'niflaos-haborei-kids-issue-1', main2: 'niflaos-haborei-issue-2', adult2: 'niflaos-haborei-adult-issue-2', kids2: 'niflaos-haborei-kids-issue-2', main3: 'niflaos-haborei-issue-3', adult3: 'niflaos-haborei-adult-issue-3', kids3: 'niflaos-haborei-kids-issue-3' }[id];
       const pdfA = document.getElementById('rd-pdf'); pdfA.hidden = !pdfName; if (pdfName) { pdfA.href = 'pdf/' + pdfName + '.pdf'; pdfA.setAttribute('aria-label', 'Download ' + d.title + ' as a PDF to print'); }
       track.innerHTML = ''; jump.innerHTML = '';
       pages.forEach((p, i) => {
@@ -1928,25 +2099,23 @@ body { font-family: var(--font-body); }
   window.addEventListener('hashchange', route);
   if (location.hash) setTimeout(route, 50);
 
-  // Asher Yatzar: tap-along pulse counter
+  // Asher Yatzar: watch-your-pupil timer
   (function () {
-    const tap = document.getElementById('by-tap'), reset = document.getElementById('by-reset'), out = document.getElementById('by-out'), heart = document.getElementById('by-heart');
-    if (!tap) return;
-    let times = [];
-    const fmt = n => Math.round(n).toLocaleString('en-US');
-    tap.addEventListener('click', () => {
-      const now = performance.now();
-      if (times.length && now - times[times.length - 1] > 2500) times = [];
-      times.push(now); if (times.length > 16) times.shift();
-      heart.classList.add('tap'); heart.classList.remove('go'); void heart.offsetWidth; heart.classList.add('go');
-      if (times.length < 5) { out.innerHTML = `<span>${times.length} beat${times.length > 1 ? 's' : ''}… keep tapping</span>`; return; }
-      const gaps = []; for (let i = 1; i < times.length; i++) gaps.push(times[i] - times[i - 1]);
-      gaps.sort((a, b) => a - b);
-      const mid = gaps[Math.floor(gaps.length / 2)], bpm = Math.round(60000 / mid);
-      if (bpm < 35 || bpm > 200) { out.innerHTML = '<span>That doesn\'t look steady yet. Try tapping exactly with each beat.</span>'; return; }
-      out.innerHTML = `<span>About <b>${fmt(bpm)}</b> beats a minute</span><span>That's about <b>${fmt(bpm * 1440)}</b> beats in a day,</span><span>and about ${fmt(bpm * 1440 * 365)} in a year.</span>`;
+    const start = document.getElementById('by-tap'), reset = document.getElementById('by-reset'), out = document.getElementById('by-out'), plate = document.getElementById('by-heart');
+    if (!start) return;
+    let timer = null;
+    function stop() { if (timer) clearInterval(timer); timer = null; start.disabled = false; plate.classList.remove('go'); }
+    start.addEventListener('click', () => {
+      stop(); let left = 15; start.disabled = true; plate.classList.add('go');
+      out.innerHTML = `<span>Cover one eye now…</span><span><b>${left}</b> seconds</span>`;
+      timer = setInterval(() => {
+        left--;
+        if (left > 0) { out.innerHTML = `<span>Keep it covered…</span><span><b>${left}</b> seconds</span>`; return; }
+        stop();
+        out.innerHTML = '<span><b>Uncover it and look!</b></span><span>The pupil starts out wide from the dark, then shrinks within a second or two as light pours in.</span><span>Your other pupil changes a little too: the two work together.</span>';
+      }, 1000);
     });
-    reset.addEventListener('click', () => { times = []; heart.classList.remove('tap', 'go'); out.textContent = 'Waiting for your first beat…'; });
+    reset.addEventListener('click', () => { stop(); out.textContent = 'Ready when you are.'; });
   })();
 
   (function () { const el = document.getElementById('mh-issue'); const w = WEEKS[WEEKS.length - 1]; if (el && w) el.textContent = w.label + (w.date ? ' · ' + w.date : ''); })();
